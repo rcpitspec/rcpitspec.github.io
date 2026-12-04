@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>How to Fix RC Braking Instability &amp; Corner-Entry Spinouts | RC Pit Spec</title>
+  <meta name="description" content="A practical troubleshooting guide for RC cars that spin out or lose rear stability under braking and corner entry. Learn how to adjust brake EPA, drag brake, droop, and rear diffs.">
+  <link rel="canonical" href="https://rcpitspec.github.io/tips/en/braking-stability.html">
+  <link rel="alternate" hreflang="ja" href="https://rcpitspec.github.io/tips/braking-stability.html">
+  <link rel="alternate" hreflang="en" href="https://rcpitspec.github.io/tips/en/braking-stability.html">
+  <link rel="alternate" hreflang="x-default" href="https://rcpitspec.github.io/tips/braking-stability.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to Fix RC Braking Instability &amp; Corner-Entry Spinouts">
+  <meta property="og:description" content="Keep your chassis composed under braking and corner entry by dialing back brake strength, drag brake, and front dive.">
+  <meta property="og:url" content="https://rcpitspec.github.io/tips/en/braking-stability.html">
+  <link rel="stylesheet" href="../tips.css?v=1">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "RC Pit Spec",
+        "item": "https://rcpitspec.github.io/index.en.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Setup Tips",
+        "item": "https://rcpitspec.github.io/tips/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "How to Fix RC Braking Instability",
+        "item": "https://rcpitspec.github.io/tips/en/braking-stability.html"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Fix RC Braking Instability & Corner-Entry Spinouts",
+    "description": "A practical troubleshooting guide for RC cars that spin out or lose rear stability under braking and corner entry. Learn how to adjust brake EPA, drag brake, droop, and rear diffs.",
+    "mainEntityOfPage": "https://rcpitspec.github.io/tips/en/braking-stability.html",
+    "inLanguage": "en",
+    "publisher": {
+      "@type": "Organization",
+      "name": "RC Pit Spec",
+      "url": "https://rcpitspec.github.io/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <header class="site">
+    <div class="wrap nav">
+      <div class="left">
+        <a href="../../index.en.html">RC <span>Pit</span> Spec</a>
+        <span class="crumb-sep">/</span>
+        <a href="index.html" class="crumb-parent">Setup Tips</a>
+      </div>
+      <div class="lang-switch">
+        <a href="../braking-stability.html">日本語</a> | <strong>English</strong>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <span class="kicker">Setup Tips</span>
+      <h1>How to Fix RC Braking Instability &amp; Corner-Entry Spinouts</h1>
+
+      <h2>Common Symptoms</h2>
+      <ul>
+        <li>Rear tires lock up and the car spins around the moment you hit the brakes</li>
+        <li>Tail steps out unpredictably when lifting off throttle at corner entry</li>
+        <li>RWD chassis or tight-track setups feel unsettled under every deceleration zone</li>
+      </ul>
+
+      <h2>5 Steps to Try First</h2>
+      <ol class="points">
+        <li><strong>Reduce maximum brake strength to 70%&ndash;80% or lower</strong> &hellip; Full braking locks up tires and triggers instant spins; lowering brake EPA on your radio calms deceleration.</li>
+        <li><strong>Finish braking in a straight line before turning</strong> &hellip; Trail-braking deeply while steering shifts weight forward and unloads the rear tires, causing sudden spinouts.</li>
+        <li><strong>Lower or disable ESC drag brake (neutral brake)</strong> &hellip; Strong automatic braking off-throttle pitches the nose forward violently and lightens the rear end.</li>
+        <li><strong>Increase rear droop or firm up front damping</strong> &hellip; Keeping rear wheels planted while limiting excessive nose dive stabilizes weight transfer into turns.</li>
+        <li><strong>(4WD) Check if the rear differential is too loose</strong> &hellip; An overly light rear diff allows the rear axle to rotate rapidly upon corner entry, inviting entry oversteer.</li>
+      </ol>
+      <p class="small">※ These are general guidelines.<br>Setup effects can vary depending on chassis and surface grip. It's best to change one setting at a time.</p>
+
+      <h2>In-Depth Guide to Braking Stability</h2>
+
+      <h3>Pinpointing Where the Chassis Unsettles</h3>
+      <table>
+        <tr><th>When It Spins Out</th><th>Primary Suspects</th></tr>
+        <tr><td>Spinning immediately when pushing brake</td><td>Maximum brake force too high (especially locking rear wheels on RWD)</td></tr>
+        <tr><td>Rear swinging out just by lifting throttle</td><td>Heavy ESC drag brake or excessive front suspension dive</td></tr>
+        <tr><td>Spinning while decelerating into a turn</td><td>Braking while steering heavily, or rear gear diff fluid too light</td></tr>
+      </table>
+
+      <h3>Dialing Back Brake Strength (Fastest Fix)</h3>
+      <p>Unlike full-size cars with separate brake bias, RC brakes act directly through the drivetrain.<br>
+        On rear-wheel-drive (RWD) chassis, heavy braking only slows the rear tires, frequently locking them up and whipping the tail around.<br>
+        Lowering brake endpoint (EPA) on your transmitter or reducing brake percentage in the ESC toward 70% allows smooth, controlled deceleration without locking the tires.</p>
+
+      <h3>Drag Brake and Pitch Control</h3>
+      <p>Strong ESC drag brake engages the instant you release the throttle, pitching weight abruptly onto the front tires and unloading the rear.<br>
+        On low-grip asphalt or flowing tracks, lowering or turning off drag brake lets the car roll smoothly into turns.<br>
+        If front nose dive remains excessive, stiffening front springs or oil slightly while maintaining generous rear droop keeps all four tires firmly in contact with the ground.</p>
+
+      <h3>Differential Balance and Driving Line</h3>
+      <p>On 4WD chassis that feel overly loose exclusively during off-throttle corner entry, rear differential fluid may be slightly too light.<br>
+        Stepping up rear fluid thickness calms entry rotation, though going too thick can induce exit oversteer.<br>
+        Practicing straight-line braking—completing deceleration before initiating steering input—also drastically minimizes corner-entry spinouts.</p>
+
+      <h3>Avoid Going Too Far</h3>
+      <p>Dialing brake force down too far leaves the chassis unable to slow down cleanly at the end of long straightaways, risking wall impacts.<br>
+        Aim for the strongest brake setting that still allows full deceleration in a straight line without locking up the rear tires.</p>
+
+      <div class="related-tips">
+        <h3>Related Troubleshooting &amp; Setup Guides</h3>
+        <ul>
+          <li><a href="rear-slide.html">How to Fix a Loose Rear End &amp; Spinouts &rarr;</a></li>
+          <li><a href="diff-4wd.html">4WD RC Differential Tuning Guide: Spool, Gear Diff &amp; Ball Diff &rarr;</a></li>
+          <li><a href="diff-2wd.html">2WD RC Differential Tuning Guide: RWD &amp; FWD Setup &rarr;</a></li>
+          <li><a href="ride-height-droop.html">RC Ride Height and Droop Setup Guide &rarr;</a></li>
+          <li><a href="damper-spring.html">How to Choose RC Shock Oil and Springs &rarr;</a></li>
+          <li><a href="index.html">View All Setup Tips &rarr;</a></li>
+        </ul>
+      </div>
+
+      <div class="cta">
+        <h2>Keep Track of Every Setup Change</h2>
+        <p>
+          RC Pit Spec helps you log and compare chassis settings across practice sessions.<br>
+          Record your brake EPA, drag brake percentages, and suspension tweaks to build a reference you can revisit anytime.<br>
+          You can also consult the built-in AI assistant when fine-tuning your handling.
+        </p>
+        <div class="store-badges">
+          <a href="https://apps.apple.com/app/apple-store/id6761605402?pt=113277870&amp;ct=tips-en-braking-stability&amp;mt=8" class="store-badge" aria-label="Download on the App Store">
+            <img src="../../app_store.svg" alt="Download on the App Store">
+          </a>
+          <a href="https://play.google.com/store/apps/details?id=com.rcpitspec.app&amp;utm_source=tips_en&amp;utm_campaign=braking-stability" class="store-badge" aria-label="Get it on Google Play">
+            <img src="../../google_play.svg" alt="Get it on Google Play">
+          </a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>
+      <a href="../../privacy.en.html">Privacy Policy</a> &nbsp;|&nbsp;
+      <a href="../../terms.en.html">Terms of Service</a> &nbsp;|&nbsp;
+      <a href="../../tokushoho.html">Legal Notice</a> &nbsp;|&nbsp;
+      &copy; 2026 RC Pit Spec
+    </p>
+  </footer>
+
+</body>
+</html>

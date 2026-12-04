@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>RCカーのステアリング初期が敏感すぎる・ピクピクするときの対策 | RC Pit Spec</title>
+  <meta name="description" content="RCカーのステアリング初期反応が過敏すぎてピクピクする・直線でフラつくときに見直したいポイントをまとめました。サーボホーン、送信機設定、トー角、リバウンド、キャンバーの調整法。">
+  <link rel="canonical" href="https://rcpitspec.github.io/tips/twitchy-steering.html">
+  <link rel="alternate" hreflang="ja" href="https://rcpitspec.github.io/tips/twitchy-steering.html">
+  <link rel="alternate" hreflang="en" href="https://rcpitspec.github.io/tips/en/twitchy-steering.html">
+  <link rel="alternate" hreflang="x-default" href="https://rcpitspec.github.io/tips/twitchy-steering.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="RCカーのステアリング初期が敏感すぎる・ピクピクするときの対策">
+  <meta property="og:description" content="切り始めの過剰な反応を抑えて運転しやすくする、サーボ・プロポ設定・足回りの基本対策をまとめました。">
+  <meta property="og:url" content="https://rcpitspec.github.io/tips/twitchy-steering.html">
+  <link rel="stylesheet" href="tips.css?v=1">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "RC Pit Spec",
+        "item": "https://rcpitspec.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "セッティングのヒント",
+        "item": "https://rcpitspec.github.io/tips/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "RCカーのステアリング初期が敏感すぎる・ピクピクするときの対策",
+        "item": "https://rcpitspec.github.io/tips/twitchy-steering.html"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "RCカーのステアリング初期が敏感すぎる・ピクピクするときの対策",
+    "description": "RCカーのステアリング初期反応が過敏すぎてピクピクする・直線でフラつくときに見直したいポイントをまとめました。サーボホーン、送信機設定、トー角、リバウンド、キャンバーの調整法。",
+    "mainEntityOfPage": "https://rcpitspec.github.io/tips/twitchy-steering.html",
+    "inLanguage": "ja",
+    "publisher": {
+      "@type": "Organization",
+      "name": "RC Pit Spec",
+      "url": "https://rcpitspec.github.io/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <header class="site">
+    <div class="wrap nav">
+      <div class="left">
+        <a href="../index.html">RC <span>Pit</span> Spec</a>
+        <span class="crumb-sep">/</span>
+        <a href="index.html" class="crumb-parent">セッティングのヒント</a>
+      </div>
+      <div class="lang-switch">
+        <strong>日本語</strong> | <a href="en/twitchy-steering.html">English</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <span class="kicker">セッティングのヒント</span>
+      <h1>RCカーのステアリング初期が敏感すぎる・ピクピクするときの対策</h1>
+
+      <h2>こんなとき</h2>
+      <ul>
+        <li>直線で少しステアリングを当てただけで、車がピクピクと左右に過敏に反応してしまう</li>
+        <li>コーナーの切り始めで急にインへ切れ込みすぎて、ラインが定まらない</li>
+        <li>ハイスピードサーボや高グリップタイヤに替えたら、急に運転がシビアになった</li>
+      </ul>
+
+      <h2>まず試したい初期反応を抑える対策</h2>
+      <ol class="points">
+        <li><strong>送信機でエクスポ（EXP）や舵角（D/R）を穏やかにする</strong> … 切り始めの立ち上がりをマイルドにする設定を入れると、機械を触らずにすぐ落ち着きやすい</li>
+        <li><strong>サーボホーンを短くする</strong> … 穴位置を内側に近づけて短くすると、同じ操作量に対するタイヤの動きが穏やかになり細かく扱いやすくなる</li>
+        <li><strong>フロントのトーアウトを減らし、トーゼロ（0度）に近づける</strong> … 外向きが強いほど切り始めの反応が鋭くなるため、まっすぐ向きに近づけて直進と初期を安定させる</li>
+        <li><strong>フロントのリバウンド（伸び側）を少し増やす</strong> … フロントサスの伸びしろを増やすことで、初期の食いすぎを抑えてコーナー奥で曲がる特性に変えられる</li>
+        <li><strong>（4WD・FWD）フロントデフをギヤデフにし、トレッドを広げる</strong> … スプールからギヤデフに替えて逃げを作ったり、ハブスペーサーで車幅を広げたりすると挙動が安定しやすい</li>
+      </ol>
+      <p class="small">※ どれも目安です。<br>車や路面で逆に感じることもあるので、一か所ずつ変えて確かめるのがおすすめです。</p>
+
+      <h2>対策をもう少し詳しく</h2>
+
+      <h3>どの瞬間に敏感かで、見る場所が変わる</h3>
+      <table>
+        <tr><th>いつ過敏に感じるか</th><th>見直したいポイント</th></tr>
+        <tr><td>直線やごく浅い舵角でピクピクする</td><td>サーボホーンを短くする・送信機のEXPをマイナス方向へ・フロントをトーゼロへ</td></tr>
+        <tr><td>コーナーの入口で急に切れ込みすぎる</td><td>フロントのリバウンドを増やす・フロントキャンバーを少し寝かせる・フロントをギヤデフにする</td></tr>
+        <tr><td>切り始めでフラついて転びそうになる</td><td>ホイールハブスペーサーでトレッドを広げる・フロントの足を柔らかくして逃がす</td></tr>
+      </table>
+
+      <h3>サーボホーンと送信機（プロポ）の調整</h3>
+      <p>足回りを分解する前に試したいのが、ステアリングの操作量と動く速さの調整です。<br>
+        サーボホーンが長い状態では、ハンドルを少し切っただけでもタイヤが大きく素早く動くため、車がピクピクしやすくなります。<br>
+        調整式のサーボホーンを短めに付け替えたり、送信機のエクスポネンシャル（EXP）で切り始めの感度を下げたり、ステアリングスピードを少し落としたりすると、無理なくラインをトレースしやすくなることが多いです。</p>
+
+      <h3>フロントのアライメント（トー角・キャンバー）</h3>
+      <p>フロントのトーアウトが強く付いていると、ステアリングを切った瞬間に外側のタイヤがすでに内を向いているため、鋭すぎる初期反応が出やすくなります。<br>
+        フロントをトーゼロ（平行）に近づけると、直進時の落ち着きと初期の穏やかさが戻ってきます。<br>
+        また、フロントのキャンバー角を0度〜1度付近まで起こしていると切り始めから強くグリップするため、1.5度〜2度ほどに少し寝かせることで、初期をマイルドにしつつコーナー後半でしっかり曲がる特性へ調整できます。</p>
+
+      <h3>フロントのリバウンドと足回り</h3>
+      <p>フロントのリバウンド（伸び側のストローク）が少ないと、ハンドルを切った瞬間に荷重移動が一気に起きてクイックに反応します。<br>
+        逆にフロントのリバウンドを少し増やしてやると、ステアリングの初期反応が穏やかになり、運転に余裕が生まれやすいです。<br>
+        また、カーペットなどのハイグリップ路面では、フロントのスプリングやオイルをリヤより一段柔らかくして「少しだけロールを逃がす」ことも、過敏な反応を抑える有効な方法です。</p>
+
+      <h3>やりすぎに注意</h3>
+      <p>初期反応を落としすぎると、今度はステアリングを切っても頭が入らない「反応の鈍い車（アンダーステア）」になってしまいます。<br>
+        「直線を安心して真っすぐ走らせられ、コーナー入口で狙ったラインに乗せられる」ぎりぎりのポイントを探しながら、少しずつ調整を進めるのがおすすめです。</p>
+
+      <div class="related-tips">
+        <h3>あわせて見直したいトラブル・基本</h3>
+        <ul>
+          <li><a href="straight-line.html">RCカーがまっすぐ走らないときに見直したいところ &rarr;</a></li>
+          <li><a href="highside.html">RCカーがハイサイド（転倒）するときに見直したいところ &rarr;</a></li>
+          <li><a href="understeer.html">RCカーが曲がらない（アンダー）ときに見直したいところ &rarr;</a></li>
+          <li><a href="toe-angle.html">RCカーのトー角の基本と走りの違い（トーイン・トーアウト） &rarr;</a></li>
+          <li><a href="ride-height-droop.html">RCカーの車高とリバウンドの基本と合わせ方 &rarr;</a></li>
+          <li><a href="index.html">セッティングのヒント一覧を見る &rarr;</a></li>
+        </ul>
+      </div>
+
+      <div class="cta">
+        <h2>変えたこと、走りの変化を記録しておこう</h2>
+        <p>
+          RC Pit Spec は、RCカーのセッティングの記録・比較ができるアプリです。<br>
+          変えた調整と走りの変化を残しておけば、次に同じ悩みが出たときに見返せます。<br>
+          どこを見直せばいいか、AI に相談することもできます。
+        </p>
+        <div class="store-badges">
+          <a href="https://apps.apple.com/app/apple-store/id6761605402?pt=113277870&amp;ct=tips-twitchy-steering&amp;mt=8" class="store-badge" aria-label="App Store でダウンロード">
+            <img src="../app_store.svg" alt="Download on the App Store">
+          </a>
+          <a href="https://play.google.com/store/apps/details?id=com.rcpitspec.app&amp;utm_source=tips&amp;utm_campaign=twitchy-steering" class="store-badge" aria-label="Google Play で手に入れよう">
+            <img src="../google_play.svg" alt="Get it on Google Play">
+          </a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>
+      <a href="../privacy.html">プライバシーポリシー</a> &nbsp;|&nbsp;
+      <a href="../terms.html">利用規約</a> &nbsp;|&nbsp;
+      <a href="../tokushoho.html">特定商取引法に基づく表記</a> &nbsp;|&nbsp;
+      &copy; 2026 RC Pit Spec
+    </p>
+  </footer>
+
+</body>
+</html>

@@ -6,7 +6,7 @@
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <title>RCカー・ラジコンのセッティングヒントとお悩み解決 | RC Pit Spec</title>
-  <meta name="description" content="ツーリングカーやMシャーシなどのRCカーでよくあるトラブル（曲がらない・リヤが滑る・ハイサイドなど）の対策をまとめたセッティングガイド。ピットで手早く見直せるポイントを解説。">
+  <meta name="description" content="ツーリングカーやMシャーシ、バギーなどのRCカーでよくあるトラブル（曲がらない・リヤが滑る・ハイサイド・跳ねる・ブレーキ不安定など）の対策と基本セッティング全20本をまとめたガイド。">
   <link rel="canonical" href="https://rcpitspec.github.io/tips/">
   <link rel="alternate" hreflang="ja" href="https://rcpitspec.github.io/tips/">
   <link rel="alternate" hreflang="en" href="https://rcpitspec.github.io/tips/en/">
@@ -15,7 +15,7 @@
   <meta property="og:title" content="RCカー・ラジコンのセッティングヒントとお悩み解決 | RC Pit Spec">
   <meta property="og:description" content="曲がらない、リヤが滑るなど、サーキットのピット現場で役立つRCカーのセッティング対策まとめ。">
   <meta property="og:url" content="https://rcpitspec.github.io/tips/">
-  <link rel="stylesheet" href="tips.css?v=1">
+  <link rel="stylesheet" href="tips.css?v=3">
 </head>
 <body class="hub">
 
@@ -34,117 +34,268 @@
 
   <main class="wrap">
     <div class="hero">
-      <span class="kicker">トラブルシューティング & ノウハウ</span>
+      <span class="kicker">トラブルシューティング &amp; ノウハウ</span>
       <h1>RCカー・ラジコンの<br>セッティングヒントとお悩み解決</h1>
       <p class="hero-sub">
-        「曲がらない」「リヤが滑る」「ハイサイドする」など、<br>
-        サーキット走行やレースでよくあるトラブルの対策まとめ。<br>
-        ピットで手早く試せる順に解説しています。
+        「曲がらない」「リヤが滑る」「ハイサイドする」などの症状対策から、<br>
+        ダンパー・デフ・タイヤ・アライメントの基本、路面・オフロード対策まで。<br>
+        ピットで手早く探せるコンパクト一覧です。
       </p>
     </div>
 
-    <section class="category-section">
-      <h2 class="category-title">&#x1F527; 症状から探す（トラブルシューティング）</h2>
-      <div class="card-grid">
-        <a href="understeer.html" class="card">
-          <div class="card-tag">ハンドリング / 旋回</div>
-          <h2>RCカーが曲がらない（アンダー）ときに見直したいところ</h2>
-          <p>頭が入らない、コーナー出口で外へふくらむときに。<br>舵角・リヤトーイン・デフ・ダンパーなど、手早く試せる対策 5 選。</p>
-          <div class="more">記事を読む &rarr;</div>
+    <section class="cheatsheet" aria-label="ピット用トラブル早見表">
+      <div class="cheatsheet-head">
+        <div class="cheatsheet-title">&#x26A1; ピット用トラブル早見表</div>
+        <div class="cheatsheet-sub">※ 目安です。一か所ずつ試すのがおすすめ</div>
+      </div>
+      <div class="cheatsheet-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>症状・悩み</th>
+              <th>まず見直すポイント</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="cs-symptom">曲がらない（アンダー）</td>
+              <td class="cs-points">舵角増 / リヤトー減 / Fダンパー寝かせる / R硬め</td>
+              <td class="cs-link"><a href="understeer.html">解説 &rarr;</a></td>
+            </tr>
+            <tr>
+              <td class="cs-symptom">リヤが滑る・スピン</td>
+              <td class="cs-points">Rキャンバー1&deg;へ / ウイング強化 / Rバネ・オイル硬め</td>
+              <td class="cs-link"><a href="rear-slide.html">解説 &rarr;</a></td>
+            </tr>
+            <tr>
+              <td class="cs-symptom">ハイサイド（転倒）</td>
+              <td class="cs-points">舵角5〜10%減 / トレッド拡大 / 車高下げ / F柔らかめ</td>
+              <td class="cs-link"><a href="highside.html">解説 &rarr;</a></td>
+            </tr>
+            <tr>
+              <td class="cs-symptom">まっすぐ走らない</td>
+              <td class="cs-points">ステアリングのガタ / トリム0 / Fトー調整 / サス左右差</td>
+              <td class="cs-link"><a href="straight-line.html">解説 &rarr;</a></td>
+            </tr>
+            <tr>
+              <td class="cs-symptom">初期が敏感・ピクピク</td>
+              <td class="cs-points">送信機EXP / サーボホーン短く / Fトーゼロ / Fリバウンド増</td>
+              <td class="cs-link"><a href="twitchy-steering.html">解説 &rarr;</a></td>
+            </tr>
+            <tr>
+              <td class="cs-symptom">ギャップ・縁石で跳ねる</td>
+              <td class="cs-points">車高+1mm / リバウンド増 / バネ・オイル柔 / スタビ外す</td>
+              <td class="cs-link"><a href="bumpy-track-setup.html">解説 &rarr;</a></td>
+            </tr>
+            <tr>
+              <td class="cs-symptom">ブレーキ・進入で巻く</td>
+              <td class="cs-points">ブレーキ70%へ / 直線で減速終える / ドラッグブレーキ減</td>
+              <td class="cs-link"><a href="braking-stability.html">解説 &rarr;</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="filter-tabs" role="tablist" aria-label="カテゴリ絞り込み">
+      <button type="button" class="filter-tab is-active" data-filter="all" role="tab" aria-selected="true">すべて (20)</button>
+      <button type="button" class="filter-tab" data-filter="symptom" role="tab" aria-selected="false">&#x1F6A8; 症状別 (7)</button>
+      <button type="button" class="filter-tab" data-filter="parts" role="tab" aria-selected="false">&#x1F527; パーツ別 (10)</button>
+      <button type="button" class="filter-tab" data-filter="surface" role="tab" aria-selected="false">&#x1F3C1; 路面・環境 (3)</button>
+    </div>
+
+    <section class="category-section" data-category="symptom">
+      <h2 class="category-title">&#x1F6A8; 症状から探す（トラブルシューティング）</h2>
+      <div class="tip-list">
+        <a href="understeer.html" class="tip-row">
+          <span class="tip-icon" aria-hidden="true">&#x21AA;&#xFE0F;</span>
+          <div class="tip-main">
+            <div class="tip-title">RCカーが曲がらない（アンダー）ときに見直したいところ</div>
+            <div class="tip-meta">ハンドリング / 旋回</div>
+          </div>
+          <span class="tip-arrow" aria-hidden="true">&rarr;</span>
         </a>
 
-        <a href="rear-slide.html" class="card">
-          <div class="card-tag">グリップ / 安定性</div>
-          <h2>RCカーのリヤが滑る・スピンするときに見直したいところ</h2>
-          <p>コーナー途中でのスピンや立ち上がりで抜けるときに。<br>キャンバー・ウイング・足の硬さ・トーイン・デフの考え方。</p>
-          <div class="more">記事を読む &rarr;</div>
+        <a href="rear-slide.html" class="tip-row">
+          <span class="tip-icon" aria-hidden="true">&#x1F300;</span>
+          <div class="tip-main">
+            <div class="tip-title">RCカーのリヤが滑る・スピンするときに見直したいところ</div>
+            <div class="tip-meta">グリップ / 安定性</div>
+          </div>
+          <span class="tip-arrow" aria-hidden="true">&rarr;</span>
         </a>
 
-        <a href="highside.html" class="card">
-          <div class="card-tag">転倒 / ハイグリップ対策</div>
-          <h2>RCカーがハイサイド（転倒）するときに見直したいところ</h2>
-          <p>コーナーで急にイン側が浮いてコロンと転ぶときに。<br>舵角・キャンバー・車高・ダンパー・リバウンドの対策 5 選。</p>
-          <div class="more">記事を読む &rarr;</div>
+        <a href="highside.html" class="tip-row">
+          <span class="tip-icon" aria-hidden="true">&#x26A0;&#xFE0F;</span>
+          <div class="tip-main">
+            <div class="tip-title">RCカーがハイサイド（転倒）するときに見直したいところ</div>
+            <div class="tip-meta">転倒 / ハイグリップ対策</div>
+          </div>
+          <span class="tip-arrow" aria-hidden="true">&rarr;</span>
         </a>
 
-        <a href="straight-line.html" class="card">
-          <div class="card-tag">直進安定性 / アライメント</div>
-          <h2>RCカーがまっすぐ走らないときに見直したいところ</h2>
-          <p>直線で左右に流れる、トリムが合わないときに。<br>ステアリングのガタ・トー角・サスの渋り・左右差の対策 5 選。</p>
-          <div class="more">記事を読む &rarr;</div>
+        <a href="straight-line.html" class="tip-row">
+          <span class="tip-icon" aria-hidden="true">&#x2195;&#xFE0F;</span>
+          <div class="tip-main">
+            <div class="tip-title">RCカーがまっすぐ走らないときに見直したいところ</div>
+            <div class="tip-meta">直進安定性 / アライメント</div>
+          </div>
+          <span class="tip-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+
+        <a href="twitchy-steering.html" class="tip-row">
+          <span class="tip-icon" aria-hidden="true">&#x26A1;</span>
+          <div class="tip-main">
+            <div class="tip-title">RCカーのステアリング初期が敏感すぎる・ピクピクするときの対策</div>
+            <div class="tip-meta">初期反応 / 操縦性</div>
+          </div>
+          <span class="tip-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+
+        <a href="bumpy-track-setup.html" class="tip-row">
+          <span class="tip-icon" aria-hidden="true">&#x3030;&#xFE0F;</span>
+          <div class="tip-main">
+            <div class="tip-title">RCカーがギャップや縁石で跳ねる・落ち着かないときの対策</div>
+            <div class="tip-meta">路面追従性 / 段差・縁石</div>
+          </div>
+          <span class="tip-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+
+        <a href="braking-stability.html" class="tip-row">
+          <span class="tip-icon" aria-hidden="true">&#x1F6D1;</span>
+          <div class="tip-main">
+            <div class="tip-title">RCカーのブレーキ・コーナー進入でお尻が出る・姿勢が乱れる対策</div>
+            <div class="tip-meta">減速安定性 / 進入スピン</div>
+          </div>
+          <span class="tip-arrow" aria-hidden="true">&rarr;</span>
         </a>
       </div>
     </section>
 
-    <section class="category-section">
-      <h2 class="category-title">&#x1F6E0;&#xFE0F; 調整パーツ・機構から探す（セッティングの基本）</h2>
-      <div class="card-grid">
-        <a href="damper-spring.html" class="card">
-          <div class="card-tag">足回り / サスペンション</div>
-          <h2>RCカーのダンパーオイルとスプリングの基本と選び方</h2>
-          <p>硬さ選びや前後バランスに迷ったときに。<br>オイルとスプリングの役割の違い、前後バランス、ダンパー角度の考え方。</p>
-          <div class="more">記事を読む &rarr;</div>
+    <section class="category-section" data-category="parts">
+      <h2 class="category-title">&#x1F527; 調整パーツ・機構から探す（セッティングの基本）</h2>
+      <div class="tip-list">
+        <a href="tire-insert-setup.html" class="tip-row">
+          <span class="tip-icon" aria-hidden="true">&#x1F6DE;</span>
+          <div class="tip-main">
+            <div class="tip-title">RCカーのタイヤとインナーの選び方・組み合わせの基本</div>
+            <div class="tip-meta">タイヤ / コンパウンド・インナー</div>
+          </div>
+          <span class="tip-arrow" aria-hidden="true">&rarr;</span>
         </a>
 
-        <a href="diff-4wd.html" class="card">
-          <div class="card-tag">駆動系 / トラクション</div>
-          <h2>RCカー（4WD）のデフの選び方とセッティングの基本</h2>
-          <p>スプール・ギヤデフ・ボールデフの使い分けに。<br>前後の組み合わせ、オイル粘度による旋回と加速の違い、路面対策。</p>
-          <div class="more">記事を読む &rarr;</div>
+        <a href="damper-spring.html" class="tip-row">
+          <span class="tip-icon" aria-hidden="true">&#x1F529;</span>
+          <div class="tip-main">
+            <div class="tip-title">RCカーのダンパーオイルとスプリングの基本と選び方</div>
+            <div class="tip-meta">足回り / サスペンション</div>
+          </div>
+          <span class="tip-arrow" aria-hidden="true">&rarr;</span>
         </a>
 
-        <a href="diff-2wd.html" class="card">
-          <div class="card-tag">駆動系 / 2WDセッティング</div>
-          <h2>RCカー（2WD）のデフの選び方とセッティング</h2>
-          <p>後輪駆動（RWD）と前輪駆動（FWD）のデフ調整に。<br>RWDの巻き・スピン防止とトラクション、FWDの加速と曲がりの両立。</p>
-          <div class="more">記事を読む &rarr;</div>
+        <a href="diff-4wd.html" class="tip-row">
+          <span class="tip-icon" aria-hidden="true">&#x2699;&#xFE0F;</span>
+          <div class="tip-main">
+            <div class="tip-title">RCカー（4WD）のデフの選び方とセッティングの基本</div>
+            <div class="tip-meta">駆動系 / 4WDトラクション</div>
+          </div>
+          <span class="tip-arrow" aria-hidden="true">&rarr;</span>
         </a>
 
-        <a href="camber-angle.html" class="card">
-          <div class="card-tag">足回り / アライメント</div>
-          <h2>RCカーのキャンバー角の基本と合わせ方</h2>
-          <p>リヤの接地感向上やタイヤ偏摩耗の防止に。<br>起こす・寝かせるの違い、リヤ1度基準の理由、フロントの味付け。</p>
-          <div class="more">記事を読む &rarr;</div>
+        <a href="diff-2wd.html" class="tip-row">
+          <span class="tip-icon" aria-hidden="true">&#x2699;&#xFE0F;</span>
+          <div class="tip-main">
+            <div class="tip-title">RCカー（2WD）のデフの選び方とセッティング</div>
+            <div class="tip-meta">駆動系 / 2WD（RWD・FWD）</div>
+          </div>
+          <span class="tip-arrow" aria-hidden="true">&rarr;</span>
         </a>
 
-        <a href="toe-angle.html" class="card">
-          <div class="card-tag">足回り / アライメント</div>
-          <h2>RCカーのトー角の基本と走りの違い（トーイン・トーアウト）</h2>
-          <p>初期の曲がりやすさとリヤの安定性のバランスに。<br>フロントトーアウトの効果、リヤトーインと旋回スピード、付けすぎの罠。</p>
-          <div class="more">記事を読む &rarr;</div>
+        <a href="camber-angle.html" class="tip-row">
+          <span class="tip-icon" aria-hidden="true">&#x1F4D0;</span>
+          <div class="tip-main">
+            <div class="tip-title">RCカーのキャンバー角の基本と合わせ方</div>
+            <div class="tip-meta">足回り / アライメント</div>
+          </div>
+          <span class="tip-arrow" aria-hidden="true">&rarr;</span>
         </a>
 
-        <a href="ride-height-droop.html" class="card">
-          <div class="card-tag">足回り / 車高・ストローク</div>
-          <h2>RCカーの車高とリバウンドの基本と合わせ方</h2>
-          <p>セッティングの基準となる車高と路面追従性に。<br>前後の車高バランス、リバウンド（ドループ）の役割、底付きの防ぎ方。</p>
-          <div class="more">記事を読む &rarr;</div>
+        <a href="toe-angle.html" class="tip-row">
+          <span class="tip-icon" aria-hidden="true">&#x1F4CF;</span>
+          <div class="tip-main">
+            <div class="tip-title">RCカーのトー角の基本と走りの違い（トーイン・トーアウト）</div>
+            <div class="tip-meta">足回り / アライメント</div>
+          </div>
+          <span class="tip-arrow" aria-hidden="true">&rarr;</span>
         </a>
 
-        <a href="stabilizer-setup.html" class="card">
-          <div class="card-tag">足回り / ロール制御</div>
-          <h2>RCカーのスタビライザーの役割とセッティングの基本</h2>
-          <p>ロールを抑えてシャープに曲がりたいときに。<br>スプリングとの違い、前後のバランス、路面に合わせた使い分け。</p>
-          <div class="more">記事を読む &rarr;</div>
+        <a href="ride-height-droop.html" class="tip-row">
+          <span class="tip-icon" aria-hidden="true">&#x2195;&#xFE0F;</span>
+          <div class="tip-main">
+            <div class="tip-title">RCカーの車高とリバウンドの基本と合わせ方</div>
+            <div class="tip-meta">足回り / 車高・ストローク</div>
+          </div>
+          <span class="tip-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+
+        <a href="stabilizer-setup.html" class="tip-row">
+          <span class="tip-icon" aria-hidden="true">&#x1F517;</span>
+          <div class="tip-main">
+            <div class="tip-title">RCカーのスタビライザーの役割とセッティングの基本</div>
+            <div class="tip-meta">足回り / ロール制御</div>
+          </div>
+          <span class="tip-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+
+        <a href="body-wing-aero.html" class="tip-row">
+          <span class="tip-icon" aria-hidden="true">&#x1F3CE;&#xFE0F;</span>
+          <div class="tip-main">
+            <div class="tip-title">RCカーのボディとリヤウイングの空力・搭載位置セッティング</div>
+            <div class="tip-meta">空力 / ボディ・ウイング</div>
+          </div>
+          <span class="tip-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+
+        <a href="chassis-flex.html" class="tip-row">
+          <span class="tip-icon" aria-hidden="true">&#x1F527;</span>
+          <div class="tip-main">
+            <div class="tip-title">RCカーのシャーシ剛性・アッパーデッキのビス調整の基本</div>
+            <div class="tip-meta">シャーシ / しなり・剛性</div>
+          </div>
+          <span class="tip-arrow" aria-hidden="true">&rarr;</span>
         </a>
       </div>
     </section>
 
-    <section class="category-section">
+    <section class="category-section" data-category="surface">
       <h2 class="category-title">&#x1F3C1; 路面・環境から探す（コース対策）</h2>
-      <div class="card-grid">
-        <a href="carpet-setup.html" class="card">
-          <div class="card-tag">路面対策 / ハイグリップ</div>
-          <h2>カーペット路面のRCカー基本セッティング（ハイグリップ・転倒対策）</h2>
-          <p>インドアカーペット特有の引っかかりや転倒に。<br>フロントギヤデフと柔らかい足回り、スペーサーによるトレッド調整。</p>
-          <div class="more">記事を読む &rarr;</div>
+      <div class="tip-list">
+        <a href="carpet-setup.html" class="tip-row">
+          <span class="tip-icon" aria-hidden="true">&#x1F7E6;</span>
+          <div class="tip-main">
+            <div class="tip-title">カーペット路面のRCカー基本セッティング（ハイグリップ・転倒対策）</div>
+            <div class="tip-meta">路面対策 / ハイグリップ</div>
+          </div>
+          <span class="tip-arrow" aria-hidden="true">&rarr;</span>
         </a>
 
-        <a href="low-grip-asphalt.html" class="card">
-          <div class="card-tag">路面対策 / 低グリップ</div>
-          <h2>低グリップ・ホコリっぽいアスファルト路面のRCカー対策</h2>
-          <p>砂浮き路面や屋外駐車場などで滑るときに。<br>スタビレス化・柔らかい足とリバウンド・キャンバー調整の考え方。</p>
-          <div class="more">記事を読む &rarr;</div>
+        <a href="low-grip-asphalt.html" class="tip-row">
+          <span class="tip-icon" aria-hidden="true">&#x1F6E3;&#xFE0F;</span>
+          <div class="tip-main">
+            <div class="tip-title">低グリップ・ホコリっぽいアスファルト路面のRCカー対策</div>
+            <div class="tip-meta">路面対策 / 低グリップ</div>
+          </div>
+          <span class="tip-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+
+        <a href="offroad-buggy-setup.html" class="tip-row">
+          <span class="tip-icon" aria-hidden="true">&#x1F3DC;&#xFE0F;</span>
+          <div class="tip-main">
+            <div class="tip-title">オフロード・バギーのジャンプ着地と足回りの基本セッティング</div>
+            <div class="tip-meta">オフロード / バギー・ダート</div>
+          </div>
+          <span class="tip-arrow" aria-hidden="true">&rarr;</span>
         </a>
       </div>
     </section>
@@ -176,6 +327,27 @@
       &copy; 2026 RC Pit Spec
     </p>
   </footer>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.filter-tab');
+      var sections = document.querySelectorAll('.category-section');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var filter = tab.getAttribute('data-filter');
+          tabs.forEach(function (t) {
+            var active = t === tab;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          sections.forEach(function (sec) {
+            var cat = sec.getAttribute('data-category');
+            sec.classList.toggle('is-hidden', filter !== 'all' && cat !== filter);
+          });
+        });
+      });
+    })();
+  </script>
 
 </body>
 </html>
