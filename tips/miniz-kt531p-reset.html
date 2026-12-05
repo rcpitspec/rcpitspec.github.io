@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>ミニッツ レディセット（KT-531P）のペアリング・ニュートラルリセット・初期化方法 | RC Pit Spec</title>
+  <meta name="description" content="京商ミニッツ レディセット付属のプロポ（Syncro KT-531P）で動かない、まっすぐ走らないときのペアリング（バインド）、車体ニュートラルリセット、送信機初期化（ファクトリーリセット）の手順をまとめました。">
+  <link rel="canonical" href="https://rcpitspec.github.io/tips/miniz-kt531p-reset.html">
+  <link rel="alternate" hreflang="ja" href="https://rcpitspec.github.io/tips/miniz-kt531p-reset.html">
+  <link rel="alternate" hreflang="en" href="https://rcpitspec.github.io/tips/en/miniz-kt531p-reset.html">
+  <link rel="alternate" hreflang="x-default" href="https://rcpitspec.github.io/tips/miniz-kt531p-reset.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ミニッツ レディセット（KT-531P）のペアリング・ニュートラルリセット・初期化方法">
+  <meta property="og:description" content="ミニッツが反応しない・まっすぐ走らないときに試したい、KT-531Pのバインドとリセット手順をわかりやすくまとめました。">
+  <meta property="og:url" content="https://rcpitspec.github.io/tips/miniz-kt531p-reset.html">
+  <link rel="stylesheet" href="tips.css?v=1">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "RC Pit Spec",
+        "item": "https://rcpitspec.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "セッティングのヒント",
+        "item": "https://rcpitspec.github.io/tips/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "ミニッツ レディセット（KT-531P）のペアリング・初期化方法",
+        "item": "https://rcpitspec.github.io/tips/miniz-kt531p-reset.html"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "ミニッツ レディセット（KT-531P）のペアリング・ニュートラルリセット・初期化方法",
+    "description": "京商ミニッツ レディセット付属のプロポ（Syncro KT-531P）で動かない、まっすぐ走らないときのペアリング（バインド）、車体ニュートラルリセット、送信機初期化（ファクトリーリセット）の手順をまとめました。",
+    "mainEntityOfPage": "https://rcpitspec.github.io/tips/miniz-kt531p-reset.html",
+    "inLanguage": "ja",
+    "publisher": {
+      "@type": "Organization",
+      "name": "RC Pit Spec",
+      "url": "https://rcpitspec.github.io/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <header class="site">
+    <div class="wrap nav">
+      <div class="left">
+        <a href="../index.html">RC <span>Pit</span> Spec</a>
+        <span class="crumb-sep">/</span>
+        <a href="index.html" class="crumb-parent">セッティングのヒント</a>
+      </div>
+      <div class="lang-switch">
+        <strong>日本語</strong> | <a href="en/miniz-kt531p-reset.html">English</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <span class="kicker">セッティングのヒント</span>
+      <h1>ミニッツ レディセット（KT-531P）のペアリング・ニュートラルリセット・初期化方法</h1>
+
+      <h2>こんなとき</h2>
+      <ul>
+        <li>送信機（Syncro KT-531P）を買い替えた、または車体が無反応で動かない</li>
+        <li>ステアリングトリムを回しきっても、車がまっすぐ走らない</li>
+        <li>ハンドルやスロットルの動きが以前と違い、プロポ側の設定がおかしく感じる</li>
+      </ul>
+
+      <h2>まず試したい5つのチェックと手順</h2>
+      <ol class="points">
+        <li><strong>まずは車体と送信機の電池残量・向きを確認する</strong> … 電池の電圧不足や接触不良が原因でペアリングが切れたように見えるケースが多い</li>
+        <li><strong>送信機が反応しないときはペアリング（バインド）をやり直す</strong> … 送信機OFF・車体ONの状態で車体のバインドボタンを長押しして接続し直す</li>
+        <li><strong>トリムで直らないズレは「車体側のニュートラルリセット」</strong> … 前輪を手でまっすぐに合わせた状態でバインドボタンを長押しし、中立位置を覚え直させる</li>
+        <li><strong>それでも挙動が変なら「KT-531P 本体の初期化（リセット）」</strong> … ST.D/RとCH4のダイヤルを左に回して電源を入れ、ステアリングとスロットルの最大位置を再学習させる</li>
+        <li><strong>設定後に ST.D/R（舵角）やトリムを好みに戻す</strong> … 初期化直後はダイヤル位置が基準状態になるため、走らせながら左右の直進と舵角を微調整する</li>
+      </ol>
+      <p class="small">※ どれも目安です。<br>車や路面で逆に感じることもあるので、一か所ずつ変えて確かめるのがおすすめです。</p>
+
+      <h2>各手順をもう少し詳しく</h2>
+
+      <h3>症状別・行う手順の目安</h3>
+      <table>
+        <tr><th>症状</th><th>行うリセット手順</th></tr>
+        <tr><td>電源を入れても車体が反応しない・プロポを替えた</td><td>ペアリング（バインド）</td></tr>
+        <tr><td>トリム調整だけでは直進が出ない・中立がズレた</td><td>車体側のニュートラルリセット</td></tr>
+        <tr><td>切れ角やスロットルの反応自体がおかしい</td><td>送信機（KT-531P）の初期化</td></tr>
+      </table>
+
+      <h3>1. ペアリング（バインド）の手順</h3>
+      <p>レディセットは出荷時に設定済みですが、別の送信機を使う場合や接続が切れた場合は次の手順で再設定できます。<br>
+        1. 送信機（KT-531P）の電源を「OFF」にしておきます。<br>
+        2. ミニッツ車体側の電源を「ON」にします。<br>
+        3. 車体基板上にある「バインドボタン」を付属のスティック等で長押しし、車体のLEDが点滅したら離します。<br>
+        4. 送信機の電源を「ON」にします。<br>
+        5. 車体のLEDが点滅から「点灯」に変わればペアリング完了です。</p>
+
+      <h3>2. 車体側のニュートラル（ステアリング中立）リセット</h3>
+      <p>「大きくクラッシュしたあとからトリムが合わない」という場合は、車体側が覚えている中立位置をリセットすると改善することがあります。<br>
+        1. 事前に送信機のステアリングトリム（ST.TRIM）を中央（ニュートラル）に戻し、送信機の電源は「OFF」のまま車体の電源を「ON」にします。<br>
+        2. 前輪を手で動かし、シャーシに対して前輪がまっすぐ前を向く位置に手で揃えます。<br>
+        3. 前輪がまっすぐの状態で車体のバインドボタンを長押しし、LEDが素早く点滅したら離します。<br>
+        4. そのまま送信機の電源を「ON」にすると、現在のタイヤ位置が新しい中立位置として記憶されます。</p>
+
+      <h3>3. 送信機（KT-531P）の初期化（ファクトリーリセット）</h3>
+      <p>車体側をリセットしても症状が改善しない場合は、送信機側のボリューム位置と操作範囲を初期化（キャリブレーション）します。<br>
+        1. ST.TRIM・TH.TRIM のダイヤルを中央（ニュートラル）にし、「ST.D/R」と「CH4」のダイヤルを左いっぱいに回します。<br>
+        2. ステアリングホイールを左いっぱいに回したまま、送信機の電源を「ON」にします。<br>
+        3. ステアリングホイールを「左 &rarr; 右 &rarr; 左 &rarr; 右」と端まで大きく回し、最後に中立へ戻します。<br>
+        4. スロットルトリガーを「前進 &rarr; 後進 &rarr; 前進 &rarr; 後進」と端まで引き押し、最後に中立へ戻します。<br>
+        5. 最後に「ST.D/R」のダイヤルを右いっぱいに回して戻し、一度送信機の電源を「OFF」にすれば初期化完了です。</p>
+
+      <h3>やりすぎ・作業時の注意</h3>
+      <p>リセット作業中はタイヤが急に動いたり飛び出したりしないよう、車体をスタンドに載せるかタイヤを浮かせた状態で作業するのが安全です。<br>
+        また、バインドボタンを強く押しすぎると基板上のスイッチを傷めることがあるため、付属のペアリングスティックなどでまっすぐ軽く押すようにしてください。</p>
+
+      <div class="related-tips">
+        <h3>あわせて見直したいトラブル・基本</h3>
+        <ul>
+          <li><a href="straight-line.html">RCカーがまっすぐ走らないときに見直したいところ &rarr;</a></li>
+          <li><a href="twitchy-steering.html">RCカーのステアリング初期が敏感すぎる・ピクピクするときの対策 &rarr;</a></li>
+          <li><a href="highside.html">RCカーがハイサイド（転倒）するときに見直したいところ &rarr;</a></li>
+          <li><a href="index.html">セッティングのヒント一覧を見る &rarr;</a></li>
+        </ul>
+      </div>
+
+      <div class="cta">
+        <h2>変えたこと、走りの変化を記録しておこう</h2>
+        <p>
+          RC Pit Spec は、RCカーのセッティングの記録・比較ができるアプリです。<br>
+          変えた調整と走りの変化を残しておけば、次に同じ悩みが出たときに見返せます。<br>
+          どこを見直せばいいか、AI に相談することもできます。
+        </p>
+        <div class="store-badges">
+          <a href="https://apps.apple.com/app/apple-store/id6761605402?pt=113277870&amp;ct=tips-miniz-kt531p-reset&amp;mt=8" class="store-badge" aria-label="App Store でダウンロード">
+            <img src="../app_store.svg" alt="Download on the App Store">
+          </a>
+          <a href="https://play.google.com/store/apps/details?id=com.rcpitspec.app&amp;utm_source=tips&amp;utm_campaign=miniz-kt531p-reset" class="store-badge" aria-label="Google Play で手に入れよう">
+            <img src="../google_play.svg" alt="Get it on Google Play">
+          </a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>
+      <a href="../privacy.html">プライバシーポリシー</a> &nbsp;|&nbsp;
+      <a href="../terms.html">利用規約</a> &nbsp;|&nbsp;
+      <a href="../tokushoho.html">特定商取引法に基づく表記</a> &nbsp;|&nbsp;
+      &copy; 2026 RC Pit Spec
+    </p>
+  </footer>
+
+</body>
+</html>
