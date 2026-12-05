@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>ミニッツ ボディ適合チェッカー（シャシー別・載せ替え確認） | RC Pit Spec</title>
+  <meta name="description" content="手持ちの京商ミニッツ（MR-03 / MR-04 / MA-030）のシャシー仕様を選ぶだけで、載せたいオートスケールボディがそのまま付くか、トレッド・モーターマウント・ホイールベース・オフセットの何を変える必要があるかすぐ検索できます。">
+  <link rel="canonical" href="https://rcpitspec.github.io/tips/miniz-body-checker.html">
+  <link rel="alternate" hreflang="ja" href="https://rcpitspec.github.io/tips/miniz-body-checker.html">
+  <link rel="alternate" hreflang="en" href="https://rcpitspec.github.io/tips/en/miniz-body-checker.html">
+  <link rel="alternate" hreflang="x-default" href="https://rcpitspec.github.io/tips/miniz-body-checker.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ミニッツ ボディ適合チェッカー（シャシー別・載せ替え確認）">
+  <meta property="og:description" content="自分のミニッツのシャシーに、狙っているボディがそのまま載るか・何を変更すれば載るかを136車種から即検索できる適合チェッカー。">
+  <meta property="og:url" content="https://rcpitspec.github.io/tips/miniz-body-checker.html">
+  <link rel="stylesheet" href="tips.css?v=4">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "RC Pit Spec",
+        "item": "https://rcpitspec.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "セッティングのヒント",
+        "item": "https://rcpitspec.github.io/tips/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "ミニッツ ボディ適合チェッカー",
+        "item": "https://rcpitspec.github.io/tips/miniz-body-checker.html"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "ミニッツ ボディ適合チェッカー（シャシー別・載せ替え確認）",
+    "description": "手持ちの京商ミニッツ（MR-03 / MR-04 / MA-030）のシャシー仕様を選ぶだけで、載せたいオートスケールボディがそのまま付くか、トレッド・モーターマウント・ホイールベース・オフセットの何を変える必要があるかすぐ検索できます。",
+    "mainEntityOfPage": "https://rcpitspec.github.io/tips/miniz-body-checker.html",
+    "inLanguage": "ja",
+    "publisher": {
+      "@type": "Organization",
+      "name": "RC Pit Spec",
+      "url": "https://rcpitspec.github.io/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <header class="site">
+    <div class="wrap nav">
+      <div class="left">
+        <a href="../index.html">RC <span>Pit</span> Spec</a>
+        <span class="crumb-sep">/</span>
+        <a href="index.html" class="crumb-parent">セッティングのヒント</a>
+      </div>
+      <div class="lang-switch">
+        <strong>日本語</strong> | <a href="en/miniz-body-checker.html">English</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <span class="kicker">セッティングのヒント</span>
+      <h1>ミニッツ ボディ適合チェッカー（シャシー別・載せ替え確認）</h1>
+      <p>自分のミニッツの現在のシャシー仕様を選び、載せたい車種名や品番（例：<code>GT-R</code>、<code>NSX</code>、<code>コルベット</code>、<code>MZP</code>）を入力すると、そのまま載るか・載せるためにどこを変更すればよいかを確認できます。</p>
+
+      <div class="checker-panel">
+        <div class="checker-controls">
+          <div class="checker-field">
+            <label for="chassisSelect">自分のシャシー仕様</label>
+            <select id="chassisSelect">
+              <option value="rwd_w_mm_ll">RWD / MR-03・MR-04（W-MM / 98mm LL）</option>
+              <option value="rwd_n_mm2_l">RWD / MR-03・MR-04（N-MM2 / 94mm L）</option>
+              <option value="rwd_w_mml_ll">MR-03EVO（W-MML / 98mm LL）</option>
+              <option value="rwd_w_lm_3l">RWD / MR-03・MR-04（W-LM / 102mm 3L）</option>
+              <option value="rwd_n_rm_m">RWD / MR-03・MR-04（N-RM / 90mm M）</option>
+              <option value="rwd_n_rm_s">RWD / MR-03（N-RM / 86mm S）</option>
+              <option value="awd_n_l">AWD / MA-020・MA-030（ナロー / 94mm L）</option>
+              <option value="awd_w_ll">AWD / MA-020・MA-030（ワイド / 98mm LL）</option>
+            </select>
+          </div>
+          <div class="checker-field">
+            <label for="bodyQuery">載せたいボディ名・品番で検索</label>
+            <input id="bodyQuery" type="search" placeholder="例: GT-R, NSX, 86, 787B, MZP244">
+          </div>
+        </div>
+        <div class="checker-toolbar">
+          <label class="checker-toggle">
+            <input type="checkbox" id="directOnly">
+            <span>そのまま載るボディだけ表示</span>
+          </label>
+          <span class="checker-count" id="resultCount"></span>
+        </div>
+      </div>
+
+      <div class="checker-results" id="checkerResults"></div>
+
+      <p class="small">※ どれも目安です。<br>車や路面で逆に感じることもあるので、一か所ずつ変えて確かめるのがおすすめです。</p>
+
+      <div class="related-tips">
+        <h3>あわせて見直したいミニッツの基本</h3>
+        <ul>
+          <li><a href="miniz-body-motor-mount.html">ミニッツのボディ選びとモーターマウント・ホイールベース・オフセット変更ガイド &rarr;</a></li>
+          <li><a href="miniz-tire-setup.html">ミニッツのタイヤ選び・左右の見分け方・ハイサイド対策 &rarr;</a></li>
+          <li><a href="miniz-readyset-first-check.html">ミニッツ レディセット走行前チェック＆最初の走り出し設定 &rarr;</a></li>
+          <li><a href="index.html">セッティングのヒント一覧を見る &rarr;</a></li>
+        </ul>
+      </div>
+
+      <div class="cta">
+        <h2>変えたこと、走りの変化を記録しておこう</h2>
+        <p>
+          RC Pit Spec は、RCカーのセッティングの記録・比較ができるアプリです。<br>
+          変えた調整と走りの変化を残しておけば、次に同じ悩みが出たときに見返せます。<br>
+          どこを見直せばいいか、AI に相談することもできます。
+        </p>
+        <div class="store-badges">
+          <a href="https://apps.apple.com/app/apple-store/id6761605402?pt=113277870&amp;ct=tips-miniz-body-checker&amp;mt=8" class="store-badge" aria-label="App Store でダウンロード">
+            <img src="../app_store.svg" alt="Download on the App Store">
+          </a>
+          <a href="https://play.google.com/store/apps/details?id=com.rcpitspec.app&amp;utm_source=tips&amp;utm_campaign=miniz-body-checker" class="store-badge" aria-label="Google Play で手に入れよう">
+            <img src="../google_play.svg" alt="Get it on Google Play">
+          </a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>
+      <a href="../privacy.html">プライバシーポリシー</a> &nbsp;|&nbsp;
+      <a href="../terms.html">利用規約</a> &nbsp;|&nbsp;
+      <a href="../tokushoho.html">特定商取引法に基づく表記</a> &nbsp;|&nbsp;
+      &copy; 2026 RC Pit Spec
+    </p>
+  </footer>
+
+  <script>
+    (function () {
+      var BODIES = [{"sys":"RWD","id":"MZP226","ja":"マクラーレン 12C GT3","en":"McLaren 12C GT3","t":"W","m":"MM","wb":"LL","fw":"N","rw":"W","fo":"1.5","ro":"2.5","mr04":true},{"sys":"RWD","id":"MZP233","ja":"Honda NSX","en":"Honda NSX","t":"W","m":"MM","wb":"LL","fw":"N","rw":"W","fo":"1.5","ro":"1.5","mr04":true},{"sys":"RWD","id":"MZP234","ja":"Audi R8 LMS 2015/2016","en":"Audi R8 LMS 2015/2016","t":"W","m":"MM","wb":"LL","fw":"N","rw":"W","fo":"1.5","ro":"1.5","mr04":true},{"sys":"RWD","id":"MZP235","ja":"マクラーレン P1 GTR","en":"McLaren P1 GTR","t":"W","m":"MM","wb":"LL","fw":"N","rw":"W","fo":"1.5","ro":"1.5","mr04":true},{"sys":"RWD","id":"MZP238PT","ja":"ペトロナス トムス SC430 2012","en":"PETRONAS TOM'S SC430 2012","t":"W","m":"MM","wb":"LL","fw":"N","rw":"W","fo":"2.0","ro":"2.0","mr04":true},{"sys":"RWD","id":"MZP239BT","ja":"アウディ R8 LMS NBR 2010 #99","en":"Audi R8 LMS NBR 2010 #99","t":"W","m":"MM","wb":"LL","fw":"N","rw":"W","fo":"2.5","ro":"3.0","mr04":true},{"sys":"RWD","id":"MZP232HR","ja":"マクラーレン F1 GTR No.51 LM 1995","en":"McLaren F1 GTR No.51 LM 1995","t":"W","m":"MM","wb":"LL","fw":"N","rw":"W","fo":"0","ro":"0","mr04":false},{"sys":"RWD","id":"MZP240","ja":"シボレー コルベット ZR1","en":"CHEVROLET CORVETTE ZR1","t":"W","m":"MM","wb":"LL","fw":"N","rw":"W","fo":"2.0","ro":"3.0","mr04":true},{"sys":"RWD","id":"MZP241","ja":"メルセデスAMG GT3","en":"Mercedes-AMG GT3","t":"W","m":"MM","wb":"LL","fw":"N","rw":"W","fo":"3.0","ro":"3.0","mr04":true},{"sys":"RWD","id":"MZP242","ja":"シボレー カマロ ZL1 1LE","en":"CHEVROLET CAMARO ZL1 1LE","t":"W","m":"MM","wb":"LL","fw":"N","rw":"W","fo":"1.5","ro":"1.5","mr04":true},{"sys":"RWD","id":"MZP243","ja":"McLaren Senna GTR","en":"McLaren Senna GTR","t":"W","m":"MM","wb":"LL","fw":"N","rw":"W","fo":"2.5","ro":"3.0","mr04":true},{"sys":"RWD","id":"MZP244","ja":"シボレー コルベット C8.R","en":"CHEVROLET CORVETTE C8.R","t":"W","m":"MM","wb":"LL","fw":"N","rw":"W","fo":"3.0","ro":"3.0","mr04":true},{"sys":"RWD","id":"MZP245","ja":"マクラーレン 12C GT3","en":"McLaren 12C GT3","t":"W","m":"MM","wb":"LL","fw":"N","rw":"W","fo":"1.5","ro":"2.5","mr04":true},{"sys":"RWD","id":"MZP246","ja":"Audi R8 LMS 2015/2016","en":"Audi R8 LMS 2015/2016","t":"W","m":"MM","wb":"LL","fw":"N","rw":"W","fo":"1.5","ro":"1.5","mr04":true},{"sys":"RWD","id":"MZP247","ja":"メルセデスAMG GT3","en":"Mercedes-AMG GT3","t":"W","m":"MM","wb":"LL","fw":"N","rw":"W","fo":"3.0","ro":"3.0","mr04":true},{"sys":"RWD","id":"MZP248","ja":"マクラーレン F1 GTR","en":"McLaren F1 GTR","t":"W","m":"MM","wb":"LL","fw":"N","rw":"W","fo":"2.5","ro":"3.0","mr04":true},{"sys":"RWD","id":"MZP249","ja":"NSX コンセプトGT","en":"NSX Concept-GT","t":"W","m":"MM","wb":"LL","fw":"N","rw":"W","fo":"1.5","ro":"1.5","mr04":true},{"sys":"RWD","id":"MZP343","ja":"ザウバーメルセデス C9","en":"SAUBER Mercedes C9","t":"W","m":"LM","wb":"3L","fw":"N","rw":"W","fo":"2.7","ro":"0.8","mr04":true},{"sys":"RWD","id":"MZP344","ja":"マツダ 787B","en":"MAZDA 787B","t":"W","m":"LM","wb":"3L","fw":"N","rw":"W","fo":"1.3","ro":"0","mr04":true},{"sys":"RWD","id":"MZP334","ja":"Toyota GT-One TS020","en":"Toyota GT-One TS020","t":"W","m":"LM","wb":"3L","fw":"N","rw":"W","fo":"3.5","ro":"1.0","mr04":true},{"sys":"RWD","id":"MZP131","ja":"ホンダ NSX","en":"Honda NSX","t":"N","m":"MM2","wb":"L","fw":"N","rw":"W","fo":"1.5","ro":"-1.0","mr04":true},{"sys":"RWD","id":"MZP152","ja":"日産 GT-R R35","en":"NISSAN GT-R R35","t":"N","m":"MM2","wb":"L","fw":"N","rw":"W","fo":"1.0","ro":"0","mr04":true},{"sys":"RWD","id":"MZP153","ja":"日産 スカイライン GT-R (R32)","en":"NISSAN SKYLINE GT-R (R32)","t":"N","m":"MM2","wb":"L","fw":"N","rw":"W","fo":"1.5","ro":"-1.0","mr04":true},{"sys":"RWD","id":"MZP154","ja":"トヨタ 86","en":"TOYOTA 86","t":"N","m":"MM2","wb":"L","fw":"N","rw":"W","fo":"1.5","ro":"-0.7","mr04":true},{"sys":"RWD","id":"MZP155","ja":"トヨタ 86 MFゴースト","en":"TOYOTA 86 MF GHOST","t":"N","m":"MM2","wb":"L","fw":"N","rw":"W","fo":"1.5","ro":"-0.7","mr04":true},{"sys":"RWD","id":"MZP140","ja":"日産 フェアレディ 240ZG","en":"NISSAN Fairlady 240ZG","t":"N","m":"RM","wb":"M","fw":"N","rw":"N","fo":"0","ro":"0","mr04":false},{"sys":"RWD","id":"MZP142","ja":"スバル インプレッサ WRX","en":"SUBARU IMPREZA WRX","t":"N","m":"RM","wb":"M","fw":"N","rw":"N","fo":"0","ro":"0","mr04":false},{"sys":"RWD","id":"MZP143","ja":"スバル インプレッサ WRC 2002","en":"SUBARU IMPREZA WRC 2002","t":"N","m":"RM","wb":"M","fw":"N","rw":"N","fo":"0","ro":"0","mr04":false},{"sys":"RWD","id":"MZP145","ja":"マツダ ロードスター","en":"MAZDA Roadster","t":"N","m":"RM","wb":"M","fw":"N","rw":"W","fo":"1.5","ro":"-1.0","mr04":true},{"sys":"RWD","id":"MZP150","ja":"ポルシェ 911 GT3 RS","en":"Porsche 911 GT3 RS","t":"N","m":"RM","wb":"M","fw":"N","rw":"W","fo":"1.5","ro":"0","mr04":true},{"sys":"RWD","id":"MZP25L3","ja":"シボレー コルベット C5-R No50 2003","en":"Chevrolet Corvette C5-R No50 2003","t":"W","m":null,"wb":"L","fw":"N","rw":"W","fo":"1.0","ro":"1.7","mr04":false},{"sys":"RWD","id":"MZX/MZP201 MZP229","ja":"フェラーリ エンツォ","en":"Ferrari ENZO","t":"W","m":null,"wb":"LL","fw":"N","rw":"W","fo":"1.0","ro":"3.0","mr04":false},{"sys":"RWD","id":"MZP202","ja":"ランボルギーニ ディアブロ VT","en":"Lamborghini Diablo VT","t":"W","m":null,"wb":"LL","fw":"N","rw":"W","fo":"0.0","ro":"2.5","mr04":false},{"sys":"RWD","id":"MZX/MZP203","ja":"マクラーレン F1","en":"McLaren F1","t":"W","m":null,"wb":"LL","fw":"N","rw":"W","fo":"0.0","ro":"0.0","mr04":false},{"sys":"RWD","id":"MZP204","ja":"BMW M3 GTR","en":"BMW M3 GTR","t":"W","m":null,"wb":"LL","fw":"N","rw":"W","fo":"0.0","ro":"0.0","mr04":false},{"sys":"RWD","id":"MZP207","ja":"ランボルギーニ ムルシエラゴ","en":"Lamborghini Murcielago","t":"W","m":null,"wb":"LL","fw":"N","rw":"W","fo":"0.0","ro":"3.0","mr04":false},{"sys":"RWD","id":"MZP211","ja":"フェラーリ FXX","en":"Ferrari FXX","t":"W","m":null,"wb":"LL","fw":"N","rw":"W","fo":"1.0","ro":"3.0","mr04":false},{"sys":"RWD","id":"MZP212JA/VP","ja":"アストンマーチンレーシング DBR9","en":"Aston Martin Racing DBR9","t":"W","m":null,"wb":"LL","fw":"N","rw":"W","fo":"1.0","ro":"2.0","mr04":false},{"sys":"RWD","id":"MZP213 BM/LA/LT/YC","ja":"マクラーレン F1 GTR BMW No.42/No. 44/No.41/No. 76","en":"McLaren F1 GTR BMW No.42/No. 44/No.41/No. 76","t":"W","m":null,"wb":"LL","fw":"N","rw":"W","fo":"2.5","ro":"3.0","mr04":false},{"sys":"RWD","id":"MZP213GD","ja":"マクラーレン F1 GTR No.39","en":"McLaren F1 GTR No.39","t":"W","m":null,"wb":"LL","fw":"N","rw":"W","fo":"2.5","ro":"3.0","mr04":false},{"sys":"RWD","id":"MZP213P","ja":"マクラーレン F1 GTR ロードカー 97","en":"McLaren F1 GTR Road Car 97","t":"W","m":null,"wb":"LL","fw":"N","rw":"W","fo":"2.5","ro":"3.0","mr04":false},{"sys":"RWD","id":"MZP214","ja":"ニッサン GT-R SUPER GT 2008","en":"Nissan GT-R SUPER GT 2008","t":"W","m":null,"wb":"LL","fw":"N","rw":"W","fo":"2.0","ro":"2.0","mr04":false},{"sys":"RWD","id":"MZP214YH","ja":"イエローハット トミカ GT-R 2008","en":"YellowHat TOMICA GT-R 2008","t":"W","m":null,"wb":"LL","fw":"N","rw":"W","fo":"2.0","ro":"2.0","mr04":false},{"sys":"RWD","id":"MZP215","ja":"ランボルギーニ ムルシエラゴ LP670","en":"Larmborghini Murcielago LP670","t":"W","m":null,"wb":"LL","fw":"N","rw":"W","fo":"0.0","ro":"3.0","mr04":false},{"sys":"RWD","id":"MZP216/MZP227","ja":"599XX","en":"599XX","t":"W","m":null,"wb":"LL","fw":"N","rw":"W","fo":"3.0","ro":"3.0","mr04":false},{"sys":"RWD","id":"MZP217","ja":"FXX エボ","en":"FXX Evo","t":"W","m":null,"wb":"LL","fw":"N","rw":"W","fo":"1.0","ro":"3.0","mr04":false},{"sys":"RWD","id":"MZP218","ja":"HSV-010 2010","en":"HSV-010 2010","t":"W","m":null,"wb":"LL","fw":"N","rw":"W","fo":"2.0","ro":"2.0","mr04":false},{"sys":"RWD","id":"MZP220","ja":"エンツォ フェラーリ GTコンセプト","en":"ENZO Ferrari GT Concept","t":"W","m":null,"wb":"LL","fw":"N","rw":"W","fo":"1.0","ro":"3.0","mr04":false},{"sys":"RWD","id":"MZP221","ja":"フェラーリ 458 イタリア GT2","en":"Ferrari 458 Italia GT2","t":"W","m":null,"wb":"LL","fw":"N","rw":"W","fo":"2.0","ro":"3.0","mr04":false},{"sys":"RWD","id":"MZP223","ja":"レクサス SC430 GT 2012","en":"LEXUS SC430 GT 2012","t":"W","m":null,"wb":"LL","fw":"N","rw":"W","fo":"2.0","ro":"2.0","mr04":false},{"sys":"RWD","id":"MZP224","ja":"LaFerrari","en":"LaFerrari","t":"W","m":null,"wb":"LL","fw":"N","rw":"W","fo":"2.5","ro":"2.5","mr04":false},{"sys":"RWD","id":"MZP225","ja":"アストンマーティンレーシング DBR9 2007","en":"Aston Martin Racing DBR9 2007","t":"W","m":null,"wb":"LL","fw":"N","rw":"W","fo":"1.0","ro":"2.0","mr04":false},{"sys":"RWD","id":"MZP228","ja":"Honda NSX CONCEPT GT","en":"Honda NSX CONCEPT GT","t":"W","m":null,"wb":"LL","fw":"N","rw":"W","fo":"1.0","ro":"1.0","mr04":false},{"sys":"RWD","id":"MZP301TD","ja":"タカタ 童夢 NSX 2003","en":"TAKATA DOME NSX 2003","t":"W","m":null,"wb":"L","fw":"N","rw":"W","fo":"0.0","ro":"0.0","mr04":false},{"sys":"RWD","id":"MZX303AD","ja":"JGTC スープラ","en":"JGTC Supra","t":"W","m":null,"wb":"L","fw":"N","rw":"W","fo":"0.0","ro":"0.0","mr04":false},{"sys":"RWD","id":"MZX303EU","ja":"JGTC スープラ","en":"JGTC Supra","t":"W","m":null,"wb":"L","fw":"N","rw":"W","fo":"0.5","ro":"0.0","mr04":false},{"sys":"RWD","id":"MZX304","ja":"フェラーリ F50","en":"Ferrari F50","t":"W","m":null,"wb":"L","fw":"N","rw":"W","fo":"0.0","ro":"2.0","mr04":false},{"sys":"RWD","id":"MZP310","ja":"フェラーリ 360 GTC","en":"Ferrari 360 GTC","t":"W","m":null,"wb":"L","fw":"N","rw":"W","fo":"1.0","ro":"1.0","mr04":false},{"sys":"RWD","id":"MZP312","ja":"フェラーリ F430","en":"Ferrari F430","t":"W","m":null,"wb":"L","fw":"N","rw":"W","fo":"1.0","ro":"1.0","mr04":false},{"sys":"RWD","id":"MZP319TM/T","ja":"トムス SC430","en":"TOMS SC430","t":"W","m":null,"wb":"L","fw":"N","rw":"W","fo":"0.0","ro":"0.0","mr04":false},{"sys":"RWD","id":"MZP321/TP","ja":"フェラーリ F40","en":"Ferrari F40","t":"W","m":null,"wb":"M","fw":"N","rw":"W","fo":"0.0","ro":"2.0","mr04":false},{"sys":"RWD","id":"MZP322/MZP335","ja":"ポルシェ 962 C LH","en":"Porsche 962 C LH","t":"W","m":null,"wb":"3L","fw":"N","rw":"W","fo":"2.7","ro":"0.8","mr04":false},{"sys":"RWD","id":"MZP323/MZP332","ja":"マツダ 787B","en":"MAZDA 787B","t":"W","m":null,"wb":"3L","fw":"N","rw":"W","fo":"1.3","ro":"0.0","mr04":false},{"sys":"RWD","id":"MZX/MZP324TD","ja":"タカタ 童夢 NSX 2007","en":"TAKATA DOME NSX 2007","t":"W","m":null,"wb":"L","fw":"N","rw":"W","fo":"2.0","ro":"2.0","mr04":false},{"sys":"RWD","id":"MZP324AR","ja":"ARTA NSX 2007","en":"ARTA NSX 2007","t":"W","m":null,"wb":"L","fw":"N","rw":"W","fo":"2.0","ro":"2.0","mr04":false},{"sys":"RWD","id":"MZP325XN","ja":"ザナヴィ ニスモ Z 2007","en":"XANAVI NISMO Z 2007","t":"W","m":null,"wb":"L","fw":"N","rw":"W","fo":"1.0","ro":"1.0","mr04":false},{"sys":"RWD","id":"MZP326FA/LH MZX326AD","ja":"ポルシェ 962 C KH No.27/No.16/No.25","en":"Porsche 962C KH No.27/No.16/No.25","t":"W","m":null,"wb":"3L","fw":"N","rw":"W","fo":"2.7","ro":"0.8","mr04":false},{"sys":"RWD","id":"MZP328","ja":"フェラーリ F430 GT","en":"Ferrari F430 GT","t":"W","m":null,"wb":"L","fw":"N","rw":"W","fo":"1.0","ro":"1.0","mr04":false},{"sys":"RWD","id":"MZP329/MZP333","ja":"ザウバーメルセデス C9","en":"SAUBER Mercedes C9","t":"W","m":null,"wb":"3L","fw":"N","rw":"W","fo":"2.7","ro":"0.8","mr04":false},{"sys":"RWD","id":"MZP330ML/W","ja":"ポルシェ 911 GT1","en":"Porsche 911 GT1","t":"W","m":null,"wb":"M","fw":"N","rw":"W","fo":"1.0","ro":"2.0","mr04":false},{"sys":"RWD","id":"MZP331CR","ja":"フェラーリ 360 チャレンジ","en":"Ferrari 360 Challenge","t":"W","m":null,"wb":"L","fw":"N","rw":"W","fo":"1.0","ro":"1.0","mr04":false},{"sys":"RWD","id":"MZP2","ja":"スバル インプレッサ WRC","en":"SUBARU IMPREZA WRC","t":"N","m":null,"wb":"M","fw":"N","rw":"N","fo":"0.0","ro":"0.0","mr04":false},{"sys":"RWD","id":"MZP3","ja":"三菱ランサーエボリューションVI WRC","en":"LANCER Evolution VI WRC","t":"N","m":null,"wb":"M","fw":"N","rw":"N","fo":"0.0","ro":"0.0","mr04":false},{"sys":"RWD","id":"MZX10","ja":"トヨタ トレノ AE86","en":"TOYOTA TRUENO AE86","t":"N","m":null,"wb":"M","fw":"N","rw":"N","fo":"0.0","ro":"0.0","mr04":false},{"sys":"RWD","id":"MZP11","ja":"日産 スカイライン GT-R KPGC10","en":"NISSAN SKYLINE GT-R KPGC10","t":"N","m":null,"wb":"M","fw":"N","rw":"N","fo":"0.0","ro":"0.0","mr04":false},{"sys":"RWD","id":"MZP13","ja":"トヨタ ヴィッツ RS","en":"TOYOTA Vitz RS","t":"N","m":null,"wb":"M","fw":"N","rw":"N","fo":"0.0","ro":"0.0","mr04":false},{"sys":"RWD","id":"MZP14","ja":"フォルクスワーゲン ニュービートル","en":"Volkswagen New Beetle","t":"N","m":null,"wb":"M","fw":"N","rw":"N","fo":"0.0","ro":"0.0","mr04":false},{"sys":"RWD","id":"MZP16","ja":"ランチア ストラトス","en":"Lancia Stratos","t":"N","m":null,"wb":"S","fw":"N","rw":"W","fo":"0.0","ro":"0.0","mr04":false},{"sys":"RWD","id":"MZX/MZP17","ja":"マツダRX-7 FC3S","en":"MAZDA RX-7 FC3S","t":"N","m":null,"wb":"M","fw":"N","rw":"N","fo":"0.0","ro":"0.0","mr04":false},{"sys":"RWD","id":"MZP20","ja":"ホンダ フィット","en":"HONDA Fit","t":"N","m":null,"wb":"M","fw":"N","rw":"N","fo":"0.0","ro":"0.0","mr04":false},{"sys":"RWD","id":"MZX/MZP22","ja":"マツダRX-7 FD3S","en":"MAZDA RX-7 FD3S","t":"N","m":null,"wb":"M","fw":"N","rw":"N","fo":"1.0","ro":"1.0","mr04":false},{"sys":"RWD","id":"MZP22KM","ja":"マツダRX-7 FD3S KYOSHO MAKERS","en":"MAZDA RX-7 FD3S KYOSHOメーカーズ","t":"N","m":null,"wb":"M","fw":"N","rw":"N","fo":"1.0","ro":"1.0","mr04":false},{"sys":"RWD","id":"MZP25WY","ja":"コルベット C5-R 2000","en":"CHEVROLET CORVETTE C5-R 2000","t":"N","m":null,"wb":"L","fw":"N","rw":"W","fo":"3.5","ro":"1.7","mr04":false},{"sys":"RWD","id":"MZX33","ja":"CLK DTM 2002 AMG メルセデス","en":"CLK DTM 2002 AMG-Mercedes","t":"N","m":null,"wb":"L","fw":"N","rw":"W","fo":"2.5","ro":"0.0","mr04":false},{"sys":"RWD","id":"MZP34P","ja":"パトロールカー スカイライン GT-R R34","en":"Police Car SKYLINE GT-R R34","t":"N","m":null,"wb":"L","fw":"N","rw":"N","fo":"0.0","ro":"0.0","mr04":false},{"sys":"RWD","id":"MZP45","ja":"ヴェイルサイド S2000","en":"VeilSide S2000","t":"N","m":null,"wb":"M","fw":"N","rw":"N","fo":"1.0","ro":"1.0","mr04":false},{"sys":"RWD","id":"MZP108","ja":"ミニ クーパー S","en":"MINI COOPERS","t":"N","m":null,"wb":"M","fw":"N","rw":"N","fo":"0.0","ro":"0.0","mr04":false},{"sys":"RWD","id":"MZP110","ja":"ランボルギーニ カウンタック LP400","en":"Lamborghini Countach LP400","t":"N","m":null,"wb":"M","fw":"N","rw":"W","fo":"1.5","ro":"0.0","mr04":false},{"sys":"RWD","id":"MZX114","ja":"ポルシェ 935 ターボ","en":"Porsche 935 TURBO","t":"N","m":null,"wb":"S","fw":"N","rw":"W","fo":"2.5","ro":"3.0","mr04":false},{"sys":"RWD","id":"MZX116","ja":"ポルシェ 934 RSRターボ","en":"Porsche 934 RSR TURBO","t":"N","m":null,"wb":"S","fw":"N","rw":"W","fo":"1.5","ro":"1.0","mr04":false},{"sys":"RWD","id":"MZX117","ja":"フェラーリ 512BB","en":"Ferrari 512BB","t":"N","m":null,"wb":"L","fw":"N","rw":"W","fo":"1.5","ro":"0.0","mr04":false},{"sys":"RWD","id":"MZX118","ja":"フォルクスワーゲン ゴルフGTI","en":"VW Golf GTI","t":"N","m":null,"wb":"M","fw":"N","rw":"N","fo":"0.0","ro":"0.0","mr04":false},{"sys":"RWD","id":"MZX/MZP119","ja":"フェアレディZ S-tune / 350Z セーフティーカー","en":"FAIRLADY Z S-tune / 350Z SAFETY CAR","t":"N","m":null,"wb":"L","fw":"N","rw":"N","fo":"0.0","ro":"0.0","mr04":false},{"sys":"RWD","id":"MZP124","ja":"ニスモ シルビア R-tune","en":"NISMO SILVIA R-tune","t":"N","m":null,"wb":"M","fw":"N","rw":"N","fo":"0.0","ro":"0.0","mr04":false},{"sys":"RWD","id":"MZP126","ja":"ポルシェ 911 GT3 RSR","en":"Porsche 911 GT3 RSR","t":"N","m":null,"wb":"M","fw":"N","rw":"W","fo":"0.5","ro":"0.0","mr04":false},{"sys":"RWD","id":"MZP126AD/FL","ja":"ポルシェ 911 GT3 RSR","en":"Porsche 911 GT3 RSR","t":"N","m":null,"wb":"M","fw":"N","rw":"W","fo":"0.0","ro":"0.0","mr04":false},{"sys":"RWD","id":"MZP127","ja":"ミニクーパーS JCW GP","en":"MINI COOPER S JCW GP","t":"N","m":null,"wb":"M","fw":"N","rw":"N","fo":"0.0","ro":"0.0","mr04":false},{"sys":"RWD","id":"MZP128","ja":"アバルト 500","en":"ABRTH 500","t":"N","m":null,"wb":"M","fw":"N","rw":"N","fo":"0.0","ro":"0.0","mr04":false},{"sys":"RWD","id":"MZP129","ja":"フェラーリ F355 チャレンジ","en":"Ferrari F355 Challenge","t":"N","m":null,"wb":"M","fw":"N","rw":"W","fo":"0.0","ro":"0.0","mr04":false},{"sys":"RWD","id":"MZP130","ja":"New ビートル ターボ S","en":"New Beetle Turbo S","t":"N","m":null,"wb":"M","fw":"N","rw":"N","fo":"0.0","ro":"0.0","mr04":false},{"sys":"RWD","id":"MZP132","ja":"Honda NSX-R 2002","en":"Honda NSX-R 2002","t":"N","m":null,"wb":"L","fw":"N","rw":"W","fo":"1.5","ro":"-1.0","mr04":false},{"sys":"RWD","id":"MZP133","ja":"ポルシェ 906","en":"Porsche 906","t":"N","m":null,"wb":"S","fw":"N","rw":"N","fo":"0.0","ro":"0.0","mr04":false},{"sys":"RWD","id":"MZP134","ja":"アバルト 695","en":"ABRTH 695","t":"N","m":null,"wb":"M","fw":"N","rw":"N","fo":"0.0","ro":"0.0","mr04":false},{"sys":"RWD","id":"MZP135","ja":"ロータス エキシージ","en":"LOTUS EXIGE","t":"N","m":null,"wb":"S","fw":"N","rw":"W","fo":"0.0","ro":"-0.7","mr04":false},{"sys":"RWD","id":"MZP136","ja":"トヨタ 86","en":"TOYOTA 86","t":"N","m":null,"wb":"L","fw":"N","rw":"W","fo":"1.5","ro":"-0.7","mr04":false},{"sys":"RWD","id":"MZP137","ja":"スバル BRZ","en":"SUBARU BRZ","t":"N","m":null,"wb":"L","fw":"N","rw":"W","fo":"1.5","ro":"-0.7","mr04":false},{"sys":"RWD","id":"MZP138","ja":"トヨタ スプリンタートレノ AE86 エアロバージョン","en":"Toyota SPRINTER TRUENO AE86 with Aero Kit","t":"N","m":null,"wb":"M","fw":"N","rw":"N","fo":"0.0","ro":"0.0","mr04":false},{"sys":"RWD","id":"MZP139","ja":"日産 GT-R R35","en":"NISSAN GT-R R35","t":"N","m":null,"wb":"L","fw":"N","rw":"W","fo":"1.0","ro":"0.0","mr04":false},{"sys":"RWD","id":"MZP141","ja":"日産 スカイライン GT-R R32","en":"NISSAN SKYLINE GT-R R32","t":"N","m":null,"wb":"L","fw":"N","rw":"W","fo":"1.5","ro":"-1.0","mr04":false},{"sys":"AWD","id":"MZP440","ja":"スバル WRX STI","en":"SUBARU WRX STI","t":"N","m":"AWD","wb":"L","fw":"N","rw":"N","fo":"1.5","ro":"1.5","notes":[]},{"sys":"AWD","id":"MZP441","ja":"ルノー メガーヌ R.S.","en":"RENAULT MEGANE R.S.","t":"N","m":"AWD","wb":"L","fw":"N","rw":"N","fo":"1.5","ro":"1.5","notes":[]},{"sys":"AWD","id":"MZP442","ja":"マツダ デミオ XDツーリング","en":"MAZDA DEMIO XD Touring","t":"N","m":"AWD","wb":"L","fw":"N","rw":"N","fo":"1.5","ro":"1.5","notes":[]},{"sys":"AWD","id":"MZP443","ja":"トヨタ プリウス PHV","en":"Toyota PRIUS PHV","t":"N","m":"AWD","wb":"L","fw":"N","rw":"N","fo":"1.5","ro":"1.5","notes":[]},{"sys":"AWD","id":"MZP445","ja":"ホンダ シビック タイプR","en":"Honda CIVIC Type R","t":"N","m":"AWD","wb":"L","fw":"N","rw":"N","fo":"1.5","ro":"1.5","notes":[]},{"sys":"AWD","id":"MZP427","ja":"日産 スカイライン GT-R (R34)","en":"NISSAN SKYLINE GT-R (R34)","t":"N","m":"AWD","wb":"L","fw":"N","rw":"N","fo":"1.0","ro":"1.0","notes":["wheelbase_change_needed"]},{"sys":"AWD","id":"MZP429WR","ja":"スバル インプレッサ WRC 2008","en":"SUBARU IMPREZA WRC 2008","t":"N","m":"AWD","wb":"L","fw":"N","rw":"W","fo":"2.5","ro":"0.0","notes":["wheelbase_change_needed"]},{"sys":"AWD","id":"MZP449","ja":"日産 スカイライン GT-R (R32) グループA","en":"NISSAN SKYLINE GT-R (R32) Group A","t":"N","m":"AWD","wb":"L","fw":"N","rw":"N","fo":"1.5","ro":"1.5","notes":["wheelbase_change_needed"]},{"sys":"AWD","id":"MZP459","ja":"日産 GT-R (R35)","en":"NISSAN GT-R (R35)","t":"N","m":"AWD","wb":"L","fw":"N","rw":"W","fo":"1.5","ro":"0.0","notes":["wheelbase_change_needed"]},{"sys":"AWD","id":"MZP469","ja":"日産 スカイライン GT-R (R32)","en":"NISSAN SKYLINE GT-R (R32)","t":"N","m":"AWD","wb":"L","fw":"N","rw":"N","fo":"1.5","ro":"1.5","notes":["wheelbase_change_needed"]},{"sys":"AWD","id":"MZP152","ja":"日産 GT-R (R35)","en":"NISSAN GT-R (R35)","t":"N","m":"AWD","wb":"L","fw":"N","rw":"W","fo":"1.0","ro":"0","notes":["mr03_body_needs_multi_offset_wheel"]},{"sys":"AWD","id":"MZP153","ja":"日産 スカイライン GT-R (R32)","en":"NISSAN SKYLINE GT-R (R32)","t":"N","m":"AWD","wb":"L","fw":"N","rw":"W","fo":"1.5","ro":"-1.0","notes":["mr03_body_needs_multi_offset_wheel"]},{"sys":"AWD","id":"MZP154","ja":"トヨタ86","en":"Toyota 86","t":"N","m":"AWD","wb":"L","fw":"N","rw":"W","fo":"1.5","ro":"-0.7","notes":["mr03_body_needs_multi_offset_wheel"]},{"sys":"AWD","id":"MZP155MF","ja":"トヨタ86 MFゴースト","en":"Toyota 86 MF GHOST","t":"N","m":"AWD","wb":"L","fw":"N","rw":"W","fo":"1.5","ro":"-0.7","notes":["mr03_body_needs_multi_offset_wheel"]},{"sys":"AWD","id":"MZP451","ja":"ダッジ チャレンジャー SRT ヘルキャット レッドアイ","en":"DODGE CHALLENGER SRT HELLCAT REDEYE","t":"W","m":"AWD","wb":"LL","fw":"N","rw":"W","fo":"1.5","ro":"1.5","notes":["ma030_width_and_wheelbase_change_needed"]},{"sys":"AWD","id":"MZP226","ja":"マクラーレン 12C GT3 2013","en":"McLaren 12C GT3 2013","t":"W","m":"AWD","wb":"LL","fw":"N","rw":"W","fo":"1.5","ro":"2.5","notes":["ma030_width_and_wheelbase_change_needed","mr03_body_needs_multi_offset_wheel"]},{"sys":"AWD","id":"MZP232HR","ja":"マクラーレン F1 GTR No.51 LM 1995","en":"McLaren F1 GTR No.51 LM 1995","t":"W","m":"AWD","wb":"LL","fw":"N","rw":"W","fo":"0","ro":"0","notes":["ma030_width_and_wheelbase_change_needed","mr03_body_needs_multi_offset_wheel"]},{"sys":"AWD","id":"MZP233","ja":"Honda NSX","en":"Honda NSX","t":"W","m":"AWD","wb":"LL","fw":"N","rw":"W","fo":"1.5","ro":"1.5","notes":["ma030_width_and_wheelbase_change_needed","mr03_body_needs_multi_offset_wheel"]},{"sys":"AWD","id":"MZP234","ja":"Audi R8 LMS 2015/2016","en":"Audi R8 LMS 2015/2016","t":"W","m":"AWD","wb":"LL","fw":"N","rw":"W","fo":"1.5","ro":"1.5","notes":["ma030_width_and_wheelbase_change_needed","mr03_body_needs_multi_offset_wheel"]},{"sys":"AWD","id":"MZP235","ja":"マクラーレン P1 GTR","en":"McLaren P1 GTR","t":"W","m":"AWD","wb":"LL","fw":"N","rw":"W","fo":"1.5","ro":"1.5","notes":["ma030_width_and_wheelbase_change_needed","mr03_body_needs_multi_offset_wheel"]},{"sys":"AWD","id":"MZP237","ja":"マクラーレン F1 GTR","en":"McLaren F1 GTR","t":"W","m":"AWD","wb":"LL","fw":"N","rw":"W","fo":"2.5","ro":"3.0","notes":["ma030_width_and_wheelbase_change_needed","mr03_body_needs_multi_offset_wheel"]},{"sys":"AWD","id":"MZP239","ja":"Audi R8 LMS 2010","en":"Audi R8 LMS 2010","t":"W","m":"AWD","wb":"LL","fw":"N","rw":"W","fo":"2.5","ro":"3.0","notes":["ma030_width_and_wheelbase_change_needed","mr03_body_needs_multi_offset_wheel"]},{"sys":"AWD","id":"MZP243","ja":"マクラーレン セナ GTR","en":"McLaren Senna GTR","t":"W","m":"AWD","wb":"LL","fw":"N","rw":"W","fo":"2.5","ro":"3.0","notes":["ma030_width_and_wheelbase_change_needed","mr03_body_needs_multi_offset_wheel"]},{"sys":"AWD","id":"MZP244","ja":"シボレー コルベット C8.R","en":"CHEVROLET CORVETTE C8.R","t":"W","m":"AWD","wb":"LL","fw":"N","rw":"W","fo":"3.0","ro":"3.0","notes":["ma030_width_and_wheelbase_change_needed","mr03_body_needs_multi_offset_wheel"]},{"sys":"AWD","id":"MZP245","ja":"Audi R8 LMS 2015/2016","en":"Audi R8 LMS 2015/2016","t":"W","m":"AWD","wb":"LL","fw":"N","rw":"W","fo":"1.5","ro":"1.5","notes":["ma030_width_and_wheelbase_change_needed","mr03_body_needs_multi_offset_wheel"]},{"sys":"AWD","id":"MZP249","ja":"NSX コンセプトGT 2014","en":"NSX Concept-GT 2014","t":"W","m":"AWD","wb":"LL","fw":"N","rw":"W","fo":"1.5","ro":"1.5","notes":["ma030_width_and_wheelbase_change_needed","mr03_body_needs_multi_offset_wheel"]},{"sys":"AWD","id":"MZP255","ja":"McLaren 720S","en":"McLaren 720S","t":"W","m":"AWD","wb":"LL","fw":"N","rw":"W","fo":"2.5","ro":"2.5","notes":["ma030_width_and_wheelbase_change_needed","mr03_body_needs_multi_offset_wheel"]}];
+      var PRESETS = {
+        rwd_w_mm_ll: { sys: 'RWD', t: 'W', m: 'MM', wb: 'LL' },
+        rwd_n_mm2_l: { sys: 'RWD', t: 'N', m: 'MM2', wb: 'L' },
+        rwd_w_mml_ll: { sys: 'RWD', t: 'W', m: 'MML', wb: 'LL' },
+        rwd_w_lm_3l: { sys: 'RWD', t: 'W', m: 'LM', wb: '3L' },
+        rwd_n_rm_m: { sys: 'RWD', t: 'N', m: 'RM', wb: 'M' },
+        rwd_n_rm_s: { sys: 'RWD', t: 'N', m: 'RM', wb: 'S' },
+        awd_n_l: { sys: 'AWD', t: 'N', m: 'AWD', wb: 'L' },
+        awd_w_ll: { sys: 'AWD', t: 'W', m: 'AWD', wb: 'LL' }
+      };
+      var WB_MM = { S: '86mm', M: '90mm', L: '94mm', LL: '98mm', '3L': '102mm', '4L': '106mm' };
+      var COMPAT_MOUNTS = {
+        S: ['RM', 'HM'],
+        M: ['RM', 'HM'],
+        L: ['RM', 'HM', 'MM2'],
+        LL: ['MM', 'MML', 'MM2'],
+        '3L': ['MM', 'LM', 'MML', 'MM2'],
+        '4L': ['MM', 'MML']
+      };
+      function treadJa(t) { return t === 'W' ? 'ワイド (W)' : 'ナロー (N)'; }
+      function widthJa(w) { return w === 'W' ? 'ワイド' : 'ナロー'; }
+      function esc(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function evaluate(b, p) {
+        if (b.sys !== p.sys) {
+          return {
+            rank: 2,
+            cls: 'fit-diff',
+            badge: '系統が異なる（' + b.sys + ' 用）',
+            diffs: ['選択中の ' + p.sys + ' とは駆動方式が異なるため、専用シャシーまたはホイール適合の確認が必要です。']
+          };
+        }
+        var diffs = [];
+        var treadOk = b.t === p.t;
+        var wbOk = b.wb === p.wb;
+        var mountOk = true;
+        var mmlNote = false;
+
+        if (!treadOk) {
+          diffs.push('フロントトレッド: ' + treadJa(p.t) + ' &rarr; ' + treadJa(b.t) + '（ロアアーム・アッパーカバー・タイロッド変更）');
+        }
+        if (p.sys === 'RWD') {
+          if (b.m) {
+            if (p.m === 'MML' && b.m === 'MM' && b.wb === 'LL') {
+              mountOk = true;
+              mmlNote = true;
+            } else if (b.m !== p.m) {
+              mountOk = false;
+              diffs.push('モーターマウント: ' + p.m + ' &rarr; ' + b.m + '（モーターケース・Tバー・ダンパーステー' + (b.m === 'LM' ? '・LM用デフ軸' : '') + '）');
+            }
+          } else {
+            var allowed = COMPAT_MOUNTS[b.wb] || [];
+            if (allowed.indexOf(p.m) === -1) {
+              mountOk = false;
+              diffs.push('モーターマウント: ' + p.m + ' は ' + b.wb + ' (' + (WB_MM[b.wb] || '') + ') 非対応のため ' + allowed.join(' / ') + ' へ変更');
+            }
+          }
+        }
+        if (!wbOk) {
+          diffs.push('ホイールベース: ' + p.wb + ' (' + (WB_MM[p.wb] || '') + ') &rarr; ' + b.wb + ' (' + (WB_MM[b.wb] || '') + ')');
+        }
+        if (mmlNote) {
+          diffs.push('MML 仕様のため、リヤホイールオフセットを標準より 2mm 小さくしてください（付属ホイール不可）');
+        }
+        if (b.notes && b.notes.indexOf('mr03_body_needs_multi_offset_wheel') !== -1) {
+          diffs.push('AWD へ載せる際は付属ホイールではなくマルチオフセットホイールを使用します');
+        }
+
+        if (treadOk && wbOk && mountOk) {
+          return {
+            rank: 0,
+            cls: 'fit-ok',
+            badge: mmlNote ? 'そのまま載る（要 -2mm オフセット）' : 'そのまま載る',
+            diffs: diffs
+          };
+        }
+        return {
+          rank: 1,
+          cls: 'fit-mod',
+          badge: '一部変更で載る',
+          diffs: diffs
+        };
+      }
+
+      var sel = document.getElementById('chassisSelect');
+      var inp = document.getElementById('bodyQuery');
+      var chk = document.getElementById('directOnly');
+      var cnt = document.getElementById('resultCount');
+      var res = document.getElementById('checkerResults');
+
+      function render() {
+        var p = PRESETS[sel.value];
+        var q = inp.value.trim().toLowerCase();
+        var onlyOk = chk.checked;
+        var list = [];
+        for (var i = 0; i < BODIES.length; i++) {
+          var b = BODIES[i];
+          if (q) {
+            var hay = (b.ja + ' ' + b.en + ' ' + b.id).toLowerCase();
+            if (hay.indexOf(q) === -1) continue;
+          }
+          var ev = evaluate(b, p);
+          if (onlyOk && ev.rank !== 0) continue;
+          list.push({ b: b, ev: ev });
+        }
+        list.sort(function (a, b) {
+          if (a.ev.rank !== b.ev.rank) return a.ev.rank - b.ev.rank;
+          return a.b.ja.localeCompare(b.b.ja, 'ja');
+        });
+        cnt.textContent = list.length + ' 件表示 / 全 ' + BODIES.length + ' 件';
+        var html = '';
+        var limit = Math.min(list.length, 80);
+        for (var j = 0; j < limit; j++) {
+          var item = list[j];
+          var b = item.b;
+          var ev = item.ev;
+          var mountStr = b.m ? b.m : '旧表 (マウント未指定)';
+          html += '<div class="checker-card">' +
+            '<div class="checker-card-head">' +
+              '<div><span class="checker-name">' + esc(b.ja) + '</span><span class="checker-id">' + esc(b.id) + (b.mr04 ? ' / MR-04対応' : '') + '</span></div>' +
+              '<span class="fit-badge ' + ev.cls + '">' + ev.badge + '</span>' +
+            '</div>' +
+            '<div class="checker-specs">' +
+              '系統: <strong>' + esc(b.sys) + '</strong> / ' +
+              'トレッド: <strong>' + treadJa(b.t) + '</strong> / ' +
+              'マウント: <strong>' + esc(mountStr) + '</strong> / ' +
+              'WB: <strong>' + esc(b.wb) + ' (' + (WB_MM[b.wb] || '') + ')</strong><br>' +
+              'タイヤ・オフセット: 前 ' + widthJa(b.fw) + ' (' + esc(b.fo) + ') / 後 ' + widthJa(b.rw) + ' (' + esc(b.ro) + ')' +
+            '</div>';
+          if (ev.diffs.length) {
+            html += '<div class="checker-diff">' + ev.diffs.join('<br>') + '</div>';
+          }
+          html += '</div>';
+        }
+        if (list.length > limit) {
+          html += '<p class="small">※ 最初の ' + limit + ' 件を表示しています。車種名や品番で絞り込むとすべて確認できます。</p>';
+        }
+        res.innerHTML = html || '<p class="small">該当するボディが見つかりませんでした。検索語を変えてお試しください。</p>';
+      }
+
+      sel.addEventListener('change', render);
+      inp.addEventListener('input', render);
+      chk.addEventListener('change', render);
+      render();
+    })();
+  </script>
+</body>
+</html>
