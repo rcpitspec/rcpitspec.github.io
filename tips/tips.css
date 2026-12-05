@@ -518,11 +518,14 @@ body.hub { line-height: 1.8; font-size: 17px; }
 }
 .checker-card-head {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 8px;
+  gap: 12px;
   margin-bottom: 6px;
+}
+.checker-card-head > div {
+  flex: 1;
+  min-width: 0;
 }
 .checker-name {
   font-size: 1rem;
@@ -536,6 +539,8 @@ body.hub { line-height: 1.8; font-size: 17px; }
   font-weight: 600;
 }
 .fit-badge {
+  flex-shrink: 0;
+  white-space: nowrap;
   display: inline-block;
   font-size: 0.76rem;
   font-weight: 700;
