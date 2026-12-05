@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>RCカーのギヤ比・ピニオンギヤ・モーター進角の基本と熱対策 | RC Pit Spec</title>
+  <meta name="description" content="RCカーの最終減速比とピニオンギヤ変更の効果、同じギヤ比でスパーとピニオンの大小を変える意味、ブラシレスモーターの進角調整と過熱（熱ダレ）対策をまとめました。">
+  <link rel="canonical" href="https://rcpitspec.github.io/tips/gear-ratio-pinion.html">
+  <link rel="alternate" hreflang="ja" href="https://rcpitspec.github.io/tips/gear-ratio-pinion.html">
+  <link rel="alternate" hreflang="en" href="https://rcpitspec.github.io/tips/en/gear-ratio-pinion.html">
+  <link rel="alternate" hreflang="x-default" href="https://rcpitspec.github.io/tips/gear-ratio-pinion.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="RCカーのギヤ比・ピニオンギヤ・モーター進角の基本と熱対策">
+  <meta property="og:description" content="コースに合わせたピニオン変更、モーター前後位置と重量配分の変化、進角によるKV変化と熱対策をわかりやすく整理。">
+  <meta property="og:url" content="https://rcpitspec.github.io/tips/gear-ratio-pinion.html">
+  <link rel="stylesheet" href="tips.css?v=1">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "RC Pit Spec",
+        "item": "https://rcpitspec.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "セッティングのヒント",
+        "item": "https://rcpitspec.github.io/tips/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "RCカーのギヤ比・ピニオンギヤ・モーター進角の基本と熱対策",
+        "item": "https://rcpitspec.github.io/tips/gear-ratio-pinion.html"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "RCカーのギヤ比・ピニオンギヤ・モーター進角の基本と熱対策",
+    "description": "RCカーの最終減速比とピニオンギヤ変更の効果、同じギヤ比でスパーとピニオンの大小を変える意味、ブラシレスモーターの進角調整と過熱（熱ダレ）対策をまとめました。",
+    "mainEntityOfPage": "https://rcpitspec.github.io/tips/gear-ratio-pinion.html",
+    "inLanguage": "ja",
+    "publisher": {
+      "@type": "Organization",
+      "name": "RC Pit Spec",
+      "url": "https://rcpitspec.github.io/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <header class="site">
+    <div class="wrap nav">
+      <div class="left">
+        <a href="../index.html">RC <span>Pit</span> Spec</a>
+        <span class="crumb-sep">/</span>
+        <a href="index.html" class="crumb-parent">セッティングのヒント</a>
+      </div>
+      <div class="lang-switch">
+        <strong>日本語</strong> | <a href="en/gear-ratio-pinion.html">English</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <span class="kicker">セッティングのヒント</span>
+      <h1>RCカーのギヤ比・ピニオンギヤ・モーター進角の基本と熱対策</h1>
+
+      <h2>こんなとき</h2>
+      <ul>
+        <li>ストレートで周りに置いていかれる、または逆にコーナーの立ち上がりが重く感じる</li>
+        <li>同じギヤ比でもスパーとピニオンの組み合わせを変える意味を知りたい</li>
+        <li>走行後にモーターや ESC が触れないほど熱くなり、後半にパワーが落ちる</li>
+      </ul>
+
+      <h2>まず試したい5つの調整</h2>
+      <ol class="points">
+        <li><strong>ピニオンギヤは 1〜2 枚ずつ変えて温度と一緒に見る</strong> … 歯数を増やす（ハイギヤード化）と最高速寄り、減らす（ローギヤード化）と立ち上がり加速寄りになる</li>
+        <li><strong>タイヤ径の変化も「実質ギヤ比」として計算に入れる</strong> … 同じギヤ比でもタイヤ外径が大きいほど最高速寄り、減って小さくなると加速寄りになる</li>
+        <li><strong>同じギヤ比なら「スパー小＋ピニオン小 / スパー大＋ピニオン大」で重量配分が変わる</strong> … モーター位置が前寄りになるほど回頭性が増し、後ろ寄りになるほどリヤトラクションが増えやすい</li>
+        <li><strong>進角（タイミング）を上げすぎない</strong> … 進角を進めると高回転型（KV 値上昇）になるが、消費電流と発熱も増えるため、走行後の発熱を見越して余裕を残す</li>
+        <li><strong>触れないほど熱いときはギヤ比と駆動の重さを疑う</strong> … 過負荷や駆動系の干渉があると熱ダレや磁石の劣化につながるため、早めに走行を止めて点検する</li>
+      </ol>
+      <p class="small">※ どれも目安です。<br>車や路面で逆に感じることもあるので、一か所ずつ変えて確かめるのがおすすめです。</p>
+
+      <h2>各要素の働きと調整ポイント</h2>
+
+      <h3>1. ギヤ比（ハイギヤード vs ローギヤード）</h3>
+      <table>
+        <tr><th>方向</th><th>操作（ピニオン / スパー）</th><th>走りの変化と注意点</th></tr>
+        <tr><td>ハイギヤード（数字が小さい）</td><td>ピニオンを増やす / スパーを減らす</td><td>長いストレートで最高速が伸びやすくなります。やりすぎると立ち上がりが重くなり、モーターや ESC が過熱しやすくなります。</td></tr>
+        <tr><td>ローギヤード（数字が大きい）</td><td>ピニオンを減らす / スパーを増やす</td><td>コーナー脱出の加速が鋭く扱いやすくなります。回し切りやすいため、長い直線で伸びが足りなくなったり高回転維持で発熱したりすることがあります。</td></tr>
+      </table>
+
+      <h3>2. 同じギヤ比でも「スパー＆ピニオンの大小」で走りが変わる理由</h3>
+      <p>たとえば同じギヤ比であっても、スパーとピニオンの歯数の組み合わせを変えると、ピニオンとスパーの噛み合い位置に合わせて<strong>モーター本体の搭載位置が前後にわずかに移動</strong>します。<br>
+        モーターは RCカーの中でも特に重い部品のため、搭載位置が前寄りになる組み合わせではフロント荷重が増えて曲がりやすくなり、後ろ寄りになる組み合わせではリヤの蹴り出し感（トラクション）が出やすくなります。</p>
+
+      <h3>3. モーター進角と発熱・メンテナンス</h3>
+      <p>ブラシレスモーターの進角を進めると、無負荷回転数（KV 値）が上がって高回転寄りになります。ただし進角を上げるほど電流が増えて発熱しやすくなり、走行後の熱でさらに KV 値が上がって規定値を超えてしまうこともあります。<br>
+        また、モーターが極端な高温に達するとローターの磁石が弱まり（熱減磁）、冷えてもパワーが戻らなくなることがあります。連続走行時間を 5〜7 分程度に区切り、ギヤのバックラッシュや駆動系の引っかかり、ESC の許容ターン数もあわせて確認しておくと安心です。</p>
+
+      <div class="related-tips">
+        <h3>あわせて見直したいトラブル・基本</h3>
+        <ul>
+          <li><a href="drivetrain-maintenance.html">駆動系メンテナンス・バックラッシュ・ベアリング点検で走りを軽くする方法 &rarr;</a></li>
+          <li><a href="braking-stability.html">ブレーキで車が巻く・止まらないときに見直したいところ &rarr;</a></li>
+          <li><a href="straight-line.html">RCカーがまっすぐ走らないときに見直したいところ &rarr;</a></li>
+          <li><a href="index.html">セッティングのヒント一覧を見る &rarr;</a></li>
+        </ul>
+      </div>
+
+      <div class="cta">
+        <h2>変えたこと、走りの変化を記録しておこう</h2>
+        <p>
+          RC Pit Spec は、RCカーのセッティングの記録・比較ができるアプリです。<br>
+          変えた調整と走りの変化を残しておけば、次に同じ悩みが出たときに見返せます。<br>
+          どこを見直せばいいか、AI に相談することもできます。
+        </p>
+        <div class="store-badges">
+          <a href="https://apps.apple.com/app/apple-store/id6761605402?pt=113277870&amp;ct=tips-gear-ratio-pinion&amp;mt=8" class="store-badge" aria-label="App Store でダウンロード">
+            <img src="../app_store.svg" alt="Download on the App Store">
+          </a>
+          <a href="https://play.google.com/store/apps/details?id=com.rcpitspec.app&amp;utm_source=tips&amp;utm_campaign=gear-ratio-pinion" class="store-badge" aria-label="Google Play で手に入れよう">
+            <img src="../google_play.svg" alt="Get it on Google Play">
+          </a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>
+      <a href="../privacy.html">プライバシーポリシー</a> &nbsp;|&nbsp;
+      <a href="../terms.html">利用規約</a> &nbsp;|&nbsp;
+      <a href="../tokushoho.html">特定商取引法に基づく表記</a> &nbsp;|&nbsp;
+      &copy; 2026 RC Pit Spec
+    </p>
+  </footer>
+
+</body>
+</html>

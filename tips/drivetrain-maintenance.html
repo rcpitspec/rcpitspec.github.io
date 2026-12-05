@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>駆動系メンテナンス・バックラッシュ・ベアリング点検で走りを軽くする方法 | RC Pit Spec</title>
+  <meta name="description" content="RCカーの駆動ロスを減らし最高速・燃費・直進性を引き出すための、ピニオンとスパーのバックラッシュ調整、ベアリングの脱脂・注油、ユニバーサルシャフト干渉チェックの方法をまとめました。">
+  <link rel="canonical" href="https://rcpitspec.github.io/tips/drivetrain-maintenance.html">
+  <link rel="alternate" hreflang="ja" href="https://rcpitspec.github.io/tips/drivetrain-maintenance.html">
+  <link rel="alternate" hreflang="en" href="https://rcpitspec.github.io/tips/en/drivetrain-maintenance.html">
+  <link rel="alternate" hreflang="x-default" href="https://rcpitspec.github.io/tips/drivetrain-maintenance.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="駆動系メンテナンス・バックラッシュ・ベアリング点検で走りを軽くする方法">
+  <meta property="og:description" content="フリースピンテスト、ギヤのバックラッシュ調整、ベアリング注油、CVDの干渉確認など、走りが劇的に軽くなる駆動系チェックを整理。">
+  <meta property="og:url" content="https://rcpitspec.github.io/tips/drivetrain-maintenance.html">
+  <link rel="stylesheet" href="tips.css?v=1">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "RC Pit Spec",
+        "item": "https://rcpitspec.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "セッティングのヒント",
+        "item": "https://rcpitspec.github.io/tips/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "駆動系メンテナンス・バックラッシュ・ベアリング点検で走りを軽くする方法",
+        "item": "https://rcpitspec.github.io/tips/drivetrain-maintenance.html"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "駆動系メンテナンス・バックラッシュ・ベアリング点検で走りを軽くする方法",
+    "description": "RCカーの駆動ロスを減らし最高速・燃費・直進性を引き出すための、ピニオンとスパーのバックラッシュ調整、ベアリングの脱脂・注油、ユニバーサルシャフト干渉チェックの方法をまとめました。",
+    "mainEntityOfPage": "https://rcpitspec.github.io/tips/drivetrain-maintenance.html",
+    "inLanguage": "ja",
+    "publisher": {
+      "@type": "Organization",
+      "name": "RC Pit Spec",
+      "url": "https://rcpitspec.github.io/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <header class="site">
+    <div class="wrap nav">
+      <div class="left">
+        <a href="../index.html">RC <span>Pit</span> Spec</a>
+        <span class="crumb-sep">/</span>
+        <a href="index.html" class="crumb-parent">セッティングのヒント</a>
+      </div>
+      <div class="lang-switch">
+        <strong>日本語</strong> | <a href="en/drivetrain-maintenance.html">English</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <span class="kicker">セッティングのヒント</span>
+      <h1>駆動系メンテナンス・バックラッシュ・ベアリング点検で走りを軽くする方法</h1>
+
+      <h2>こんなとき</h2>
+      <ul>
+        <li>同じモーター・ギヤ比なのに、他の車より最高速や転がりが重く感じる</li>
+        <li>駆動系から異音（ギヤ鳴り・ゴリゴリ音）がする、またはモーターがすぐ熱くなる</li>
+        <li>ピニオンやベアリングを交換しても、どこに抵抗があるのか切り分けられない</li>
+      </ul>
+
+      <h2>まず試したい5つのチェック</h2>
+      <ol class="points">
+        <li><strong>ピニオンを外した「フリースピンテスト」で全体の重さを見る</strong> … タイヤを手で回して数秒スムーズに空転し続けるのが目安で、すぐ止まる場合は前後を切り分ける</li>
+        <li><strong>バックラッシュは「スパー1周の中で一番きつい場所」で合わせる</strong> … スパーのわずかな偏心も考慮し、最狭部でも指先でカタカタとごくわずかな遊びが残る位置にする</li>
+        <li><strong>ベアリングは「脱脂＋低粘度オイルを1滴」を基本にする</strong> … 重いグリスは回転抵抗やホコリ付着の原因になるため、軽く回るオイルを少量だけ使う</li>
+        <li><strong>ベアリングは斜めに入れず、奥までまっすぐ座らせる</strong> … ナックルやバルクヘッドに斜めに圧入すると回転が重くなり、左右差の原因にもなる</li>
+        <li><strong>ダンパーを外してフル舵角・フルバンプ時の干渉を確かめる</strong> … タイヤを回しながらサスやステアリングを動かし、「コツコツ」と引っかかりが出る場合は舵角（EPA）やジョイント角度を見直す</li>
+      </ol>
+
+      <h2>駆動ロスを減らす手順</h2>
+
+      <h3>1. バックラッシュ（ピニオンとスパーの隙間）の出し方</h3>
+      <table>
+        <tr><th>状態</th><th>起きやすい症状</th><th>調整のポイント</th></tr>
+        <tr><td>狭すぎる（きつい）</td><td>駆動が重い・高音ノイズ・モーター/ESCの発熱・ギヤ摩耗</td><td>スパーを 360° 回して一番狭い箇所を探し、わずかにカタカタと動く隙間を確保します。</td></tr>
+        <tr><td>広すぎる（ゆるい）</td><td>加減速の衝撃で歯先が欠けやすい・音が高い</td><td>薄い紙を挟む方法や指先の感触で、ガタが大きすぎない位置へ寄せます。</td></tr>
+      </table>
+
+      <h3>2. ベアリングとドライブシャフトの点検</h3>
+      <p>ホイール・ドライブシャフト・モーターを外した状態で各部の回転を指で確かめると、ゴリゴリ感や引っかかりのあるベアリングをすぐに見つけられます。<br>
+        清掃・脱脂したベアリングには低粘度オイルをごく少量（1滴程度）注油します。なお、砂やダート路面の露出するジョイント部では、湿ったグリスが砂を噛んで摩耗を早めることがあるため、ドライ系ルブや無給油で運用するケースが多いです。</p>
+
+      <h3>3. ビス長・ベルトテンション・ビス干渉の確認</h3>
+      <p>組み立て直後に駆動が急に重くなった場合は、長いビスを誤って使ってギヤボックス内部へ貫通・干渉していないかも確認します。ベルト車では、ピニオンを外してタイヤを回した瞬間にピタッと止まるほどベルトが張りすぎていないかを見直すと、転がりが大きく改善することがあります。</p>
+
+      <div class="related-tips">
+        <h3>あわせて見直したいトラブル・基本</h3>
+        <ul>
+          <li><a href="gear-ratio-pinion.html">RCカーのギヤ比・ピニオンギヤ・モーター進角の基本と熱対策 &rarr;</a></li>
+          <li><a href="straight-line.html">RCカーがまっすぐ走らないときに見直したいところ &rarr;</a></li>
+          <li><a href="chassis-flex.html">シャーシ剛性（フレックス）・アッパーデッキのビス調整 &rarr;</a></li>
+          <li><a href="index.html">セッティングのヒント一覧を見る &rarr;</a></li>
+        </ul>
+      </div>
+
+      <div class="cta">
+        <h2>変えたこと、走りの変化を記録しておこう</h2>
+        <p>
+          RC Pit Spec は、RCカーのセッティングの記録・比較ができるアプリです。<br>
+          変えた調整と走りの変化を残しておけば、次に同じ悩みが出たときに見返せます。<br>
+          どこを見直せばいいか、AI に相談することもできます。
+        </p>
+        <div class="store-badges">
+          <a href="https://apps.apple.com/app/apple-store/id6761605402?pt=113277870&amp;ct=tips-drivetrain-maintenance&amp;mt=8" class="store-badge" aria-label="App Store でダウンロード">
+            <img src="../app_store.svg" alt="Download on the App Store">
+          </a>
+          <a href="https://play.google.com/store/apps/details?id=com.rcpitspec.app&amp;utm_source=tips&amp;utm_campaign=drivetrain-maintenance" class="store-badge" aria-label="Google Play で手に入れよう">
+            <img src="../google_play.svg" alt="Get it on Google Play">
+          </a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>
+      <a href="../privacy.html">プライバシーポリシー</a> &nbsp;|&nbsp;
+      <a href="../terms.html">利用規約</a> &nbsp;|&nbsp;
+      <a href="../tokushoho.html">特定商取引法に基づく表記</a> &nbsp;|&nbsp;
+      &copy; 2026 RC Pit Spec
+    </p>
+  </footer>
+
+</body>
+</html>

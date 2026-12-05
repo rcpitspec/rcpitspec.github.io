@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>ESCセッティングの基本（パンチ・ブースト・ターボ・ドラッグブレーキ） | RC Pit Spec</title>
+  <meta name="description" content="RCカー用 ESC（電子スピードコントローラー）のパンチ、ブースト、ターボ、PWM周波数、ドラッグブレーキが走りと発熱に与える影響と調整順序をまとめました。">
+  <link rel="canonical" href="https://rcpitspec.github.io/tips/esc-tuning.html">
+  <link rel="alternate" hreflang="ja" href="https://rcpitspec.github.io/tips/esc-tuning.html">
+  <link rel="alternate" hreflang="en" href="https://rcpitspec.github.io/tips/en/esc-tuning.html">
+  <link rel="alternate" hreflang="x-default" href="https://rcpitspec.github.io/tips/esc-tuning.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ESCセッティングの基本（パンチ・ブースト・ターボ・ドラッグブレーキ）">
+  <meta property="og:description" content="路面グリップに合わせたパンチの決め方、ブーストとターボの使い分け、PWM周波数・ドラッグブレーキと温度管理を整理。">
+  <meta property="og:url" content="https://rcpitspec.github.io/tips/esc-tuning.html">
+  <link rel="stylesheet" href="tips.css?v=1">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "RC Pit Spec",
+        "item": "https://rcpitspec.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "セッティングのヒント",
+        "item": "https://rcpitspec.github.io/tips/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "ESCセッティングの基本（パンチ・ブースト・ターボ・ドラッグブレーキ）",
+        "item": "https://rcpitspec.github.io/tips/esc-tuning.html"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "ESCセッティングの基本（パンチ・ブースト・ターボ・ドラッグブレーキ）",
+    "description": "RCカー用 ESC（電子スピードコントローラー）のパンチ、ブースト、ターボ、PWM周波数、ドラッグブレーキが走りと発熱に与える影響と調整順序をまとめました。",
+    "mainEntityOfPage": "https://rcpitspec.github.io/tips/esc-tuning.html",
+    "inLanguage": "ja",
+    "publisher": {
+      "@type": "Organization",
+      "name": "RC Pit Spec",
+      "url": "https://rcpitspec.github.io/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <header class="site">
+    <div class="wrap nav">
+      <div class="left">
+        <a href="../index.html">RC <span>Pit</span> Spec</a>
+        <span class="crumb-sep">/</span>
+        <a href="index.html" class="crumb-parent">セッティングのヒント</a>
+      </div>
+      <div class="lang-switch">
+        <strong>日本語</strong> | <a href="en/esc-tuning.html">English</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <span class="kicker">セッティングのヒント</span>
+      <h1>ESCセッティングの基本（パンチ・ブースト・ターボ・ドラッグブレーキ）</h1>
+
+      <h2>こんなとき</h2>
+      <ul>
+        <li>低グリップ路面で握り始めに空転する、またはハイグリップ路面で立ち上がりが物足りない</li>
+        <li>ブーストとターボの違いや、どちらから触ればいいか分からない</li>
+        <li>スロットルを戻したときの減速感（転がり具合）やモーター発熱を整えたい</li>
+      </ul>
+
+      <h2>まず試したい5つの調整</h2>
+      <ol class="points">
+        <li><strong>路面グリップに合わせて「パンチ」を決める</strong> … 低グリップやダートでは弱め（ソフト）にして空転とギヤ負荷を抑え、ハイグリップでは強めにして鋭いダッシュを出す</li>
+        <li><strong>「ブースト → ターボ」の順番で詰める</strong> … まずブーストで中速域の加速を作り、ストレート後半の伸びが欲しいときにだけターボを足す（ゼロタイミング規定では両方使えない）</li>
+        <li><strong>進角系を上げたら 3 分ほどで温度を測る</strong> … ブーストやターボを増やすと発熱が急増しやすいため、70〜80℃ を超えるようなら数値を下げる</li>
+        <li><strong>PWM 周波数で低速トルクと滑らかさを調整する</strong> … 低め（2〜8kHz）はパンチ感が増して発熱しやすく、高め（12〜16kHz以上）は滑らかでモーター温度を抑えやすい</li>
+        <li><strong>ドラッグブレーキでコーナー進入の転がりを決める</strong> … 強めると減速しながら前荷重で頭が入りやすくなり、弱く（0〜10%）すると高速コーナーで失速しにくい</li>
+      </ol>
+      <p class="small">※ どれも目安です。<br>車や路面で逆に感じることもあるので、一か所ずつ変えて確かめるのがおすすめです。</p>
+
+      <h2>各パラメーターの働き</h2>
+
+      <h3>1. パンチ・ブースト・ターボ・PWM・ドラッグブレーキ</h3>
+      <table>
+        <tr><th>項目</th><th>役割</th><th>調整の目安</th></tr>
+        <tr><td>パンチ（Start Power）</td><td>停止〜低速からの立ち上がりの鋭さ</td><td>ホイールスピンするなら弱く、食う路面で反応が欲しいなら強くします。</td></tr>
+        <tr><td>ブースト（Boost）</td><td>回転数（RPM）上昇に合わせて段階的に進角を追加</td><td>中速域の伸びを作ります。狭いコースやオフロードでは控えめにします。</td></tr>
+        <tr><td>ターボ（Turbo）</td><td>スロットル 100% 保持の一定時間後に追加進角</td><td>長いストレートの伸び専用。短距離コースではオフにする場合も多いです。</td></tr>
+        <tr><td>PWM 周波数</td><td>スロットル制御のスイッチング周波数</td><td>1/10 の標準目安は 8〜12kHz 付近。滑らかさ重視なら高めにします。</td></tr>
+        <tr><td>ドラッグブレーキ</td><td>スロットルオフ時の自動ブレーキ量</td><td>2WD バギーの頭入れには強め、高速オンロードの転がり重視には弱めが向きます。</td></tr>
+      </table>
+
+      <h3>2. メーカーごとの数値表記と温度管理の注意</h3>
+      <p>パンチなどの設定値は、ESC メーカーによって「数字が大きいほど強い」場合と「数字が大きいほどマイルド（制限が強い）」場合が逆になっていることがあります。初めて触る ESC では取扱説明書で向きを確かめてから動かします。<br>
+        また、ブーストやターボを上げた状態で走り続けるとモーターと ESC の温度が急激に上がることがあるため、数分走らせたら一度ピットに戻して温度を確認するのが安全です。</p>
+
+      <div class="related-tips">
+        <h3>あわせて見直したいトラブル・基本</h3>
+        <ul>
+          <li><a href="gear-ratio-pinion.html">RCカーのギヤ比・ピニオンギヤ・モーター進角の基本と熱対策 &rarr;</a></li>
+          <li><a href="radio-transmitter-setup.html">プロポ設定の基本（EPA・D/R・EXP・サーボスピードの合わせ方） &rarr;</a></li>
+          <li><a href="braking-stability.html">ブレーキで車が巻く・止まらないときに見直したいところ &rarr;</a></li>
+          <li><a href="index.html">セッティングのヒント一覧を見る &rarr;</a></li>
+        </ul>
+      </div>
+
+      <div class="cta">
+        <h2>変えたこと、走りの変化を記録しておこう</h2>
+        <p>
+          RC Pit Spec は、RCカーのセッティングの記録・比較ができるアプリです。<br>
+          変えた調整と走りの変化を残しておけば、次に同じ悩みが出たときに見返せます。<br>
+          どこを見直せばいいか、AI に相談することもできます。
+        </p>
+        <div class="store-badges">
+          <a href="https://apps.apple.com/app/apple-store/id6761605402?pt=113277870&amp;ct=tips-esc-tuning&amp;mt=8" class="store-badge" aria-label="App Store でダウンロード">
+            <img src="../app_store.svg" alt="Download on the App Store">
+          </a>
+          <a href="https://play.google.com/store/apps/details?id=com.rcpitspec.app&amp;utm_source=tips&amp;utm_campaign=esc-tuning" class="store-badge" aria-label="Google Play で手に入れよう">
+            <img src="../google_play.svg" alt="Get it on Google Play">
+          </a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>
+      <a href="../privacy.html">プライバシーポリシー</a> &nbsp;|&nbsp;
+      <a href="../terms.html">利用規約</a> &nbsp;|&nbsp;
+      <a href="../tokushoho.html">特定商取引法に基づく表記</a> &nbsp;|&nbsp;
+      &copy; 2026 RC Pit Spec
+    </p>
+  </footer>
+
+</body>
+</html>

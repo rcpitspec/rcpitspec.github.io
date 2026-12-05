@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>RC ESC Tuning Guide: Punch, Boost, Turbo, PWM &amp; Drag Brake | RC Pit Spec</title>
+  <meta name="description" content="How to tune RC brushless ESC settings: matching punch to surface grip, sequencing boost and turbo timing, choosing PWM frequency, setting drag brake, and watching temperatures.">
+  <link rel="canonical" href="https://rcpitspec.github.io/tips/en/esc-tuning.html">
+  <link rel="alternate" hreflang="ja" href="https://rcpitspec.github.io/tips/esc-tuning.html">
+  <link rel="alternate" hreflang="en" href="https://rcpitspec.github.io/tips/en/esc-tuning.html">
+  <link rel="alternate" hreflang="x-default" href="https://rcpitspec.github.io/tips/esc-tuning.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="RC ESC Tuning Guide: Punch, Boost, Turbo, PWM &amp; Drag Brake">
+  <meta property="og:description" content="Dial in throttle punch, boost/turbo timing, drive frequency, and drag brake without overheating your electronics.">
+  <meta property="og:url" content="https://rcpitspec.github.io/tips/en/esc-tuning.html">
+  <link rel="stylesheet" href="../tips.css?v=1">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "RC Pit Spec",
+        "item": "https://rcpitspec.github.io/index.en.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Setup Tips",
+        "item": "https://rcpitspec.github.io/tips/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "RC ESC Tuning: Punch, Boost, Turbo & Drag Brake",
+        "item": "https://rcpitspec.github.io/tips/en/esc-tuning.html"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "RC ESC Tuning Guide: Punch, Boost, Turbo, PWM & Drag Brake",
+    "description": "How to tune RC brushless ESC settings: matching punch to surface grip, sequencing boost and turbo timing, choosing PWM frequency, setting drag brake, and watching temperatures.",
+    "mainEntityOfPage": "https://rcpitspec.github.io/tips/en/esc-tuning.html",
+    "inLanguage": "en",
+    "publisher": {
+      "@type": "Organization",
+      "name": "RC Pit Spec",
+      "url": "https://rcpitspec.github.io/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <header class="site">
+    <div class="wrap nav">
+      <div class="left">
+        <a href="../../index.en.html">RC <span>Pit</span> Spec</a>
+        <span class="crumb-sep">/</span>
+        <a href="index.html" class="crumb-parent">Setup Tips</a>
+      </div>
+      <div class="lang-switch">
+        <a href="../esc-tuning.html">日本語</a> | <strong>English</strong>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <span class="kicker">Setup Tips</span>
+      <h1>RC ESC Tuning Guide: Punch, Boost, Turbo, PWM &amp; Drag Brake</h1>
+
+      <h2>Common Symptoms</h2>
+      <ul>
+        <li>Rear tires spin on initial throttle on loose surfaces, or acceleration feels flat on high-grip tracks</li>
+        <li>Unsure how Boost and Turbo differ or which to tune first</li>
+        <li>Want cleaner corner-entry coasting or cooler motor temperatures</li>
+      </ul>
+
+      <h2>5 Adjustments to Try First</h2>
+      <ol class="points">
+        <li><strong>Match Punch (Start Power) to surface grip</strong> &hellip; Run softer punch on dirt or wet asphalt to prevent wheelspin and gear shock; raise punch on high-grip carpet or turf.</li>
+        <li><strong>Tune Boost first, then Turbo</strong> &hellip; Set Boost for mid-range pull before adding Turbo for end-of-straight speed (both are disallowed in blinky/zero-timing stock classes).</li>
+        <li><strong>Check temperatures every 3 minutes when adding timing</strong> &hellip; Electronic timing raises heat rapidly; back off if motor temperatures climb past 70&ndash;80&deg;C.</li>
+        <li><strong>Use PWM drive frequency to shape low-end feel</strong> &hellip; Lower frequencies (2&ndash;8kHz) feel punchier yet run hotter; higher frequencies (12&ndash;16kHz+) feel smoother and keep the motor cooler.</li>
+        <li><strong>Set Drag Brake for corner-entry roll speed</strong> &hellip; Higher drag brake pitches weight forward for turn-in (popular in 2WD buggy); lower values (0&ndash;10%) keep momentum flowing in fast sweepers.</li>
+      </ol>
+      <p class="small">※ These are general guidelines.<br>Setup effects can vary depending on chassis and surface grip. It's best to change one setting at a time.</p>
+
+      <h2>ESC Parameters Explained</h2>
+
+      <h3>1. Core Parameters</h3>
+      <table>
+        <tr><th>Parameter</th><th>Function</th><th>Typical Direction</th></tr>
+        <tr><td>Punch / Throttle Rate</td><td>Controls initial current ramp from rest or low speed</td><td>Lower for control on slick tracks; raise for crisp snap on high grip.</td></tr>
+        <tr><td>Boost Timing</td><td>Adds timing progressively as motor RPM climbs</td><td>Shapes mid-range pull; keep conservative on tight or bumpy tracks.</td></tr>
+        <tr><td>Turbo Timing</td><td>Adds extra timing only after holding 100% throttle past a delay</td><td>Used for long straightaways; often turned off on short technical layouts.</td></tr>
+        <tr><td>PWM Frequency</td><td>Switching frequency of motor power delivery</td><td>Around 8&ndash;12kHz is a common 1/10 baseline; go higher for smoother modulation.</td></tr>
+        <tr><td>Drag Brake</td><td>Automatic braking force when returning throttle to neutral</td><td>More helps rotate tight corners; too much can cause entry spin-outs.</td></tr>
+      </table>
+
+      <h3>2. Manufacturer Differences &amp; Heat Checks</h3>
+      <p>Check your ESC manual before changing Punch or Brake Rate—some brands define higher numbers as stronger, while others define higher numbers as softer/more limited.<br>
+        Because Boost and Turbo increase amp draw exponentially, check motor and ESC temperatures after a short 3-minute stint whenever you step timing upward.</p>
+
+      <div class="related-tips">
+        <h3>Related Guides</h3>
+        <ul>
+          <li><a href="gear-ratio-pinion.html">RC Gear Ratio, Pinion Selection &amp; Motor Timing Guide &rarr;</a></li>
+          <li><a href="radio-transmitter-setup.html">RC Radio Setup Guide: EPA, Dual Rate, Expo &amp; Servo Speed &rarr;</a></li>
+          <li><a href="braking-stability.html">Fixing Instability Under Braking &rarr;</a></li>
+          <li><a href="index.html">View All Setup Tips &rarr;</a></li>
+        </ul>
+      </div>
+
+      <div class="cta">
+        <h2>Keep Track of Every Setup Change</h2>
+        <p>
+          RC Pit Spec helps you log and compare chassis settings across practice sessions.<br>
+          Record your tire compounds, T-bar stiffness, and spring setups to build a reference you can revisit anytime.<br>
+          You can also consult the built-in AI assistant when fine-tuning your handling.
+        </p>
+        <div class="store-badges">
+          <a href="https://apps.apple.com/app/apple-store/id6761605402?pt=113277870&amp;ct=tips-en-esc-tuning&amp;mt=8" class="store-badge" aria-label="Download on the App Store">
+            <img src="../../app_store.svg" alt="Download on the App Store">
+          </a>
+          <a href="https://play.google.com/store/apps/details?id=com.rcpitspec.app&amp;utm_source=tips_en&amp;utm_campaign=esc-tuning" class="store-badge" aria-label="Get it on Google Play">
+            <img src="../../google_play.svg" alt="Get it on Google Play">
+          </a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>
+      <a href="../../privacy.en.html">Privacy Policy</a> &nbsp;|&nbsp;
+      <a href="../../terms.en.html">Terms of Service</a> &nbsp;|&nbsp;
+      <a href="../../tokushoho.html">Legal Notice</a> &nbsp;|&nbsp;
+      &copy; 2026 RC Pit Spec
+    </p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>RC Gear Ratio, Pinion Selection &amp; Motor Timing Guide | RC Pit Spec</title>
+  <meta name="description" content="How to tune RC car final drive ratios with pinion and spur gears, why motor position shifts handling at the same ratio, and how motor timing affects KV and heat.">
+  <link rel="canonical" href="https://rcpitspec.github.io/tips/en/gear-ratio-pinion.html">
+  <link rel="alternate" hreflang="ja" href="https://rcpitspec.github.io/tips/gear-ratio-pinion.html">
+  <link rel="alternate" hreflang="en" href="https://rcpitspec.github.io/tips/en/gear-ratio-pinion.html">
+  <link rel="alternate" hreflang="x-default" href="https://rcpitspec.github.io/tips/gear-ratio-pinion.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="RC Gear Ratio, Pinion Selection &amp; Motor Timing Guide">
+  <meta property="og:description" content="Balance acceleration and top speed with pinion/spur gearing, understand motor weight shift, and prevent brushless overheating.">
+  <meta property="og:url" content="https://rcpitspec.github.io/tips/en/gear-ratio-pinion.html">
+  <link rel="stylesheet" href="../tips.css?v=1">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "RC Pit Spec",
+        "item": "https://rcpitspec.github.io/index.en.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Setup Tips",
+        "item": "https://rcpitspec.github.io/tips/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "RC Gear Ratio, Pinion & Motor Timing Guide",
+        "item": "https://rcpitspec.github.io/tips/en/gear-ratio-pinion.html"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "RC Gear Ratio, Pinion Selection & Motor Timing Guide",
+    "description": "How to tune RC car final drive ratios with pinion and spur gears, why motor position shifts handling at the same ratio, and how motor timing affects KV and heat.",
+    "mainEntityOfPage": "https://rcpitspec.github.io/tips/en/gear-ratio-pinion.html",
+    "inLanguage": "en",
+    "publisher": {
+      "@type": "Organization",
+      "name": "RC Pit Spec",
+      "url": "https://rcpitspec.github.io/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <header class="site">
+    <div class="wrap nav">
+      <div class="left">
+        <a href="../../index.en.html">RC <span>Pit</span> Spec</a>
+        <span class="crumb-sep">/</span>
+        <a href="index.html" class="crumb-parent">Setup Tips</a>
+      </div>
+      <div class="lang-switch">
+        <a href="../gear-ratio-pinion.html">日本語</a> | <strong>English</strong>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <span class="kicker">Setup Tips</span>
+      <h1>RC Gear Ratio, Pinion Selection &amp; Motor Timing Guide</h1>
+
+      <h2>Common Symptoms</h2>
+      <ul>
+        <li>Car loses out on the straightaway, or feels sluggish exiting tight corners</li>
+        <li>Wondering why different spur/pinion pairs at the same final ratio feel different on track</li>
+        <li>Motor or ESC runs too hot to touch and fades late in a run</li>
+      </ul>
+
+      <h2>5 Adjustments to Try First</h2>
+      <ol class="points">
+        <li><strong>Change pinions 1&ndash;2 teeth at a time and check temperature</strong> &hellip; Larger pinions (taller gearing) raise top speed; smaller pinions (shorter gearing) sharpen corner-exit punch.</li>
+        <li><strong>Account for tire diameter as part of effective gearing</strong> &hellip; Larger tires act like taller gearing; worn tires act like shorter gearing.</li>
+        <li><strong>Use spur/pinion sizing to shift motor weight balance</strong> &hellip; Pairs that slide the motor forward increase steering bite; pairs that move it rearward boost rear traction.</li>
+        <li><strong>Avoid excessive motor timing</strong> &hellip; Advancing timing raises KV and RPM, yet also increases amp draw and heat; leave a safe margin below class KV limits.</li>
+        <li><strong>Stop early if the motor overheats</strong> &hellip; Excessive heat demagnetizes rotors permanently; inspect gearing, drivetrain drag, and ESC limits right away.</li>
+      </ol>
+      <p class="small">※ These are general guidelines.<br>Setup effects can vary depending on chassis and surface grip. It's best to change one setting at a time.</p>
+
+      <h2>How Gearing &amp; Timing Work</h2>
+
+      <h3>1. Taller vs. Shorter Final Drive Ratios</h3>
+      <table>
+        <tr><th>Direction</th><th>Gear Change</th><th>Track Effect &amp; Watchouts</th></tr>
+        <tr><td>Taller (lower FDR number)</td><td>Larger pinion / smaller spur</td><td>Increases straight-line speed, yet over-gearing makes acceleration flat and spikes motor/ESC temperatures.</td></tr>
+        <tr><td>Shorter (higher FDR number)</td><td>Smaller pinion / larger spur</td><td>Improves low-end punch and control, though extreme short gearing caps top speed and can still overheat at high RPM.</td></tr>
+      </table>
+
+      <h3>2. Why Equal Ratios Can Still Handle Differently</h3>
+      <p>Changing spur and pinion tooth counts together while keeping the same final drive ratio shifts the motor fore or aft in its mount slots.<br>
+        Because the motor is one of the heaviest rotating masses on the chassis, even a millimeter shift forward puts more weight on the front tires for sharper turn-in, whereas moving it rearward aids rear forward bite on low-grip tracks.</p>
+
+      <h3>3. Motor Timing &amp; Thermal Management</h3>
+      <p>Advancing endbell timing on a brushless motor raises KV and top-end RPM at the cost of higher current draw and heat. Heat can also push measured KV upward after a run, so leaving a buffer below spec limits is common practice.<br>
+        If a motor gets too hot to hold for a couple of seconds, pause for cooling and check gear mesh, drivetrain freeness, and ESC turn ratings before running again.</p>
+
+      <div class="related-tips">
+        <h3>Related Guides</h3>
+        <ul>
+          <li><a href="drivetrain-maintenance.html">RC Drivetrain Maintenance: Gear Mesh, Bearings &amp; Free-Spin Checks &rarr;</a></li>
+          <li><a href="braking-stability.html">Fixing Instability Under Braking &rarr;</a></li>
+          <li><a href="straight-line.html">Why Your RC Car Won't Drive Straight &rarr;</a></li>
+          <li><a href="index.html">View All Setup Tips &rarr;</a></li>
+        </ul>
+      </div>
+
+      <div class="cta">
+        <h2>Keep Track of Every Setup Change</h2>
+        <p>
+          RC Pit Spec helps you log and compare chassis settings across practice sessions.<br>
+          Record your tire compounds, T-bar stiffness, and spring setups to build a reference you can revisit anytime.<br>
+          You can also consult the built-in AI assistant when fine-tuning your handling.
+        </p>
+        <div class="store-badges">
+          <a href="https://apps.apple.com/app/apple-store/id6761605402?pt=113277870&amp;ct=tips-en-gear-ratio-pinion&amp;mt=8" class="store-badge" aria-label="Download on the App Store">
+            <img src="../../app_store.svg" alt="Download on the App Store">
+          </a>
+          <a href="https://play.google.com/store/apps/details?id=com.rcpitspec.app&amp;utm_source=tips_en&amp;utm_campaign=gear-ratio-pinion" class="store-badge" aria-label="Get it on Google Play">
+            <img src="../../google_play.svg" alt="Get it on Google Play">
+          </a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>
+      <a href="../../privacy.en.html">Privacy Policy</a> &nbsp;|&nbsp;
+      <a href="../../terms.en.html">Terms of Service</a> &nbsp;|&nbsp;
+      <a href="../../tokushoho.html">Legal Notice</a> &nbsp;|&nbsp;
+      &copy; 2026 RC Pit Spec
+    </p>
+  </footer>
+
+</body>
+</html>

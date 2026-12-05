@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>プロポ設定の基本（EPA・D/R・EXP・サーボスピードの合わせ方） | RC Pit Spec</title>
+  <meta name="description" content="RCカーのプロポ（送信機）にある EPA（エンドポイント）、D/R（デュアルレート）、EXP（エクスポネンシャル）、スロットルカーブ、サーボスピードの使い分けと設定手順をまとめました。">
+  <link rel="canonical" href="https://rcpitspec.github.io/tips/radio-transmitter-setup.html">
+  <link rel="alternate" hreflang="ja" href="https://rcpitspec.github.io/tips/radio-transmitter-setup.html">
+  <link rel="alternate" hreflang="en" href="https://rcpitspec.github.io/tips/en/radio-transmitter-setup.html">
+  <link rel="alternate" hreflang="x-default" href="https://rcpitspec.github.io/tips/radio-transmitter-setup.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="プロポ設定の基本（EPA・D/R・EXP・サーボスピードの合わせ方）">
+  <meta property="og:description" content="工具を使わずピットですぐ試せるプロポの EPA・D/R・EXP・カーブ調整で、直進安定性や立ち上がりの扱いやすさを整える方法。">
+  <meta property="og:url" content="https://rcpitspec.github.io/tips/radio-transmitter-setup.html">
+  <link rel="stylesheet" href="tips.css?v=1">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "RC Pit Spec",
+        "item": "https://rcpitspec.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "セッティングのヒント",
+        "item": "https://rcpitspec.github.io/tips/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "プロポ設定の基本（EPA・D/R・EXP・サーボスピード）",
+        "item": "https://rcpitspec.github.io/tips/radio-transmitter-setup.html"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "プロポ設定の基本（EPA・D/R・EXP・サーボスピードの合わせ方）",
+    "description": "RCカーのプロポ（送信機）にある EPA（エンドポイント）、D/R（デュアルレート）、EXP（エクスポネンシャル）、スロットルカーブ、サーボスピードの使い分けと設定手順をまとめました。",
+    "mainEntityOfPage": "https://rcpitspec.github.io/tips/radio-transmitter-setup.html",
+    "inLanguage": "ja",
+    "publisher": {
+      "@type": "Organization",
+      "name": "RC Pit Spec",
+      "url": "https://rcpitspec.github.io/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <header class="site">
+    <div class="wrap nav">
+      <div class="left">
+        <a href="../index.html">RC <span>Pit</span> Spec</a>
+        <span class="crumb-sep">/</span>
+        <a href="index.html" class="crumb-parent">セッティングのヒント</a>
+      </div>
+      <div class="lang-switch">
+        <strong>日本語</strong> | <a href="en/radio-transmitter-setup.html">English</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <span class="kicker">セッティングのヒント</span>
+      <h1>プロポ設定の基本（EPA・D/R・EXP・サーボスピードの合わせ方）</h1>
+
+      <h2>こんなとき</h2>
+      <ul>
+        <li>直線でステアリングが少し触れるだけでフラフラする、またはハイサイドしやすい</li>
+        <li>低グリップ路面でアクセルを握り始めるとすぐホイールスピンしてしまう</li>
+        <li>EPA と D/R と EXP の違いがよく分からず、どれを触ればいいか迷う</li>
+      </ul>
+
+      <h2>まず試したい5つの設定</h2>
+      <ol class="points">
+        <li><strong>デジタル設定の前に「サーボホーンの垂直出し」を確認する</strong> … トリム／サブトリムをゼロにした状態で、ホーンがサーボに対してほぼ 90° になるよう物理的に組むのが基準</li>
+        <li><strong>EPA（エンドポイント）は車体のストッパー直前で止める</strong> … 左右それぞれ最大に切ったとき、サーボがうなったりサスや Cハブに干渉したりしない位置に制限する</li>
+        <li><strong>走行中の最大切れ角は D/R（デュアルレート）で絞る</strong> … 切りすぎて失速する・転びやすいときは、EPA で決めた限界の内側で D/R を 5〜10% ほど下げて様子を見る</li>
+        <li><strong>初期の過敏さは EXP（エクスポネンシャル）でマイルドにする</strong> … 最大切れ角を変えずにニュートラル付近の立ち上がりだけを緩やかにすると、直線が安定しやすい</li>
+        <li><strong>サーボスピードやスロットルカーブで「急激な入力」をなだらかにする</strong> … 指より速すぎるサーボを少し遅くしたり、握り始めの出力を抑えたりすると繊細な操作がしやすくなる</li>
+      </ol>
+      <p class="small">※ どれも目安です。<br>車や路面で逆に感じることもあるので、一か所ずつ変えて確かめるのがおすすめです。</p>
+
+      <h2>各機能の役割と使い分け</h2>
+
+      <h3>1. EPA・D/R・EXP の違い</h3>
+      <table>
+        <tr><th>機能</th><th>何を変えるか</th><th>使われる場面</th></tr>
+        <tr><td>EPA（エンドポイント / ATV）</td><td>左右・前進・ブレーキの物理的な最大到達点</td><td>組立て時・サーボ交換時に、部品への無理な力や駆動干渉を防ぐために最初に設定します。</td></tr>
+        <tr><td>D/R（デュアルレート）</td><td>ステアリングの左右の最大切れ角を一括で増減</td><td>コース幅やグリップに合わせて、走行中に切れすぎ・ハイサイドを抑えたいときに使います。</td></tr>
+        <tr><td>EXP（エクスポネンシャル）</td><td>最大舵角は変えず、ニュートラル付近の反応カーブを変更</td><td>切り始めをマイルド（例：-10%〜-25%）にして直進性や微調整のしやすさを出したいときに有効です。</td></tr>
+      </table>
+      <p>※ EXP の「＋」と「−」の向き（どちらがマイルド側か）は送信機メーカーによって逆になることがあるため、画面のカーブグラフを見て「中央付近の傾きが寝る方向」を確かめると安心です。</p>
+
+      <h3>2. スロットルカーブとサーボスピード</h3>
+      <p>低グリップ路面や砂の浮いた路面では、スロットル側の EXP やスロットルカーブで<strong>握り始め〜中間域の立ち上がりを滑らかに抑える</strong>と、急なホイールスピンを防ぎやすくなります。<br>
+        また、応答が速いデジタルサーボでステアリングがピクピク神経質な場合は、プロポのサーボスピードを少しだけ落とすとマシンの挙動が落ち着き、ラインをトレースしやすくなります。</p>
+
+      <div class="related-tips">
+        <h3>あわせて見直したいトラブル・基本</h3>
+        <ul>
+          <li><a href="twitchy-steering.html">RCカーのステアリング初期が敏感すぎる・ピクピクするときの対策 &rarr;</a></li>
+          <li><a href="straight-line.html">RCカーがまっすぐ走らないときに見直したいところ &rarr;</a></li>
+          <li><a href="highside.html">RCカーがハイサイド（転倒）するときに見直したいところ &rarr;</a></li>
+          <li><a href="index.html">セッティングのヒント一覧を見る &rarr;</a></li>
+        </ul>
+      </div>
+
+      <div class="cta">
+        <h2>変えたこと、走りの変化を記録しておこう</h2>
+        <p>
+          RC Pit Spec は、RCカーのセッティングの記録・比較ができるアプリです。<br>
+          変えた調整と走りの変化を残しておけば、次に同じ悩みが出たときに見返せます。<br>
+          どこを見直せばいいか、AI に相談することもできます。
+        </p>
+        <div class="store-badges">
+          <a href="https://apps.apple.com/app/apple-store/id6761605402?pt=113277870&amp;ct=tips-radio-transmitter-setup&amp;mt=8" class="store-badge" aria-label="App Store でダウンロード">
+            <img src="../app_store.svg" alt="Download on the App Store">
+          </a>
+          <a href="https://play.google.com/store/apps/details?id=com.rcpitspec.app&amp;utm_source=tips&amp;utm_campaign=radio-transmitter-setup" class="store-badge" aria-label="Google Play で手に入れよう">
+            <img src="../google_play.svg" alt="Get it on Google Play">
+          </a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>
+      <a href="../privacy.html">プライバシーポリシー</a> &nbsp;|&nbsp;
+      <a href="../terms.html">利用規約</a> &nbsp;|&nbsp;
+      <a href="../tokushoho.html">特定商取引法に基づく表記</a> &nbsp;|&nbsp;
+      &copy; 2026 RC Pit Spec
+    </p>
+  </footer>
+
+</body>
+</html>
