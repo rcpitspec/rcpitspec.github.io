@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>ミニッツのモーター・ギヤ比・プロポ／受信機対応ガイド | RC Pit Spec</title>
+  <meta name="description" content="京商ミニッツ（MINI-Z）のブラシレスモーター色（赤8500KV・青5600KV・緑4100KV）と回転リミッター、ピニオン＆スパーギヤ比（6T〜9T×44T / AWD 15T×31T）、レディセットとEVO系の送信機・受信機対応を整理。">
+  <link rel="canonical" href="https://rcpitspec.github.io/tips/miniz-motor-gear-radio.html">
+  <link rel="alternate" hreflang="ja" href="https://rcpitspec.github.io/tips/miniz-motor-gear-radio.html">
+  <link rel="alternate" hreflang="en" href="https://rcpitspec.github.io/tips/en/miniz-motor-gear-radio.html">
+  <link rel="alternate" hreflang="x-default" href="https://rcpitspec.github.io/tips/miniz-motor-gear-radio.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ミニッツのモーター・ギヤ比・プロポ／受信機対応ガイド">
+  <meta property="og:description" content="ミニッツのブラシレスモーターKV値、ピニオンとスパーの組み合わせ、レディセット・EVOそれぞれのプロポ／レシーバーユニット互換をまとめました。">
+  <meta property="og:url" content="https://rcpitspec.github.io/tips/miniz-motor-gear-radio.html">
+  <link rel="stylesheet" href="tips.css?v=1">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "RC Pit Spec",
+        "item": "https://rcpitspec.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "セッティングのヒント",
+        "item": "https://rcpitspec.github.io/tips/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "ミニッツのモーター・ギヤ比・プロポ／受信機対応ガイド",
+        "item": "https://rcpitspec.github.io/tips/miniz-motor-gear-radio.html"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "ミニッツのモーター・ギヤ比・プロポ／受信機対応ガイド",
+    "description": "京商ミニッツ（MINI-Z）のブラシレスモーター色（赤8500KV・青5600KV・緑4100KV）と回転リミッター、ピニオン＆スパーギヤ比（6T〜9T×44T / AWD 15T×31T）、レディセットとEVO系の送信機・受信機対応を整理。",
+    "mainEntityOfPage": "https://rcpitspec.github.io/tips/miniz-motor-gear-radio.html",
+    "inLanguage": "ja",
+    "publisher": {
+      "@type": "Organization",
+      "name": "RC Pit Spec",
+      "url": "https://rcpitspec.github.io/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <header class="site">
+    <div class="wrap nav">
+      <div class="left">
+        <a href="../index.html">RC <span>Pit</span> Spec</a>
+        <span class="crumb-sep">/</span>
+        <a href="index.html" class="crumb-parent">セッティングのヒント</a>
+      </div>
+      <div class="lang-switch">
+        <strong>日本語</strong> | <a href="en/miniz-motor-gear-radio.html">English</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <span class="kicker">セッティングのヒント</span>
+      <h1>ミニッツのモーター・ギヤ比・プロポ／受信機対応ガイド</h1>
+
+      <h2>こんなとき</h2>
+      <ul>
+        <li>ミニッツのブラシレスモーター（赤・青・緑など）の速さや違いが分からない</li>
+        <li>コースの大きさに合わせてピニオンギヤ（6T〜9T）をどう選べばいいか迷う</li>
+        <li>レディセットと EVO シリーズで、使えるプロポや受信機ユニットがどう違うか整理したい</li>
+      </ul>
+
+      <h2>まず押さえたい5つのポイント</h2>
+      <ol class="points">
+        <li><strong>ブラシレスモーターは「色」で KV 帯が分かれている</strong> … 緑（4100KV）がマイルド、青（5600KV）が中間、赤（8500KV）がハイパワーの定番</li>
+        <li><strong>ピニオン交換は 1T ずつ試して温度と立ち上がりを見る</strong> … RWD は 6T〜9T × スパー 44T が基本で、歯数を上げると最高速寄り、下げると加速と扱いやすさ寄りになる</li>
+        <li><strong>MR-03EVO 用と MR-04EVO2 用ではモーターのセンサー有無が異なる</strong> … MR-03EVO 系はセンサーレス（MZ604〜606 等）、MR-04EVO2 系はセンサード（MZ704〜706 等）を使う</li>
+        <li><strong>EVO 系は「使う送信機に合わせたレシーバーユニット」を載せて使う</strong> … KT-531P 用・フタバ用・KO 用・Noble 用など受信ユニットの交換でプロポを選べる</li>
+        <li><strong>レディセットは KT-531P 標準だが、対応モジュールで上位プロポも使える</strong> … FLYSKY の対応モジュール等を使うと、T4PM Plus / T10PX / Noble NB4 等と接続できる組み合わせがある</li>
+      </ol>
+      <p class="small">※ どれも目安です。<br>車や路面で逆に感じることもあるので、一か所ずつ変えて確かめるのがおすすめです。</p>
+
+      <h2>モーター・ギヤ・プロポの整理</h2>
+
+      <h3>1. ブラシレスモーターの色と KV 帯の目安</h3>
+      <table>
+        <tr><th>カラー</th><th>KV 値（目安）</th><th>センサーレス / センサード品番例</th><th>性格</th></tr>
+        <tr><td>緑（グリーン）</td><td>4100KV</td><td>MZ606 / MZ706</td><td>出力が穏やかで、狭いコースや初心者〜ナロー系でも扱いやすい</td></tr>
+        <tr><td>青（ブルー）</td><td>5600KV</td><td>MZ605 / MZ705</td><td>速度とコントロール性のバランスが良く、幅広く使われる中間クラス</td></tr>
+        <tr><td>赤（レッド）</td><td>8500KV</td><td>MZ604 / MZ704</td><td>ストレートが速くパワフル。ワイド車や広いレイアウト向け</td></tr>
+      </table>
+      <p>※ MR-04EVO2 の新しい I.C.S. 対応基板では、クラス規定に合わせたモーター種別（赤・青・緑）の回転リミッター設定も可能です。</p>
+
+      <h3>2. ピニオンギヤとスパーギヤの目安</h3>
+      <p><strong>RWD（MR-03 / MR-04）</strong>では 44T スパーに対して <strong>6T〜9T</strong> のピニオンを使うのが基本です（コースが狭い・立ち上がりを重視したいときは 6T〜7T、長いストレートで伸ばしたいときは 8T〜9T）。<br>
+        <strong>AWD（MA-030 等）</strong>では 31T スパー × 15T ピニオン（または 29T × 17T 等）のように専用スパーとの組み合わせでギヤ比を変えます。ピニオンを替えたりモーターを載せ替えたりしたときは、バックラッシュ（ギヤの噛み合わせのわずかな遊び）と走行後のモーター温度を確認します。</p>
+
+      <h3>3. レディセットと EVO 系の送信機・受信機対応</h3>
+      <p><strong>レディセット（RWD / AWD / FWD 等）</strong>は送信機 KT-531P（FHSS）が付属し、受信基板が車体一体型です。手持ちの上位プロポを使いたい場合は、FLYSKY 製モジュール（82151-11）等に対応する組み合わせ（Noble NB4 / フタバ T4PM Plus・T6PV・T10PX 等）が用意されています。<br>
+        一方、<strong>EVO 系（MR-03EVO / MA-030EVO / MR-04EVO2）</strong>は受信機が別体ユニット式で、KT-531P 用（82041）、フタバ用（82044 / 82046）、KO 用（82045）、Noble 用（82151-03）など、自分のプロポに合わせてレシーバーユニットを選んで載せる仕組みです。</p>
+
+      <div class="related-tips">
+        <h3>あわせて見直したいミニッツの基本</h3>
+        <ul>
+          <li><a href="miniz-ics-setup.html">ミニッツ EVO / EVO2 の I.C.S. マネージャー設定ガイド &rarr;</a></li>
+          <li><a href="miniz-kt531p-reset.html">ミニッツ レディセット（KT-531P）のペアリング・ニュートラルリセット・初期化方法 &rarr;</a></li>
+          <li><a href="miniz-readyset-first-check.html">ミニッツ レディセット走行前チェック＆最初の走り出し設定 &rarr;</a></li>
+          <li><a href="index.html">セッティングのヒント一覧を見る &rarr;</a></li>
+        </ul>
+      </div>
+
+      <div class="cta">
+        <h2>変えたこと、走りの変化を記録しておこう</h2>
+        <p>
+          RC Pit Spec は、RCカーのセッティングの記録・比較ができるアプリです。<br>
+          変えた調整と走りの変化を残しておけば、次に同じ悩みが出たときに見返せます。<br>
+          どこを見直せばいいか、AI に相談することもできます。
+        </p>
+        <div class="store-badges">
+          <a href="https://apps.apple.com/app/apple-store/id6761605402?pt=113277870&amp;ct=tips-miniz-motor-gear-radio&amp;mt=8" class="store-badge" aria-label="App Store でダウンロード">
+            <img src="../app_store.svg" alt="Download on the App Store">
+          </a>
+          <a href="https://play.google.com/store/apps/details?id=com.rcpitspec.app&amp;utm_source=tips&amp;utm_campaign=miniz-motor-gear-radio" class="store-badge" aria-label="Google Play で手に入れよう">
+            <img src="../google_play.svg" alt="Get it on Google Play">
+          </a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>
+      <a href="../privacy.html">プライバシーポリシー</a> &nbsp;|&nbsp;
+      <a href="../terms.html">利用規約</a> &nbsp;|&nbsp;
+      <a href="../tokushoho.html">特定商取引法に基づく表記</a> &nbsp;|&nbsp;
+      &copy; 2026 RC Pit Spec
+    </p>
+  </footer>
+
+</body>
+</html>

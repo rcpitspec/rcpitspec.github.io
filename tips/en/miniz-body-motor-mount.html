@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>Mini-Z Body Fitment, Motor Mounts, Wheelbase &amp; Offset Guide | RC Pit Spec</title>
+  <meta name="description" content="How to match Kyosho Mini-Z Auto Scale bodies with narrow/wide front tread, motor mounts (MM, MM2, RM, LM, HM, MML), wheelbase (86-106mm), and wheel offsets.">
+  <link rel="canonical" href="https://rcpitspec.github.io/tips/en/miniz-body-motor-mount.html">
+  <link rel="alternate" hreflang="ja" href="https://rcpitspec.github.io/tips/miniz-body-motor-mount.html">
+  <link rel="alternate" hreflang="en" href="https://rcpitspec.github.io/tips/en/miniz-body-motor-mount.html">
+  <link rel="alternate" hreflang="x-default" href="https://rcpitspec.github.io/tips/miniz-body-motor-mount.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Mini-Z Body Fitment, Motor Mounts, Wheelbase &amp; Offset Guide">
+  <meta property="og:description" content="Understand Narrow vs. Wide tread, MM/MM2/RM/LM/MML motor mounts, -2mm LM/MML offset math, and how to measure RWD vs. AWD wheel offsets.">
+  <meta property="og:url" content="https://rcpitspec.github.io/tips/en/miniz-body-motor-mount.html">
+  <link rel="stylesheet" href="../tips.css?v=1">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "RC Pit Spec",
+        "item": "https://rcpitspec.github.io/index.en.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Setup Tips",
+        "item": "https://rcpitspec.github.io/tips/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Mini-Z Body Fitment, Motor Mounts & Wheelbase Guide",
+        "item": "https://rcpitspec.github.io/tips/en/miniz-body-motor-mount.html"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Mini-Z Body Fitment, Motor Mounts, Wheelbase & Offset Guide",
+    "description": "How to match Kyosho Mini-Z Auto Scale bodies with narrow/wide front tread, motor mounts (MM, MM2, RM, LM, HM, MML), wheelbase (86-106mm), and wheel offsets.",
+    "mainEntityOfPage": "https://rcpitspec.github.io/tips/en/miniz-body-motor-mount.html",
+    "inLanguage": "en",
+    "publisher": {
+      "@type": "Organization",
+      "name": "RC Pit Spec",
+      "url": "https://rcpitspec.github.io/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <header class="site">
+    <div class="wrap nav">
+      <div class="left">
+        <a href="../../index.en.html">RC <span>Pit</span> Spec</a>
+        <span class="crumb-sep">/</span>
+        <a href="index.html" class="crumb-parent">Setup Tips</a>
+      </div>
+      <div class="lang-switch">
+        <a href="../miniz-body-motor-mount.html">日本語</a> | <strong>English</strong>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <span class="kicker">Setup Tips</span>
+      <h1>Mini-Z Body Fitment, Motor Mounts, Wheelbase &amp; Offset Guide</h1>
+
+      <h2>Common Symptoms</h2>
+      <ul>
+        <li>Want to swap to a new Auto Scale Collection body but unsure which chassis parts need changing</li>
+        <li>Confused by labels like N-MM2, W-MM, W-MML, W-LM, or wheelbase codes (S, M, L, LL, 3L)</li>
+        <li>Tires rub the fenders after mounting a new body, binding the suspension</li>
+      </ul>
+
+      <h2>5 Things to Check First</h2>
+      <ol class="points">
+        <li><strong>Match Front Tread (Narrow vs. Wide) first</strong> &hellip; Front width changes by swapping lower arms, upper cover, and tie-rod parts between N and W specs.</li>
+        <li><strong>Match Motor Mount and Wheelbase</strong> &hellip; S (86mm) and M (90mm) use RM/HM, L (94mm) fits RM/HM/MM2, LL (98mm) fits MM/MML/MM2, and 3L (102mm) fits LM.</li>
+        <li><strong>Swap the matching T-plate and damper stay</strong> &hellip; RM/HM and MM/LM use different suspension plate shapes and shock-mount positions.</li>
+        <li><strong>Subtract 2mm on rear wheel offset for LM or MML</strong> &hellip; LM-style diff shafts are ~69mm wide (vs. ~65mm standard), pushing each rear wheel 2mm further outward.</li>
+        <li><strong>Check screw length and damper clearance on MM2 at 98mm (LL)</strong> &hellip; Use shorter 2&times;6mm upper screws instead of 2&times;8mm, and remove the rear damper if low bodies interfere.</li>
+      </ol>
+      <p class="small">※ These are general guidelines.<br>Setup effects can vary depending on chassis and surface grip. It's best to change one setting at a time.</p>
+
+      <h2>Common Body Configurations &amp; Conversion Rules</h2>
+
+      <h3>1. Four Main Body Families</h3>
+      <table>
+        <tr><th>Spec (Tread / Mount / WB)</th><th>Typical Bodies</th><th>Key Notes</th></tr>
+        <tr><td>W-MM / LL (98mm)</td><td>Modern GT3 cars (12C GT3, AMG GT3, Corvette C8.R)</td><td>Most common modern setup; included body wheels usually drop straight on.</td></tr>
+        <tr><td>N-MM2 / L (94mm)</td><td>Narrow touring &amp; sports cars (R35/R32 GT-R, NSX, 86)</td><td>MM2 is brushless-focused; 94mm L bodies also fit RM mounts.</td></tr>
+        <tr><td>W-LM / 3L (102mm)</td><td>Group C prototypes (Mazda 787B, Sauber C9, TS020)</td><td>Low motor position with wider LM diff shaft; check rear offset and LM stays.</td></tr>
+        <tr><td>N-RM / M (90mm)</td><td>Compact, classic &amp; rally cars (Roadster, 240ZG, AE86)</td><td>T-plate mounting holes under the chassis adjust between S (86), M (90), and L (94).</td></tr>
+      </table>
+
+      <h3>2. What Parts Change When Switching Bodies</h3>
+      <p>Compare your current chassis spec against the target body's fitment table and change only the differing sections.<br>
+        For <strong>tread changes (Narrow &harr; Wide)</strong>, swap the front lower arms, upper cover, and tie-rod (many Readyset boxes include conversion parts).<br>
+        For <strong>motor mount changes (RM &harr; MM &harr; LM)</strong>, replace the motor pod together with its matching T-plate and damper stay. Note that "RML" simply refers to an RM pod run without the rear damper and stay.</p>
+
+      <h3>3. Wheel Offset Math &amp; Measurement</h3>
+      <p>Total chassis width follows: <strong>Base width (Narrow 65mm / Wide 70mm, +4mm for LM rear) + (Offset &times; 2)</strong>.<br>
+        Because <strong>W-MML</strong> combines a 98mm LL wheelbase with the wider LM diff shaft, standard +3mm body wheels will protrude too far—switching to a <strong>+1mm (W1)</strong> multi-offset wheel keeps total rear width identical.<br>
+        To measure an unmarked wheel: on <strong>RWD wheels</strong>, the protrusion from the outer rim edge to the center hub equals the offset (2.5mm = +2.5). On <strong>AWD wheels</strong>, measure from the inner hub face to the outer rim edge and calculate <strong>3.5 &minus; measured value</strong>.</p>
+
+      <div class="related-tips">
+        <h3>Related Mini-Z Guides</h3>
+        <ul>
+          <li><a href="miniz-tire-setup.html">Mini-Z Tire Selection, Left/Right Radial Orientation &amp; Traction Roll Fixes &rarr;</a></li>
+          <li><a href="miniz-suspension-setup.html">Mini-Z Suspension Tuning: Springs, Camber Knuckles, T-Plates &amp; Shims &rarr;</a></li>
+          <li><a href="miniz-readyset-first-check.html">Kyosho Mini-Z Readyset Pre-Run Checklist &amp; First Setup &rarr;</a></li>
+          <li><a href="index.html">View All Setup Tips &rarr;</a></li>
+        </ul>
+      </div>
+
+      <div class="cta">
+        <h2>Keep Track of Every Setup Change</h2>
+        <p>
+          RC Pit Spec helps you log and compare chassis settings across practice sessions.<br>
+          Record your tire compounds, T-bar stiffness, and spring setups to build a reference you can revisit anytime.<br>
+          You can also consult the built-in AI assistant when fine-tuning your handling.
+        </p>
+        <div class="store-badges">
+          <a href="https://apps.apple.com/app/apple-store/id6761605402?pt=113277870&amp;ct=tips-en-miniz-body-motor-mount&amp;mt=8" class="store-badge" aria-label="Download on the App Store">
+            <img src="../../app_store.svg" alt="Download on the App Store">
+          </a>
+          <a href="https://play.google.com/store/apps/details?id=com.rcpitspec.app&amp;utm_source=tips_en&amp;utm_campaign=miniz-body-motor-mount" class="store-badge" aria-label="Get it on Google Play">
+            <img src="../../google_play.svg" alt="Get it on Google Play">
+          </a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>
+      <a href="../../privacy.en.html">Privacy Policy</a> &nbsp;|&nbsp;
+      <a href="../../terms.en.html">Terms of Service</a> &nbsp;|&nbsp;
+      <a href="../../tokushoho.html">Legal Notice</a> &nbsp;|&nbsp;
+      &copy; 2026 RC Pit Spec
+    </p>
+  </footer>
+
+</body>
+</html>

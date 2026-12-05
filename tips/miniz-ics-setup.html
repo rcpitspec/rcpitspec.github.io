@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>ミニッツ EVO / EVO2 の I.C.S. マネージャー設定ガイド | RC Pit Spec</title>
+  <meta name="description" content="京商ミニッツ（MR-03EVO / MR-04EVO2 / MA-030EVO）の I.C.S. マネージャー設定ガイド。ステアリングパワー L/H・停止制御・起動パンチ・時定数・回転タイミング・通信モードの違いと、MA-030EVO で書くときの注意点を解説。">
+  <link rel="canonical" href="https://rcpitspec.github.io/tips/miniz-ics-setup.html">
+  <link rel="alternate" hreflang="ja" href="https://rcpitspec.github.io/tips/miniz-ics-setup.html">
+  <link rel="alternate" hreflang="en" href="https://rcpitspec.github.io/tips/en/miniz-ics-setup.html">
+  <link rel="alternate" hreflang="x-default" href="https://rcpitspec.github.io/tips/miniz-ics-setup.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ミニッツ EVO / EVO2 の I.C.S. マネージャー設定ガイド">
+  <meta property="og:description" content="MR-03EVO / MR-04EVO2 / MA-030EVO の I.C.S. ステアリング・スロットル各項目の役割と出荷時基準値、AWD での読み出しルールを整理。">
+  <meta property="og:url" content="https://rcpitspec.github.io/tips/miniz-ics-setup.html">
+  <link rel="stylesheet" href="tips.css?v=1">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "RC Pit Spec",
+        "item": "https://rcpitspec.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "セッティングのヒント",
+        "item": "https://rcpitspec.github.io/tips/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "ミニッツ EVO / EVO2 の I.C.S. マネージャー設定ガイド",
+        "item": "https://rcpitspec.github.io/tips/miniz-ics-setup.html"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "ミニッツ EVO / EVO2 の I.C.S. マネージャー設定ガイド",
+    "description": "京商ミニッツ（MR-03EVO / MR-04EVO2 / MA-030EVO）の I.C.S. マネージャー設定ガイド。ステアリングパワー L/H・停止制御・起動パンチ・時定数・回転タイミング・通信モードの違いと、MA-030EVO で書くときの注意点を解説。",
+    "mainEntityOfPage": "https://rcpitspec.github.io/tips/miniz-ics-setup.html",
+    "inLanguage": "ja",
+    "publisher": {
+      "@type": "Organization",
+      "name": "RC Pit Spec",
+      "url": "https://rcpitspec.github.io/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <header class="site">
+    <div class="wrap nav">
+      <div class="left">
+        <a href="../index.html">RC <span>Pit</span> Spec</a>
+        <span class="crumb-sep">/</span>
+        <a href="index.html" class="crumb-parent">セッティングのヒント</a>
+      </div>
+      <div class="lang-switch">
+        <strong>日本語</strong> | <a href="en/miniz-ics-setup.html">English</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <span class="kicker">セッティングのヒント</span>
+      <h1>ミニッツ EVO / EVO2 の I.C.S. マネージャー設定ガイド</h1>
+
+      <h2>こんなとき</h2>
+      <ul>
+        <li>MR-03EVO / MR-04EVO2 / MA-030EVO の I.C.S. マネージャーに項目が多くて、どこから触ればいいか迷う</li>
+        <li>ステアリングがジリジリ震える（ハンチング）、または切りはじめの踏ん張りを変えたい</li>
+        <li>スロットルの出だし・ニュートラルブレーキ・バックに入るタイミングを調整したい</li>
+      </ul>
+
+      <h2>まず押さえたい5つの基本</h2>
+      <ol class="points">
+        <li><strong>送信機との「通信モード」を最初に合わせる</strong> … KT-531P は ASF、フタバ/KO/Noble 等は MHS や ADV（EVO2）など、使うプロポに合う方式を選ぶ</li>
+        <li><strong>MA-030EVO（AWD）は先に「読み出し」してから書き込む</strong> … 2WD と総舵角が異なるため、読み出さずに MR-03 の初期値で上書きすると舵角が減ることがある（逆に 2WD へ AWD の値を書くとサーボ負荷・破損の原因になる）</li>
+        <li><strong>ジャイロの効きは「上位プロポ使用時はプロポ側が優先」</strong> … KT-18 など 2ch 送信機のときだけ I.C.S. 画面のジャイロ値が効き、EX-6 や 7PX 等の多機能プロポでは送信機側の設定が使われる</li>
+        <li><strong>切りはじめの踏ん張りは「ST パワー L」と「ST ニュートラル幅」で決める</strong> … 送信機のカーブと違い、外から押されたときの保持力は車体側の I.C.S. でしか変えられない</li>
+        <li><strong>RWD レディセットには I.C.S. 機能がない</strong> … 拡張ポートに I.C.S. アダプターを繋がないよう注意する</li>
+      </ol>
+      <p class="small">※ どれも目安です。<br>車や路面で逆に感じることもあるので、一か所ずつ変えて確かめるのがおすすめです。</p>
+
+      <h2>主要パラメーターの役割と出荷時基準</h2>
+
+      <h3>1. ステアリング系（出荷時目安：パワー L 3 / H 4、速度 ファースト、起動パンチ 10、ニュートラル幅 3、停止制御 ミドル）</h3>
+      <table>
+        <tr><th>項目</th><th>役割と調整の方向性</th></tr>
+        <tr><td>ST パワー L / H（1〜5）</td><td>L は切りはじめ（小さな舵角）の保持力、H は大きく切ったときの加速力。過敏で扱いにくいときは L を 2 側へ下げると穏やかになります。</td></tr>
+        <tr><td>ST 動作スピード</td><td>サーボの最高移動速度（スロー〜ファースト）。速すぎて狙ったラインに乗せにくいときは 1 段落とすと落ち着きます。</td></tr>
+        <tr><td>ST ニュートラル幅・停止制御</td><td>遊び量と目標位置での止まり方（スムーズ / ミドル / オーバー等）。狭すぎ＋オーバーの組み合わせでジリジリ震える（ハンチング）ときは、幅を少し広げるかスムーズ側へ寄せます。</td></tr>
+        <tr><td>ニュートラルオフセット</td><td>中央値 128 基準で車体側の中立を微調整する項目。プロポのトリムが 0 に寄らないときに使います。</td></tr>
+      </table>
+
+      <h3>2. スロットル系（出荷時目安：時定数 3、ニュートラルブレーキ 3、カーブ フラット）</h3>
+      <table>
+        <tr><th>項目</th><th>役割と調整の方向性</th></tr>
+        <tr><td>起動パンチ / モーター時定数（1〜5）</td><td>停止からの跳ね上がり（パンチ）と、低回転の立ち上がり（時定数）。出だしが渋い・がたつくときは少し上げ、空転しやすいときは下げます。</td></tr>
+        <tr><td>ニュートラルブレーキ（1〜5）</td><td>スロットルを戻したときのエンジンブレーキ感。ブラシレスは弱めのため、コーナー進入で減速感が欲しいときに上げます。</td></tr>
+        <tr><td>リバースタイマー / TH ニュートラル幅</td><td>ブレーキから後退へ切り替わるまでの待ち時間と遊び。ポンピングブレーキを多用する場合は長めに設定すると誤バックを防げます。</td></tr>
+        <tr><td>MR-04EVO2 専用項目</td><td>回転リミッター用の「TH モータ種別（無制限/赤/青/緑）」、モーター個体差に合わせる「回転タイミング（0〜6 が実用、7 は逆転しやすい個体向け）」、強めの起動パンチ時にバック出だしを抑える「ブレーキフィーリング（基準 87）」があります。</td></tr>
+      </table>
+
+      <div class="related-tips">
+        <h3>あわせて見直したいミニッツの基本</h3>
+        <ul>
+          <li><a href="miniz-motor-gear-radio.html">ミニッツのモーター・ギヤ比・プロポ／受信機対応ガイド &rarr;</a></li>
+          <li><a href="miniz-suspension-setup.html">ミニッツの足回りセッティング（フロントバネ・キャンバー・Tバー・シム） &rarr;</a></li>
+          <li><a href="twitchy-steering.html">RCカーのステアリング初期が敏感すぎる・ピクピクするときの対策 &rarr;</a></li>
+          <li><a href="index.html">セッティングのヒント一覧を見る &rarr;</a></li>
+        </ul>
+      </div>
+
+      <div class="cta">
+        <h2>変えたこと、走りの変化を記録しておこう</h2>
+        <p>
+          RC Pit Spec は、RCカーのセッティングの記録・比較ができるアプリです。<br>
+          変えた調整と走りの変化を残しておけば、次に同じ悩みが出たときに見返せます。<br>
+          どこを見直せばいいか、AI に相談することもできます。
+        </p>
+        <div class="store-badges">
+          <a href="https://apps.apple.com/app/apple-store/id6761605402?pt=113277870&amp;ct=tips-miniz-ics-setup&amp;mt=8" class="store-badge" aria-label="App Store でダウンロード">
+            <img src="../app_store.svg" alt="Download on the App Store">
+          </a>
+          <a href="https://play.google.com/store/apps/details?id=com.rcpitspec.app&amp;utm_source=tips&amp;utm_campaign=miniz-ics-setup" class="store-badge" aria-label="Google Play で手に入れよう">
+            <img src="../google_play.svg" alt="Get it on Google Play">
+          </a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>
+      <a href="../privacy.html">プライバシーポリシー</a> &nbsp;|&nbsp;
+      <a href="../terms.html">利用規約</a> &nbsp;|&nbsp;
+      <a href="../tokushoho.html">特定商取引法に基づく表記</a> &nbsp;|&nbsp;
+      &copy; 2026 RC Pit Spec
+    </p>
+  </footer>
+
+</body>
+</html>

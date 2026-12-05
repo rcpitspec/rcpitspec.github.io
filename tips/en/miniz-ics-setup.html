@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>Mini-Z EVO / EVO2 I.C.S. Manager Tuning Guide | RC Pit Spec</title>
+  <meta name="description" content="Complete I.C.S. Manager guide for Kyosho Mini-Z MR-03EVO, MR-04EVO2, and MA-030EVO: steering power L/H, damping, deadband, throttle punch, drag brake, and protocol modes.">
+  <link rel="canonical" href="https://rcpitspec.github.io/tips/en/miniz-ics-setup.html">
+  <link rel="alternate" hreflang="ja" href="https://rcpitspec.github.io/tips/miniz-ics-setup.html">
+  <link rel="alternate" hreflang="en" href="https://rcpitspec.github.io/tips/en/miniz-ics-setup.html">
+  <link rel="alternate" hreflang="x-default" href="https://rcpitspec.github.io/tips/miniz-ics-setup.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Mini-Z EVO / EVO2 I.C.S. Manager Tuning Guide">
+  <meta property="og:description" content="Understand Mini-Z EVO / EVO2 steering and throttle I.C.S. parameters, factory defaults, MA-030EVO read-first precautions, and gyro override rules.">
+  <meta property="og:url" content="https://rcpitspec.github.io/tips/en/miniz-ics-setup.html">
+  <link rel="stylesheet" href="../tips.css?v=1">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "RC Pit Spec",
+        "item": "https://rcpitspec.github.io/index.en.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Setup Tips",
+        "item": "https://rcpitspec.github.io/tips/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Mini-Z EVO / EVO2 I.C.S. Manager Guide",
+        "item": "https://rcpitspec.github.io/tips/en/miniz-ics-setup.html"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Mini-Z EVO / EVO2 I.C.S. Manager Tuning Guide",
+    "description": "Complete I.C.S. Manager guide for Kyosho Mini-Z MR-03EVO, MR-04EVO2, and MA-030EVO: steering power L/H, damping, deadband, throttle punch, drag brake, and protocol modes.",
+    "mainEntityOfPage": "https://rcpitspec.github.io/tips/en/miniz-ics-setup.html",
+    "inLanguage": "en",
+    "publisher": {
+      "@type": "Organization",
+      "name": "RC Pit Spec",
+      "url": "https://rcpitspec.github.io/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <header class="site">
+    <div class="wrap nav">
+      <div class="left">
+        <a href="../../index.en.html">RC <span>Pit</span> Spec</a>
+        <span class="crumb-sep">/</span>
+        <a href="index.html" class="crumb-parent">Setup Tips</a>
+      </div>
+      <div class="lang-switch">
+        <a href="../miniz-ics-setup.html">日本語</a> | <strong>English</strong>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <span class="kicker">Setup Tips</span>
+      <h1>Mini-Z EVO / EVO2 I.C.S. Manager Tuning Guide</h1>
+
+      <h2>Common Symptoms</h2>
+      <ul>
+        <li>Overwhelmed by the number of sliders in I.C.S. Manager on MR-03EVO, MR-04EVO2, or MA-030EVO</li>
+        <li>Steering servo chatters/hunts at neutral, or feels too weak or twitchy on initial turn-in</li>
+        <li>Want to fine-tune launch punch, drag brake, or reverse delay</li>
+      </ul>
+
+      <h2>5 Key Rules to Know First</h2>
+      <ol class="points">
+        <li><strong>Match the RF communication mode to your radio</strong> &hellip; Choose ASF for KT-531P, or MHS / ADV (EVO2) / Flysky depending on your receiver unit and transmitter.</li>
+        <li><strong>Read first before writing on MA-030EVO (AWD)</strong> &hellip; AWD has a wider steering throw than 2WD; writing MR-03 defaults without reading first reduces AWD steering angle (and writing AWD values to 2WD risks servo damage).</li>
+        <li><strong>High-end transmitters override I.C.S. gyro sliders</strong> &hellip; I.C.S. steering/throttle gyro values apply only with basic 2ch radios; multi-channel radios (EX-6, Futaba, Noble, etc.) use their own gyro channel values.</li>
+        <li><strong>Tune holding force with ST Power L and Neutral Width</strong> &hellip; Unlike transmitter expo curves, how hard the servo resists outside bumps can only be adjusted via I.C.S.</li>
+        <li><strong>RWD Readysets do not have I.C.S.</strong> &hellip; Avoid plugging I.C.S. adapters into Readyset gyro/light expansion ports.</li>
+      </ol>
+      <p class="small">※ These are general guidelines.<br>Setup effects can vary depending on chassis and surface grip. It's best to change one setting at a time.</p>
+
+      <h2>Parameter Reference &amp; Factory Baselines</h2>
+
+      <h3>1. Steering Settings (Typical Defaults: Power L 3 / H 4, Speed Fast, Punch 10, Neutral Width 3, Damping Mid)</h3>
+      <table>
+        <tr><th>Parameter</th><th>Effect &amp; Tuning Direction</th></tr>
+        <tr><td>ST Power L / H (1&ndash;5)</td><td>L controls holding force near center (small corrections); H controls acceleration on large steering inputs. Lower L toward 2 to calm twitchy center feel.</td></tr>
+        <tr><td>ST Speed (Slow &ndash; Fast)</td><td>Caps maximum servo travel speed. Stepping down one notch from Fast can make tight lines easier to hold.</td></tr>
+        <tr><td>ST Neutral Width &amp; Damping</td><td>Controls deadband and how the servo stops (Smooth / Mid / Over). If narrow deadband + Over causes buzzing/hunting, widen deadband or pick Smooth.</td></tr>
+        <tr><td>Neutral Offset (Center 128)</td><td>Shifts the chassis steering center electrically so your transmitter trim can stay near zero.</td></tr>
+      </table>
+
+      <h3>2. Throttle Settings (Typical Defaults: Time Constant 3, Neutral Brake 3, Curve Flat)</h3>
+      <table>
+        <tr><th>Parameter</th><th>Effect &amp; Tuning Direction</th></tr>
+        <tr><td>F Punch &amp; Time Constant (1&ndash;5)</td><td>F Punch sets initial launch kick; Time Constant smooths low-RPM acceleration on sensorless motors. Raise if sluggish off the line; lower if tires spin.</td></tr>
+        <tr><td>Neutral Brake (1&ndash;5)</td><td>Adds drag brake when releasing throttle, helping settle weight onto the front tires entering corners.</td></tr>
+        <tr><td>Reverse Timer &amp; TH Neutral Width</td><td>Sets how long throttle stays neutral before a second push engages reverse. Longer timers prevent accidental reverse during pumping brake inputs.</td></tr>
+        <tr><td>MR-04EVO2 Extras</td><td>Includes Motor Type RPM limiters (Unlimited / Red / Blue / Green), Rotation Timing (0&ndash;6 practical; 7 is for rare reverse-biased motors), and Brake Feeling (default 87) to tame reverse surge when using high F Punch.</td></tr>
+      </table>
+
+      <div class="related-tips">
+        <h3>Related Mini-Z Guides</h3>
+        <ul>
+          <li><a href="miniz-motor-gear-radio.html">Mini-Z Brushless Motors, Gear Ratios &amp; Radio/Receiver Compatibility &rarr;</a></li>
+          <li><a href="miniz-suspension-setup.html">Mini-Z Suspension Tuning: Springs, Camber Knuckles, T-Plates &amp; Shims &rarr;</a></li>
+          <li><a href="twitchy-steering.html">How to Calm Twitchy or Overly Sensitive RC Steering &rarr;</a></li>
+          <li><a href="index.html">View All Setup Tips &rarr;</a></li>
+        </ul>
+      </div>
+
+      <div class="cta">
+        <h2>Keep Track of Every Setup Change</h2>
+        <p>
+          RC Pit Spec helps you log and compare chassis settings across practice sessions.<br>
+          Record your tire compounds, T-bar stiffness, and spring setups to build a reference you can revisit anytime.<br>
+          You can also consult the built-in AI assistant when fine-tuning your handling.
+        </p>
+        <div class="store-badges">
+          <a href="https://apps.apple.com/app/apple-store/id6761605402?pt=113277870&amp;ct=tips-en-miniz-ics-setup&amp;mt=8" class="store-badge" aria-label="Download on the App Store">
+            <img src="../../app_store.svg" alt="Download on the App Store">
+          </a>
+          <a href="https://play.google.com/store/apps/details?id=com.rcpitspec.app&amp;utm_source=tips_en&amp;utm_campaign=miniz-ics-setup" class="store-badge" aria-label="Get it on Google Play">
+            <img src="../../google_play.svg" alt="Get it on Google Play">
+          </a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>
+      <a href="../../privacy.en.html">Privacy Policy</a> &nbsp;|&nbsp;
+      <a href="../../terms.en.html">Terms of Service</a> &nbsp;|&nbsp;
+      <a href="../../tokushoho.html">Legal Notice</a> &nbsp;|&nbsp;
+      &copy; 2026 RC Pit Spec
+    </p>
+  </footer>
+
+</body>
+</html>

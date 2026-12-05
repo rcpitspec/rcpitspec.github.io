@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>ミニッツのボディ選びとモーターマウント・ホイールベース・オフセット変更ガイド | RC Pit Spec</title>
+  <meta name="description" content="京商ミニッツ（MINI-Z）で別のボディを載せ替えたいときのナロー/ワイド、モーターマウント（MM/MM2/RM/LM/HM/MML）、ホイールベース（86〜106mm）、ホイールオフセットの見分け方と変更点を整理しました。">
+  <link rel="canonical" href="https://rcpitspec.github.io/tips/miniz-body-motor-mount.html">
+  <link rel="alternate" hreflang="ja" href="https://rcpitspec.github.io/tips/miniz-body-motor-mount.html">
+  <link rel="alternate" hreflang="en" href="https://rcpitspec.github.io/tips/en/miniz-body-motor-mount.html">
+  <link rel="alternate" hreflang="x-default" href="https://rcpitspec.github.io/tips/miniz-body-motor-mount.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ミニッツのボディ選びとモーターマウント・ホイールベース・オフセット変更ガイド">
+  <meta property="og:description" content="ミニッツのボディ載せ替えで迷いやすいナロー/ワイド、モーターマウント、MMLのオフセット-2mmルール、RWDとAWDのオフセット測り方を解説。">
+  <meta property="og:url" content="https://rcpitspec.github.io/tips/miniz-body-motor-mount.html">
+  <link rel="stylesheet" href="tips.css?v=1">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "RC Pit Spec",
+        "item": "https://rcpitspec.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "セッティングのヒント",
+        "item": "https://rcpitspec.github.io/tips/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "ミニッツのボディ選びとモーターマウント・ホイールベース変更ガイド",
+        "item": "https://rcpitspec.github.io/tips/miniz-body-motor-mount.html"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "ミニッツのボディ選びとモーターマウント・ホイールベース・オフセット変更ガイド",
+    "description": "京商ミニッツ（MINI-Z）で別のボディを載せ替えたいときのナロー/ワイド、モーターマウント（MM/MM2/RM/LM/HM/MML）、ホイールベース（86〜106mm）、ホイールオフセットの見分け方と変更点を整理しました。",
+    "mainEntityOfPage": "https://rcpitspec.github.io/tips/miniz-body-motor-mount.html",
+    "inLanguage": "ja",
+    "publisher": {
+      "@type": "Organization",
+      "name": "RC Pit Spec",
+      "url": "https://rcpitspec.github.io/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <header class="site">
+    <div class="wrap nav">
+      <div class="left">
+        <a href="../index.html">RC <span>Pit</span> Spec</a>
+        <span class="crumb-sep">/</span>
+        <a href="index.html" class="crumb-parent">セッティングのヒント</a>
+      </div>
+      <div class="lang-switch">
+        <strong>日本語</strong> | <a href="en/miniz-body-motor-mount.html">English</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <span class="kicker">セッティングのヒント</span>
+      <h1>ミニッツのボディ選びとモーターマウント・ホイールベース・オフセット変更ガイド</h1>
+
+      <h2>こんなとき</h2>
+      <ul>
+        <li>別のオートスケールコレクション（ボディ）に載せ替えたいが、自分のシャシーに付くか分からない</li>
+        <li>N-MM2・W-MM・W-MML・W-LM などの表記や、ホイールベース（S / M / L / LL / 3L）の違いがピンとこない</li>
+        <li>ボディを載せたらタイヤがフェンダーに当たってサスが動かなくなった</li>
+      </ul>
+
+      <h2>まず確認したい5つのポイント</h2>
+      <ol class="points">
+        <li><strong>「ナロー (N)」か「ワイド (W)」かを先に揃える</strong> … フロントのキングピン幅の違いで、ロアアーム・アッパーカバー・タイロッドの組み替えで変更可能</li>
+        <li><strong>モーターマウントとホイールベースの対応を見る</strong> … S(86mm)・M(90mm) は RM/HM、L(94mm) は RM/HM/MM2、LL(98mm) は MM/MML/MM2、3L(102mm) は LM などが対応</li>
+        <li><strong>Tプレートとダンパーステーもマウントに合わせて替える</strong> … RM/HM用と MM/LM用では Tプレートやダンパー周辺部品の形・穴位置が異なる</li>
+        <li><strong>LM や MML ではリヤのホイールオフセットを -2mm する</strong> … LM用の長いデフ軸（約69mm、通常は約65mm）を使うため、標準ボディより 2mm 小さいオフセットが必要</li>
+        <li><strong>MM2 で 98mm（LL）に伸ばすときはビス長と干渉に注意</strong> … 98mm では上部の固定ビスを 2×6mm へ短くし、低いボディではリヤダンパーを外すケースがある</li>
+      </ol>
+      <p class="small">※ どれも目安です。<br>車や路面で逆に感じることもあるので、一か所ずつ変えて確かめるのがおすすめです。</p>
+
+      <h2>ボディ別の主な構成と変更点</h2>
+
+      <h3>1. 現行ボディの代表的な4パターン</h3>
+      <table>
+        <tr><th>区分（トレッド・マウント・WB）</th><th>主なボディ系統</th><th>特徴と注意点</th></tr>
+        <tr><td>W-MM / LL（98mm）</td><td>GT3系（12C GT3・AMG GT3・C8.R など）</td><td>現行シャシーで最も種類が多く、対応ボディと付属ホイールがそのまま使いやすい構成</td></tr>
+        <tr><td>N-MM2 / L（94mm）</td><td>国産スポーツ・ツーリング（R35/R32 GT-R・NSX・86 等）</td><td>ブラシレス向けの MM2 が標準。RM でも 94mm（L）のボディは載るため選択肢が広い</td></tr>
+        <tr><td>W-LM / 3L（102mm）</td><td>グループC・プロトタイプ（787B・C9・TS020 等）</td><td>低いモーター搭載と専用ロングデフ軸を使用。リヤは LM 用パーツとオフセット確認が要る</td></tr>
+        <tr><td>N-RM / M（90mm）</td><td>コンパクト・クラシック・ラリー（ロードスター・240ZG・AE86 等）</td><td>旧ボディを含め種類が豊富。シャシー底の Tプレート穴位置で S(86)/M(90)/L(94) を切替</td></tr>
+      </table>
+
+      <h3>2. 載せ替え時に変える部品のチェック</h3>
+      <p>今のシャシーと載せたいボディの型が違う場合、違っている要素だけを交換します。<br>
+        <strong>トレッド違い（N ⇄ W）</strong>では、フロントのロアサスアーム・アッパーカバー・タイロッドなど「W」または「N」刻印のある部品を揃えます（レディセットには組み替え用パーツが同梱されていることが多いです）。<br>
+        <strong>マウント違い（RM ⇄ MM ⇄ LM）</strong>では、モーターケース一式に加えて専用の Tプレートとダンパーステーへ交換します。なお「RML」は RM からリヤダンパーとステーを外した状態を指します。</p>
+
+      <h3>3. ホイールオフセットの検算と測り方</h3>
+      <p>ボディにタイヤが当たる場合はオフセット（mm）を見直します。RWD のシャシー幅の目安は、<strong>基準幅（ナロー 65mm / ワイド 70mm、LMリヤは +4mm）＋ オフセット × 2</strong> で計算できます。<br>
+        たとえば <strong>W-MML</strong>（98mm かつ LMデフ軸仕様）では、標準 +3 のボディでも片側 2mm 外に出るため、マルチオフセットホイール等で <strong>+1（W1）</strong> へ 2mm 下げると合計幅が揃います。<br>
+        手持ちホイールのオフセットを測るとき、<strong>RWD</strong> は縁から中央ハブの出っ張りを測った値がそのままオフセット（例：2.5mm なら +2.5）、<strong>AWD</strong> は内側のハブ面から外縁までを測って <strong>3.5 − 実測値</strong> がオフセットになります。</p>
+
+      <div class="related-tips">
+        <h3>あわせて見直したいミニッツの基本</h3>
+        <ul>
+          <li><a href="miniz-tire-setup.html">ミニッツのタイヤ選び・左右の見分け方・ハイサイド対策 &rarr;</a></li>
+          <li><a href="miniz-suspension-setup.html">ミニッツの足回りセッティング（フロントバネ・キャンバー・Tバー・シム） &rarr;</a></li>
+          <li><a href="miniz-readyset-first-check.html">ミニッツ レディセット走行前チェック＆最初の走り出し設定 &rarr;</a></li>
+          <li><a href="index.html">セッティングのヒント一覧を見る &rarr;</a></li>
+        </ul>
+      </div>
+
+      <div class="cta">
+        <h2>変えたこと、走りの変化を記録しておこう</h2>
+        <p>
+          RC Pit Spec は、RCカーのセッティングの記録・比較ができるアプリです。<br>
+          変えた調整と走りの変化を残しておけば、次に同じ悩みが出たときに見返せます。<br>
+          どこを見直せばいいか、AI に相談することもできます。
+        </p>
+        <div class="store-badges">
+          <a href="https://apps.apple.com/app/apple-store/id6761605402?pt=113277870&amp;ct=tips-miniz-body-motor-mount&amp;mt=8" class="store-badge" aria-label="App Store でダウンロード">
+            <img src="../app_store.svg" alt="Download on the App Store">
+          </a>
+          <a href="https://play.google.com/store/apps/details?id=com.rcpitspec.app&amp;utm_source=tips&amp;utm_campaign=miniz-body-motor-mount" class="store-badge" aria-label="Google Play で手に入れよう">
+            <img src="../google_play.svg" alt="Get it on Google Play">
+          </a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>
+      <a href="../privacy.html">プライバシーポリシー</a> &nbsp;|&nbsp;
+      <a href="../terms.html">利用規約</a> &nbsp;|&nbsp;
+      <a href="../tokushoho.html">特定商取引法に基づく表記</a> &nbsp;|&nbsp;
+      &copy; 2026 RC Pit Spec
+    </p>
+  </footer>
+
+</body>
+</html>
