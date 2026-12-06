@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>ホイールベースとトレッド幅（ハブ厚・オフセット）のセッティング | RC Pit Spec</title>
+  <meta name="description" content="RCカーの六角ハブ厚み（4mm/5mm/6mm）やホイールオフセットによるトレッド幅調整、サスマウントやスペーサーによるホイールベース変更が旋回性・直進性・ハイサイド防止に与える影響をまとめました。">
+  <link rel="canonical" href="https://rcpitspec.github.io/tips/wheelbase-track-width.html">
+  <link rel="alternate" hreflang="ja" href="https://rcpitspec.github.io/tips/wheelbase-track-width.html">
+  <link rel="alternate" hreflang="en" href="https://rcpitspec.github.io/tips/en/wheelbase-track-width.html">
+  <link rel="alternate" hreflang="x-default" href="https://rcpitspec.github.io/tips/wheelbase-track-width.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ホイールベースとトレッド幅（ハブ厚・オフセット）のセッティング">
+  <meta property="og:description" content="片側1mmのハブ厚み変更で大きく変わる旋回性と踏ん張り、リヤナローの回頭性、ホイールベース長短の特性を整理。">
+  <meta property="og:url" content="https://rcpitspec.github.io/tips/wheelbase-track-width.html">
+  <link rel="stylesheet" href="tips.css?v=1">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "RC Pit Spec",
+        "item": "https://rcpitspec.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "セッティングのヒント",
+        "item": "https://rcpitspec.github.io/tips/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "ホイールベースとトレッド幅のセッティング",
+        "item": "https://rcpitspec.github.io/tips/wheelbase-track-width.html"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "ホイールベースとトレッド幅（ハブ厚・オフセット）のセッティング",
+    "description": "RCカーの六角ハブ厚み（4mm/5mm/6mm）やホイールオフセットによるトレッド幅調整、サスマウントやスペーサーによるホイールベース変更が旋回性・直進性・ハイサイド防止に与える影響をまとめました。",
+    "mainEntityOfPage": "https://rcpitspec.github.io/tips/wheelbase-track-width.html",
+    "inLanguage": "ja",
+    "publisher": {
+      "@type": "Organization",
+      "name": "RC Pit Spec",
+      "url": "https://rcpitspec.github.io/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <header class="site">
+    <div class="wrap nav">
+      <div class="left">
+        <a href="../index.html">RC <span>Pit</span> Spec</a>
+        <span class="crumb-sep">/</span>
+        <a href="index.html" class="crumb-parent">セッティングのヒント</a>
+      </div>
+      <div class="lang-switch">
+        <strong>日本語</strong> | <a href="en/wheelbase-track-width.html">English</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <span class="kicker">セッティングのヒント</span>
+      <h1>ホイールベースとトレッド幅（ハブ厚・オフセット）のセッティング</h1>
+
+      <h2>こんなとき</h2>
+      <ul>
+        <li>サスの硬さを変えても、ハイサイド（横転）やアンダーステアがしっくり決まらない</li>
+        <li>六角ハブの厚み（4mm / 5mm / 6mm）やホイールオフセット（+2mm 等）を変えるとどうなるか知りたい</li>
+        <li>リヤサスマウントやハブスペーサーでホイールベースを前後させたときの変化を整理したい</li>
+      </ul>
+
+      <h2>まず試したい5つの目安</h2>
+      <ol class="points">
+        <li><strong>ワイドトレッド（厚いハブ / ＋オフセット）にすると安定性とハイサイド耐性が上がる</strong> … 外輪が外でしっかり踏ん張りやすくなる一方、旋回半径は大きくなりアンダー傾向が出やすい</li>
+        <li><strong>ナロートレッド（薄いハブ / 0 オフセット）にすると旋回性・回頭性が上がる</strong> … 全幅わずか 2mm（片側 1mm）の差でもコーナーを小さく「くるっ」と回り込みやすくなる</li>
+        <li><strong>リヤだけ少しナローにすると、タイトコーナーの向き変えが速くなる</strong> … 初期の入りを保ちつつ旋回途中でリヤが軽く流れやすい（限界が下がるためハイサイドやスピンに注意）</li>
+        <li><strong>ショートホイールベースは回頭性重視、ロングは直進性と安定性重視</strong> … 短いほど切り返しが軽快になり、長いほど高速コーナーやギャップで落ち着きやすい</li>
+        <li><strong>ハブを薄くするときは「ホイール内側の干渉」を確かめる</strong> … 狭いハブやオフセットでホイール内側がアップライトやサスアームに当たらないか、組んで回して確認する</li>
+      </ol>
+      <p class="small">※ どれも目安です。<br>車や路面で逆に感じることもあるので、一か所ずつ変えて確かめるのがおすすめです。</p>
+
+      <h2>トレッド幅とホイールベースの整理</h2>
+
+      <h3>1. 六角ハブ厚・オフセットによるトレッド変化</h3>
+      <table>
+        <tr><th>トレッド方向</th><th>走りの特徴</th><th>向いている悩み</th></tr>
+        <tr><td>ワイド化（例：5mm &rarr; 6mm ハブ / オフセット +2mm）</td><td>横転しにくく、コーナリング中の踏ん張りと安定感が向上</td><td>ハイサイド対策、過敏な挙動の緩和、ナロー車体の不安定さ解消</td></tr>
+        <tr><td>ナロー化（例：6mm &rarr; 5mm ハブ）</td><td>旋回半径が小さくなり、コーナーで頭が軽くインへ入りやすい</td><td>曲がらない（アンダーステア）、重い旋回感の解消</td></tr>
+        <tr><td>リヤのみナロー（例：前 5mm / 後 4mm）</td><td>リヤが素直に外へ逃げてコーナーでの向き変えが鋭くなる</td><td>タイトコーナー連続のテクニカルコースでの回頭性アップ</td></tr>
+      </table>
+
+      <h3>2. ホイールベース（前後軸間距離）の考え方</h3>
+      <p>リヤハブのスペーサーやサスアーム前後位置でホイールベースを<strong>短く（ショート）</strong>すると、コーナーでの回頭性やタイトターンの反応が俊敏になります。<br>
+        逆に<strong>長く（ロング）</strong>すると、ピッチング変化や急激な挙動が穏やかになり、高速ストレートや凹凸路面での直進安定性が増します。なお、レギュレーションで全幅上限が決められているクラスでは、ワイド化後の車幅チェックも忘れないようにします。</p>
+
+      <div class="related-tips">
+        <h3>あわせて見直したい基本</h3>
+        <ul>
+          <li><a href="highside.html">RCカーがハイサイド（転倒）するときに見直したいところ &rarr;</a></li>
+          <li><a href="understeer.html">RCカーが曲がらない（アンダー）ときに見直したいところ &rarr;</a></li>
+          <li><a href="roll-center-skid.html">ロールセンター・スキッド角・アンチスクワットの仕組みと調整 &rarr;</a></li>
+          <li><a href="index.html">セッティングのヒント一覧を見る &rarr;</a></li>
+        </ul>
+      </div>
+
+      <div class="cta">
+        <h2>変えたこと、走りの変化を記録しておこう</h2>
+        <p>
+          RC Pit Spec は、RCカーのセッティングの記録・比較ができるアプリです。<br>
+          変えた調整と走りの変化を残しておけば、次に同じ悩みが出たときに見返せます。<br>
+          どこを見直せばいいか、AI に相談することもできます。
+        </p>
+        <div class="store-badges">
+          <a href="https://apps.apple.com/app/apple-store/id6761605402?pt=113277870&amp;ct=tips-wheelbase-track-width&amp;mt=8" class="store-badge" aria-label="App Store でダウンロード">
+            <img src="../app_store.svg" alt="Download on the App Store">
+          </a>
+          <a href="https://play.google.com/store/apps/details?id=com.rcpitspec.app&amp;utm_source=tips&amp;utm_campaign=wheelbase-track-width" class="store-badge" aria-label="Google Play で手に入れよう">
+            <img src="../google_play.svg" alt="Get it on Google Play">
+          </a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>
+      <a href="../privacy.html">プライバシーポリシー</a> &nbsp;|&nbsp;
+      <a href="../terms.html">利用規約</a> &nbsp;|&nbsp;
+      <a href="../tokushoho.html">特定商取引法に基づく表記</a> &nbsp;|&nbsp;
+      &copy; 2026 RC Pit Spec
+    </p>
+  </footer>
+
+</body>
+</html>

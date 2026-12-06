@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>アッカーマン比とバンプステアの仕組み・調整ガイド | RC Pit Spec</title>
+  <meta name="description" content="RCカーのステアリング内輪・外輪の切れ角差を決めるアッカーマン比と、サスペンション上下でトー角が変わるバンプステアの調整方法（タイロッド平行・バンプイン／アウト）をまとめました。">
+  <link rel="canonical" href="https://rcpitspec.github.io/tips/ackermann-bump-steer.html">
+  <link rel="alternate" hreflang="ja" href="https://rcpitspec.github.io/tips/ackermann-bump-steer.html">
+  <link rel="alternate" hreflang="en" href="https://rcpitspec.github.io/tips/en/ackermann-bump-steer.html">
+  <link rel="alternate" hreflang="x-default" href="https://rcpitspec.github.io/tips/ackermann-bump-steer.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="アッカーマン比とバンプステアの仕組み・調整ガイド">
+  <meta property="og:description" content="コーナー進入の初期反応やオンパワー旋回を変えるアッカーマン調整と、ギャップ通過時の安定性を左右するバンプステア調整を整理。">
+  <meta property="og:url" content="https://rcpitspec.github.io/tips/ackermann-bump-steer.html">
+  <link rel="stylesheet" href="tips.css?v=1">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "RC Pit Spec",
+        "item": "https://rcpitspec.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "セッティングのヒント",
+        "item": "https://rcpitspec.github.io/tips/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "アッカーマン比とバンプステアの仕組み・調整ガイド",
+        "item": "https://rcpitspec.github.io/tips/ackermann-bump-steer.html"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "アッカーマン比とバンプステアの仕組み・調整ガイド",
+    "description": "RCカーのステアリング内輪・外輪の切れ角差を決めるアッカーマン比と、サスペンション上下でトー角が変わるバンプステアの調整方法（タイロッド平行・バンプイン／アウト）をまとめました。",
+    "mainEntityOfPage": "https://rcpitspec.github.io/tips/ackermann-bump-steer.html",
+    "inLanguage": "ja",
+    "publisher": {
+      "@type": "Organization",
+      "name": "RC Pit Spec",
+      "url": "https://rcpitspec.github.io/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <header class="site">
+    <div class="wrap nav">
+      <div class="left">
+        <a href="../index.html">RC <span>Pit</span> Spec</a>
+        <span class="crumb-sep">/</span>
+        <a href="index.html" class="crumb-parent">セッティングのヒント</a>
+      </div>
+      <div class="lang-switch">
+        <strong>日本語</strong> | <a href="en/ackermann-bump-steer.html">English</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <span class="kicker">セッティングのヒント</span>
+      <h1>アッカーマン比とバンプステアの仕組み・調整ガイド</h1>
+
+      <h2>こんなとき</h2>
+      <ul>
+        <li>コーナー進入は曲がるのに、アクセルを開けた中盤〜立ち上がりで外へ膨らむ</li>
+        <li>ギャップを通過したりブレーキで沈み込んだりした瞬間に、ハンドルが取られてふらつく</li>
+        <li>ワイパーやナックルのスペーサーを変えると何が変わるのか整理したい</li>
+      </ul>
+
+      <h2>まず押さえたい5つの目安</h2>
+      <ol class="points">
+        <li><strong>アッカーマン差を「大きく（内輪を多く切る）」すると初期がマイルドでオフパワーが曲がる</strong> … 低グリップや凹凸路面に合いやすく、進入で扱いやすい</li>
+        <li><strong>アッカーマン差を「小さく（左右の切れ角を平行に近づける）」すると初期が鋭くオンパワーで曲がる</strong> … ハイグリップカーペットやテクニカルコースでコーナー中盤の曲がりが出やすい</li>
+        <li><strong>バンプステア「ゼロ」の基準はタイロッドとロアサスアームを平行にすること</strong> … 正面から見て 2 本が平行に近いほど、サス上下時のトー変化が減る</li>
+        <li><strong>沈み込み時に「トーイン（バンプイン）」へ振るとギャップや高速が安定する</strong> … ナックル側シムを増やすなど外下がり方向にすると、荒れた路面でも落ち着きやすい</li>
+        <li><strong>沈み込み時に「トーアウト（バンプアウト）」へ振ると切り込みが鋭くなる</strong> … 平坦なハイグリップ路面向きだが、やりすぎると神経質になりやすい</li>
+      </ol>
+      <p class="small">※ どれも目安です。<br>車や路面で逆に感じることもあるので、一か所ずつ変えて確かめるのがおすすめです。</p>
+
+      <h2>各調整の具体的な見方</h2>
+
+      <h3>1. アッカーマン（Ackermann）の方向</h3>
+      <table>
+        <tr><th>調整方向</th><th>物理的な変化</th><th>走りの傾向</th></tr>
+        <tr><td>アッカーマン差を増やす</td><td>ステアリングリンクがより直角に近づき、内輪が外輪より大きく切れる</td><td>初期応答がマイルドになり、アクセルオフの進入で自然に回り込みやすくなります。</td></tr>
+        <tr><td>アッカーマン差を減らす</td><td>リンクが前傾し、左右タイヤの切れ角差が平行に近づく</td><td>ステアリング初期がクイックになり、オンパワーのコーナリング力が強まります。</td></tr>
+      </table>
+      <p>※ 車種やステアリングワイパーの向き（前引き／後ろ引き）によってスペーサーの増減方向が逆になることがあるため、<strong>実際にタイヤを切ったときの左右の角度差</strong>を見て判断すると迷いません。</p>
+
+      <h3>2. バンプステア（Bump Steer）の点検</h3>
+      <p>ダンパーを外した状態で前輪を上下に動かし、タイヤの向き（トー角）が内側へ向く（バンプイン）か外側へ向く（バンプアウト）かを確認します。<br>
+        基本は正面から見てロアサスアームとタイロッドを平行にして変化を小さくし、ギャップでのふらつきを抑えたいときだけわずかにバンプイン方向へ逃がすのが定番です。</p>
+
+      <div class="related-tips">
+        <h3>あわせて見直したい基本</h3>
+        <ul>
+          <li><a href="toe-angle.html">トー角（トーイン・トーアウト）を変えるときの目安 &rarr;</a></li>
+          <li><a href="twitchy-steering.html">RCカーのステアリング初期が敏感すぎる・ピクピクするときの対策 &rarr;</a></li>
+          <li><a href="roll-center-skid.html">ロールセンター・スキッド角・アンチスクワットの仕組みと調整 &rarr;</a></li>
+          <li><a href="index.html">セッティングのヒント一覧を見る &rarr;</a></li>
+        </ul>
+      </div>
+
+      <div class="cta">
+        <h2>変えたこと、走りの変化を記録しておこう</h2>
+        <p>
+          RC Pit Spec は、RCカーのセッティングの記録・比較ができるアプリです。<br>
+          変えた調整と走りの変化を残しておけば、次に同じ悩みが出たときに見返せます。<br>
+          どこを見直せばいいか、AI に相談することもできます。
+        </p>
+        <div class="store-badges">
+          <a href="https://apps.apple.com/app/apple-store/id6761605402?pt=113277870&amp;ct=tips-ackermann-bump-steer&amp;mt=8" class="store-badge" aria-label="App Store でダウンロード">
+            <img src="../app_store.svg" alt="Download on the App Store">
+          </a>
+          <a href="https://play.google.com/store/apps/details?id=com.rcpitspec.app&amp;utm_source=tips&amp;utm_campaign=ackermann-bump-steer" class="store-badge" aria-label="Google Play で手に入れよう">
+            <img src="../google_play.svg" alt="Get it on Google Play">
+          </a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>
+      <a href="../privacy.html">プライバシーポリシー</a> &nbsp;|&nbsp;
+      <a href="../terms.html">利用規約</a> &nbsp;|&nbsp;
+      <a href="../tokushoho.html">特定商取引法に基づく表記</a> &nbsp;|&nbsp;
+      &copy; 2026 RC Pit Spec
+    </p>
+  </footer>
+
+</body>
+</html>

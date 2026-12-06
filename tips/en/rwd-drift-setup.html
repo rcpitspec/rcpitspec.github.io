@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>RWD RC Drift Setup Guide: Gyro, Ackermann, Caster &amp; Balance | RC Pit Spec</title>
+  <meta name="description" content="Core setup guide for RWD RC drift cars: dialing in gyro gain without wobble, parallel or reverse Ackermann, 8-10 deg caster, camber, and weight balance.">
+  <link rel="canonical" href="https://rcpitspec.github.io/tips/en/rwd-drift-setup.html">
+  <link rel="alternate" hreflang="ja" href="https://rcpitspec.github.io/tips/rwd-drift-setup.html">
+  <link rel="alternate" hreflang="en" href="https://rcpitspec.github.io/tips/en/rwd-drift-setup.html">
+  <link rel="alternate" hreflang="x-default" href="https://rcpitspec.github.io/tips/rwd-drift-setup.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="RWD RC Drift Setup Guide: Gyro, Ackermann, Caster &amp; Balance">
+  <meta property="og:description" content="Prevent spin-outs, front-wheel scrub, and gyro wobble with proper Ackermann, caster, camber, and chassis balance.">
+  <meta property="og:url" content="https://rcpitspec.github.io/tips/en/rwd-drift-setup.html">
+  <link rel="stylesheet" href="../tips.css?v=1">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "RC Pit Spec",
+        "item": "https://rcpitspec.github.io/index.en.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Setup Tips",
+        "item": "https://rcpitspec.github.io/tips/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "RWD RC Drift Setup Guide",
+        "item": "https://rcpitspec.github.io/tips/en/rwd-drift-setup.html"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "RWD RC Drift Setup Guide: Gyro, Ackermann, Caster & Balance",
+    "description": "Core setup guide for RWD RC drift cars: dialing in gyro gain without wobble, parallel or reverse Ackermann, 8-10 deg caster, camber, and weight balance.",
+    "mainEntityOfPage": "https://rcpitspec.github.io/tips/en/rwd-drift-setup.html",
+    "inLanguage": "en",
+    "publisher": {
+      "@type": "Organization",
+      "name": "RC Pit Spec",
+      "url": "https://rcpitspec.github.io/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <header class="site">
+    <div class="wrap nav">
+      <div class="left">
+        <a href="../../index.en.html">RC <span>Pit</span> Spec</a>
+        <span class="crumb-sep">/</span>
+        <a href="index.html" class="crumb-parent">Setup Tips</a>
+      </div>
+      <div class="lang-switch">
+        <a href="../rwd-drift-setup.html">日本語</a> | <strong>English</strong>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <span class="kicker">Setup Tips</span>
+      <h1>RWD RC Drift Setup Guide: Gyro, Ackermann, Caster &amp; Balance</h1>
+
+      <h2>Common Symptoms</h2>
+      <ul>
+        <li>Car spins out on entry or transitions, or stalls mid-drift</li>
+        <li>Front wheels chatter or wobble rapidly (gyro hunting) down straights or in sweepers</li>
+        <li>Want clear baselines for drift Ackermann, high caster, camber, and weight placement</li>
+      </ul>
+
+      <h2>5 Points to Tune First</h2>
+      <ol class="points">
+        <li><strong>Run gyro gain as high as possible without wobble</strong> &hellip; Start around 40% and raise gradually, backing off ~5% once steering chatter appears; check for link slop if wobble starts early.</li>
+        <li><strong>Set parallel or slight reverse Ackermann</strong> &hellip; Too much inside-wheel angle causes the leading wheel to scrub and stall or spin the car.</li>
+        <li><strong>Use 8&deg;&ndash;10&deg; (range 7&deg;&ndash;12&deg;) of front caster</strong> &hellip; High caster creates strong self-steer feel and stable high-angle sweepers; lower caster (4&deg;&ndash;6&deg;) quickens slow transitions.</li>
+        <li><strong>Keep left/right corner weights balanced</strong> &hellip; Uneven side-to-side weight makes left and right drifts feel dramatically different.</li>
+        <li><strong>Shift battery position to tune drive vs. entry</strong> &hellip; Rearward placement increases forward drive; moving weight slightly forward sharpens transition turn-in.</li>
+      </ol>
+      <p class="small">※ These are general guidelines.<br>Setup effects can vary depending on chassis and surface grip. It's best to change one setting at a time.</p>
+
+      <h2>Drift Setup Details</h2>
+
+      <h3>1. Gyro Gain &amp; Hunting Fixes</h3>
+      <table>
+        <tr><th>Symptom</th><th>Likely Cause</th><th>Adjustment</th></tr>
+        <tr><td>Front wheels shake rapidly</td><td>Gyro gain too high, or steering link/servo slop</td><td>Lower gain in 5% steps and eliminate binding or slop in bellcranks and ball ends.</td></tr>
+        <tr><td>Spins on entry or transition</td><td>Insufficient gyro assist or inside-wheel scrub</td><td>Raise gain slightly or open up Ackermann toward parallel / slight reverse at full lock.</td></tr>
+      </table>
+
+      <h3>2. Ackermann, Camber &amp; Caster</h3>
+      <p>Unlike grip cars, RWD drift cars roll forward while sliding sideways, so <strong>parallel steering or slight reverse Ackermann</strong> (outer wheel turning as much or more near full lock) keeps both front tires rolling cleanly.<br>
+        Typical camber baselines sit around <strong>-5&deg; to -7&deg; in front</strong> (so the outside tire lands flat at high lock) and <strong>-2&deg; to -3&deg; in the rear</strong> (for even contact patch under body roll).</p>
+
+      <div class="related-tips">
+        <h3>Related Guides</h3>
+        <ul>
+          <li><a href="weight-balance-ballast.html">RC Weight Balance, Battery Placement &amp; Ballast Guide &rarr;</a></li>
+          <li><a href="radio-transmitter-setup.html">RC Radio Setup Guide: EPA, Dual Rate, Expo &amp; Servo Speed &rarr;</a></li>
+          <li><a href="camber-angle.html">How Camber Angle Changes Handling &rarr;</a></li>
+          <li><a href="index.html">View All Setup Tips &rarr;</a></li>
+        </ul>
+      </div>
+
+      <div class="cta">
+        <h2>Keep Track of Every Setup Change</h2>
+        <p>
+          RC Pit Spec helps you log and compare chassis settings across practice sessions.<br>
+          Record your tire compounds, T-bar stiffness, and spring setups to build a reference you can revisit anytime.<br>
+          You can also consult the built-in AI assistant when fine-tuning your handling.
+        </p>
+        <div class="store-badges">
+          <a href="https://apps.apple.com/app/apple-store/id6761605402?pt=113277870&amp;ct=tips-en-rwd-drift-setup&amp;mt=8" class="store-badge" aria-label="Download on the App Store">
+            <img src="../../app_store.svg" alt="Download on the App Store">
+          </a>
+          <a href="https://play.google.com/store/apps/details?id=com.rcpitspec.app&amp;utm_source=tips_en&amp;utm_campaign=rwd-drift-setup" class="store-badge" aria-label="Get it on Google Play">
+            <img src="../../google_play.svg" alt="Get it on Google Play">
+          </a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>
+      <a href="../../privacy.en.html">Privacy Policy</a> &nbsp;|&nbsp;
+      <a href="../../terms.en.html">Terms of Service</a> &nbsp;|&nbsp;
+      <a href="../../tokushoho.html">Legal Notice</a> &nbsp;|&nbsp;
+      &copy; 2026 RC Pit Spec
+    </p>
+  </footer>
+
+</body>
+</html>

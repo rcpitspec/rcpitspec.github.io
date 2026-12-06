@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>RWDドリフトの基本セッティング（ジャイロ・アッカーマン・キャスター） | RC Pit Spec</title>
+  <meta name="description" content="RWD（2WD）ドリフトラジコンの基本セッティング。ジャイロゲインとハンチング対策、パラレル／逆アッカーマン、キャスター角（7°〜12°）、キャンバー・重量バランスの目安をまとめました。">
+  <link rel="canonical" href="https://rcpitspec.github.io/tips/rwd-drift-setup.html">
+  <link rel="alternate" hreflang="ja" href="https://rcpitspec.github.io/tips/rwd-drift-setup.html">
+  <link rel="alternate" hreflang="en" href="https://rcpitspec.github.io/tips/en/rwd-drift-setup.html">
+  <link rel="alternate" hreflang="x-default" href="https://rcpitspec.github.io/tips/rwd-drift-setup.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="RWDドリフトの基本セッティング（ジャイロ・アッカーマン・キャスター）">
+  <meta property="og:description" content="ジャイロゲイン調整、スピンや失速を防ぐアッカーマン・キャスター角・前後重量バランスの基本を整理。">
+  <meta property="og:url" content="https://rcpitspec.github.io/tips/rwd-drift-setup.html">
+  <link rel="stylesheet" href="tips.css?v=1">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "RC Pit Spec",
+        "item": "https://rcpitspec.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "セッティングのヒント",
+        "item": "https://rcpitspec.github.io/tips/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "RWDドリフトの基本セッティング",
+        "item": "https://rcpitspec.github.io/tips/rwd-drift-setup.html"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "RWDドリフトの基本セッティング（ジャイロ・アッカーマン・キャスター）",
+    "description": "RWD（2WD）ドリフトラジコンの基本セッティング。ジャイロゲインとハンチング対策、パラレル／逆アッカーマン、キャスター角（7°〜12°）、キャンバー・重量バランスの目安をまとめました。",
+    "mainEntityOfPage": "https://rcpitspec.github.io/tips/rwd-drift-setup.html",
+    "inLanguage": "ja",
+    "publisher": {
+      "@type": "Organization",
+      "name": "RC Pit Spec",
+      "url": "https://rcpitspec.github.io/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <header class="site">
+    <div class="wrap nav">
+      <div class="left">
+        <a href="../index.html">RC <span>Pit</span> Spec</a>
+        <span class="crumb-sep">/</span>
+        <a href="index.html" class="crumb-parent">セッティングのヒント</a>
+      </div>
+      <div class="lang-switch">
+        <strong>日本語</strong> | <a href="en/rwd-drift-setup.html">English</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <span class="kicker">セッティングのヒント</span>
+      <h1>RWDドリフトの基本セッティング（ジャイロ・アッカーマン・キャスター）</h1>
+
+      <h2>こんなとき</h2>
+      <ul>
+        <li>進入や振り返しですぐスピンする、または逆にカウンターが戻らず失速してしまう</li>
+        <li>直線や旋回中にフロントタイヤが細かくブルブル震える（ハンチングが起きる）</li>
+        <li>グリップ走行とは違う「ドリフト用のアッカーマンやキャスター角」の目安を知りたい</li>
+      </ul>
+
+      <h2>まず見直したい5つのポイント</h2>
+      <ol class="points">
+        <li><strong>ジャイロゲインは「ハンチングが出ない範囲で高め」に合わせる</strong> … 40% 前後から少しずつ上げ、震えが出たら 5% 戻すあたりが目安（高めで震えるときはリンクのガタも点検する）</li>
+        <li><strong>アッカーマンは「パラレル（平行）〜弱い逆アッカーマン」を基本にする</strong> … 内輪が切れすぎるとドリフト中にフロントが引っかかって失速・スピンしやすくなる</li>
+        <li><strong>キャスター角は 8°〜10°（範囲 7°〜12°）と大きめに寝かせる</strong> … 深いカウンター角で前輪が斜め方向へ接地し、強いセルフステア感と高速安定性が出やすい</li>
+        <li><strong>左右の重量バランス（コーナーウェイト）を均等に揃える</strong> … 左右差が大きいと、右回りと左回りで角度の維持しやすさが極端に変わってしまう</li>
+        <li><strong>バッテリー前後位置で「振り返し」と「押し出し」を合わせる</strong> … 後寄りにするほどリヤのトラクションが増し、前寄りにするほど振り返し時のフロントの入りが鋭くなる</li>
+      </ol>
+      <p class="small">※ どれも目安です。<br>車や路面で逆に感じることもあるので、一か所ずつ変えて確かめるのがおすすめです。</p>
+
+      <h2>各ポイントの整理</h2>
+
+      <h3>1. ジャイロゲインとハンチング（ウォブル）</h3>
+      <table>
+        <tr><th>症状</th><th>起きていること</th><th>調整の方向</th></tr>
+        <tr><td>直線や旋回中にブルブル震える</td><td>ジャイロゲイン過多、またはリンク・サーボのガタ</td><td>ゲインを 5% ずつ下げ、ステアリング周りのガタや渋りも確認します。</td></tr>
+        <tr><td>進入・振り返しでスピンする</td><td>カウンター量・タイミング不足、または内輪の引っかかり</td><td>ゲインを少し上げるか、フロントのアッカーマン（内切れ過多）を見直します。</td></tr>
+      </table>
+
+      <h3>2. フロントジオメトリ（アッカーマン・キャスター・キャンバー）</h3>
+      <p>グリップ走行では内輪を多く切る正アッカーマンが使われますが、RWD ドリフトでは車体が横を向いた状態で前輪を転がすため、<strong>左右がほぼ平行（パラレル）〜フル舵角で外輪が多く切れる（逆アッカーマン）</strong>設定が主流です。<br>
+        また、深い切れ角でもタイヤの接地面を確保するため、フロントキャンバーは <strong>-5°〜-7°</strong> 前後と大きめに寝かせ、リヤキャンバーはロール時に面で食うよう <strong>-2°〜-3°</strong> 程度を基準にするケースが多く見られます。</p>
+
+      <h3>3. キャスター角の使い分け</h3>
+      <p>キャスター角を 8°〜10° と大きく寝かせると、ステアリングを切ったときのキャンバー変化とセルフステア感が増し、大きな角度や高速コーナーを安定して維持しやすくなります。逆に低速コースで軽快な振り返しを重視したいときは、4°〜6° 側へ起こす調整も有効です。</p>
+
+      <div class="related-tips">
+        <h3>あわせて見直したい基本</h3>
+        <ul>
+          <li><a href="weight-balance-ballast.html">RCカーの重量バランス・バッテリー搭載位置・バラスト配置の基本 &rarr;</a></li>
+          <li><a href="radio-transmitter-setup.html">プロポ設定の基本（EPA・D/R・EXP・サーボスピードの合わせ方） &rarr;</a></li>
+          <li><a href="camber-angle.html">キャンバー角を変えると走りがどう変わるか &rarr;</a></li>
+          <li><a href="index.html">セッティングのヒント一覧を見る &rarr;</a></li>
+        </ul>
+      </div>
+
+      <div class="cta">
+        <h2>変えたこと、走りの変化を記録しておこう</h2>
+        <p>
+          RC Pit Spec は、RCカーのセッティングの記録・比較ができるアプリです。<br>
+          変えた調整と走りの変化を残しておけば、次に同じ悩みが出たときに見返せます。<br>
+          どこを見直せばいいか、AI に相談することもできます。
+        </p>
+        <div class="store-badges">
+          <a href="https://apps.apple.com/app/apple-store/id6761605402?pt=113277870&amp;ct=tips-rwd-drift-setup&amp;mt=8" class="store-badge" aria-label="App Store でダウンロード">
+            <img src="../app_store.svg" alt="Download on the App Store">
+          </a>
+          <a href="https://play.google.com/store/apps/details?id=com.rcpitspec.app&amp;utm_source=tips&amp;utm_campaign=rwd-drift-setup" class="store-badge" aria-label="Google Play で手に入れよう">
+            <img src="../google_play.svg" alt="Get it on Google Play">
+          </a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>
+      <a href="../privacy.html">プライバシーポリシー</a> &nbsp;|&nbsp;
+      <a href="../terms.html">利用規約</a> &nbsp;|&nbsp;
+      <a href="../tokushoho.html">特定商取引法に基づく表記</a> &nbsp;|&nbsp;
+      &copy; 2026 RC Pit Spec
+    </p>
+  </footer>
+
+</body>
+</html>

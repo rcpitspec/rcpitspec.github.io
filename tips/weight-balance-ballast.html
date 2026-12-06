@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>RCカーの重量バランス・バッテリー搭載位置・バラスト配置の基本 | RC Pit Spec</title>
+  <meta name="description" content="RCカーの前後重量バランス（バッテリー位置調整）、左右コーナーウェイトの揃え方、バラスト（ウェイト）の上下位置と重心の高さがコーナー進入や切り返しに与える影響をまとめました。">
+  <link rel="canonical" href="https://rcpitspec.github.io/tips/weight-balance-ballast.html">
+  <link rel="alternate" hreflang="ja" href="https://rcpitspec.github.io/tips/weight-balance-ballast.html">
+  <link rel="alternate" hreflang="en" href="https://rcpitspec.github.io/tips/en/weight-balance-ballast.html">
+  <link rel="alternate" hreflang="x-default" href="https://rcpitspec.github.io/tips/weight-balance-ballast.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="RCカーの重量バランス・バッテリー搭載位置・バラスト配置の基本">
+  <meta property="og:description" content="前後・左右の重量配分、重心高さ（低重心 vs 高重心）、プリロードではなく物理重量で左右を揃える基本を整理。">
+  <meta property="og:url" content="https://rcpitspec.github.io/tips/weight-balance-ballast.html">
+  <link rel="stylesheet" href="tips.css?v=1">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "RC Pit Spec",
+        "item": "https://rcpitspec.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "セッティングのヒント",
+        "item": "https://rcpitspec.github.io/tips/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "RCカーの重量バランス・バッテリー搭載位置・バラスト配置の基本",
+        "item": "https://rcpitspec.github.io/tips/weight-balance-ballast.html"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "RCカーの重量バランス・バッテリー搭載位置・バラスト配置の基本",
+    "description": "RCカーの前後重量バランス（バッテリー位置調整）、左右コーナーウェイトの揃え方、バラスト（ウェイト）の上下位置と重心の高さがコーナー進入や切り返しに与える影響をまとめました。",
+    "mainEntityOfPage": "https://rcpitspec.github.io/tips/weight-balance-ballast.html",
+    "inLanguage": "ja",
+    "publisher": {
+      "@type": "Organization",
+      "name": "RC Pit Spec",
+      "url": "https://rcpitspec.github.io/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <header class="site">
+    <div class="wrap nav">
+      <div class="left">
+        <a href="../index.html">RC <span>Pit</span> Spec</a>
+        <span class="crumb-sep">/</span>
+        <a href="index.html" class="crumb-parent">セッティングのヒント</a>
+      </div>
+      <div class="lang-switch">
+        <strong>日本語</strong> | <a href="en/weight-balance-ballast.html">English</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <span class="kicker">セッティングのヒント</span>
+      <h1>RCカーの重量バランス・バッテリー搭載位置・バラスト配置の基本</h1>
+
+      <h2>こんなとき</h2>
+      <ul>
+        <li>右コーナーと左コーナーで曲がりやすさやリヤの滑り方が違う</li>
+        <li>ショートリポやウェイトを前後に動かすと、走りがどう変わるか整理したい</li>
+        <li>バラスト（おもり）をシャーシのどこに貼るのがいいのか迷う</li>
+      </ul>
+
+      <h2>まず押さえたい5つの目安</h2>
+      <ol class="points">
+        <li><strong>前後バランスは「バッテリーや ESC の位置移動」から調整する</strong> … いきなりバンパー先端や後端に重いウェイトを積むと振り子効果で切り返しが鈍くなるため、中心線付近の重量物で調整するのが基本</li>
+        <li><strong>前寄り配分は「初期反応とオンパワーステア」、後寄り配分は「直進性と蹴り出し」</strong> … 低グリップのタイトコースでは前寄り、ダートバギーや高速コースでは後寄りが使いやすい</li>
+        <li><strong>左右バランスは「メカ配置＋中心線近くのバラスト」で揃える</strong> … 受信機や配線を中央へ寄せて偏りを減らし、足りない側へウェイトを貼る</li>
+        <li><strong>左右の重量差をスプリングのプリロードだけで誤魔化さない</strong> … プリロード差で無理に車高を合わせると左右のサス動きが崩れるため、まず物理重量を揃える</li>
+        <li><strong>バラストは原則「できるだけ低い位置」に貼る</strong> … バッテリー下プレートやサスブロック付近の低い位置に置くと、ロールやハイサイドを抑えて切り返しが速くなる</li>
+      </ol>
+      <p class="small">※ どれも目安です。<br>車や路面で逆に感じることもあるので、一か所ずつ変えて確かめるのがおすすめです。</p>
+
+      <h2>重量配置の考え方</h2>
+
+      <h3>1. 前後重量配分の変化</h3>
+      <table>
+        <tr><th>重心・バッテリー位置</th><th>走りの傾向</th><th>合いやすい場面</th></tr>
+        <tr><td>フロント寄り（前へ移動）</td><td>進入の初期応答が鋭く、オンパワーでも曲がりやすい（リヤは少し軽くなる）</td><td>タイトコース、曲がりにくい車の初期出し、ハイサイド対策</td></tr>
+        <tr><td>リヤ寄り（後ろへ移動）</td><td>直進安定性と立ち上がりトラクションが増す（進入はマイルド・アンダー寄り）</td><td>ダートバギー、高速レイアウト、RWDドリフト</td></tr>
+      </table>
+
+      <h3>2. 左右バランスと重心高さ（上下位置）</h3>
+      <p>左右の重量バランスが崩れていると、片側のコーナーだけ巻きやすくなったり限界が低くなったりします。4輪計などで左右差を見るか、シャーシ中心線を持ち上げて傾きを確かめ、軽い側の中心線寄りにウェイトを足して整えます。<br>
+        なお、ウェイトを高い位置（アッパーデッキ上など）に載せるとロール量と荷重移動が増えますが、ハイグリップ路面では転倒の原因になりやすいため、基本的にはシャーシ底面に一番近い位置へ配置するのが定番です。</p>
+
+      <div class="related-tips">
+        <h3>あわせて見直したい基本</h3>
+        <ul>
+          <li><a href="straight-line.html">RCカーがまっすぐ走らないときに見直したいところ &rarr;</a></li>
+          <li><a href="highside.html">RCカーがハイサイド（転倒）するときに見直したいところ &rarr;</a></li>
+          <li><a href="gear-ratio-pinion.html">RCカーのギヤ比・ピニオンギヤ・モーター進角の基本と熱対策 &rarr;</a></li>
+          <li><a href="index.html">セッティングのヒント一覧を見る &rarr;</a></li>
+        </ul>
+      </div>
+
+      <div class="cta">
+        <h2>変えたこと、走りの変化を記録しておこう</h2>
+        <p>
+          RC Pit Spec は、RCカーのセッティングの記録・比較ができるアプリです。<br>
+          変えた調整と走りの変化を残しておけば、次に同じ悩みが出たときに見返せます。<br>
+          どこを見直せばいいか、AI に相談することもできます。
+        </p>
+        <div class="store-badges">
+          <a href="https://apps.apple.com/app/apple-store/id6761605402?pt=113277870&amp;ct=tips-weight-balance-ballast&amp;mt=8" class="store-badge" aria-label="App Store でダウンロード">
+            <img src="../app_store.svg" alt="Download on the App Store">
+          </a>
+          <a href="https://play.google.com/store/apps/details?id=com.rcpitspec.app&amp;utm_source=tips&amp;utm_campaign=weight-balance-ballast" class="store-badge" aria-label="Google Play で手に入れよう">
+            <img src="../google_play.svg" alt="Get it on Google Play">
+          </a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>
+      <a href="../privacy.html">プライバシーポリシー</a> &nbsp;|&nbsp;
+      <a href="../terms.html">利用規約</a> &nbsp;|&nbsp;
+      <a href="../tokushoho.html">特定商取引法に基づく表記</a> &nbsp;|&nbsp;
+      &copy; 2026 RC Pit Spec
+    </p>
+  </footer>
+
+</body>
+</html>
