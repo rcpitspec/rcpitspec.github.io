@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>LiPo（リポ）バッテリーの充電・ストレージ保管・安全管理ガイド | RC Pit Spec</title>
+  <meta name="description" content="RCカー用 LiPo（リポ）バッテリーのセルあたり電圧基準（満充電4.20V・ストレージ3.80〜3.85V・下限3.0V）、1Cバランス充電、ESCのカットオフ（LVC）設定、膨張や破損時の安全な処分方法をまとめました。">
+  <link rel="canonical" href="https://rcpitspec.github.io/tips/lipo-battery-safety.html">
+  <link rel="alternate" hreflang="ja" href="https://rcpitspec.github.io/tips/lipo-battery-safety.html">
+  <link rel="alternate" hreflang="en" href="https://rcpitspec.github.io/tips/en/lipo-battery-safety.html">
+  <link rel="alternate" hreflang="x-default" href="https://rcpitspec.github.io/tips/lipo-battery-safety.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="LiPo（リポ）バッテリーの充電・ストレージ保管・安全管理ガイド">
+  <meta property="og:description" content="リポバッテリーを長持ちさせ事故を防ぐ電圧管理、バランス充電、ストレージ保管、セーフティバッグ運用を整理。">
+  <meta property="og:url" content="https://rcpitspec.github.io/tips/lipo-battery-safety.html">
+  <link rel="stylesheet" href="tips.css?v=1">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "RC Pit Spec",
+        "item": "https://rcpitspec.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "セッティングのヒント",
+        "item": "https://rcpitspec.github.io/tips/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "LiPo（リポ）バッテリーの充電・保管・安全管理ガイド",
+        "item": "https://rcpitspec.github.io/tips/lipo-battery-safety.html"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "LiPo（リポ）バッテリーの充電・ストレージ保管・安全管理ガイド",
+    "description": "RCカー用 LiPo（リポ）バッテリーのセルあたり電圧基準（満充電4.20V・ストレージ3.80〜3.85V・下限3.0V）、1Cバランス充電、ESCのカットオフ（LVC）設定、膨張や破損時の安全な処分方法をまとめました。",
+    "mainEntityOfPage": "https://rcpitspec.github.io/tips/lipo-battery-safety.html",
+    "inLanguage": "ja",
+    "publisher": {
+      "@type": "Organization",
+      "name": "RC Pit Spec",
+      "url": "https://rcpitspec.github.io/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <header class="site">
+    <div class="wrap nav">
+      <div class="left">
+        <a href="../index.html">RC <span>Pit</span> Spec</a>
+        <span class="crumb-sep">/</span>
+        <a href="index.html" class="crumb-parent">セッティングのヒント</a>
+      </div>
+      <div class="lang-switch">
+        <strong>日本語</strong> | <a href="en/lipo-battery-safety.html">English</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <span class="kicker">セッティングのヒント</span>
+      <h1>LiPo（リポ）バッテリーの充電・ストレージ保管・安全管理ガイド</h1>
+
+      <h2>こんなとき</h2>
+      <ul>
+        <li>初めて LiPo バッテリーを使うので、充電電流・保管電圧・危険なサインを知っておきたい</li>
+        <li>走行後にパックが熱くなったり、少し膨らんできたりして扱いに迷っている</li>
+        <li>満充電のまま放置するとどうなるのか、どのくらいでストレージ充電へ戻すのか確認したい</li>
+      </ul>
+
+      <h2>まず守りたい5つの基本ルール</h2>
+      <ol class="points">
+        <li><strong>2セル以上は「バランス充電」を使い、基本は 1C 充電にする</strong> … メイン端子だけでなくバランス端子も接続してセル電圧を揃え、1C（例：5000mAh なら 5.0A）で充電すると寿命を保ちやすい</li>
+        <li><strong>使わないときは「ストレージ（3.80〜3.85V/セル）」で保管する</strong> … 満充電（4.20V）や空のまま数日以上置くと膨らみや劣化が急速に進むため、24〜48時間以内に使わないならストレージ状態に戻す</li>
+        <li><strong>ESC の電圧カットオフ（LVC）を 3.4V〜3.5V/セル付近に設定する</strong> … 走行中の電圧降下で下限の 3.0V/セルを割り込むと不可逆な損傷や膨張につながりやすい</li>
+        <li><strong>常温（10〜45℃）に戻ってから充電し、充電中は目を離さない</strong> … 走行直後の熱いパックや氷点下近い冷えたパックをそのまま充電しない</li>
+        <li><strong>難燃性 LiPo セーフティバッグや金属容器を使い、破損・膨張パックは使わない</strong> … 凹みや異臭・膨張が出たパックは再充電せず、屋外で監視のうえ安全に完全放電して廃棄する</li>
+      </ol>
+
+      <h2>電圧・電流・安全管理の目安</h2>
+
+      <h3>1. 1セルあたりの電圧基準</h3>
+      <table>
+        <tr><th>状態</th><th>1セルあたり電圧</th><th>2セル (2S) 合計の目安</th></tr>
+        <tr><td>満充電（LiHV は 4.35V）</td><td>4.20V</td><td>8.40V</td></tr>
+        <tr><td>ストレージ保管</td><td>3.80〜3.85V</td><td>7.60〜7.70V</td></tr>
+        <tr><td>定格電圧</td><td>3.70V</td><td>7.40V</td></tr>
+        <tr><td>ESC カットオフ（LVC 目安）</td><td>3.40〜3.50V</td><td>6.80〜7.00V</td></tr>
+        <tr><td>下限（これ以下に落とさない）</td><td>3.00V</td><td>6.00V</td></tr>
+      </table>
+
+      <h3>2. 充電・Cレートと発熱の見方</h3>
+      <p>連続放電能力の目安は <strong>容量（Ah）&times; Cレート</strong> で計算できます（例：5.0Ah &times; 50C ＝ 250A）。走行後にバッテリーが触れないほど異常に発熱している場合は、Cレート不足やギヤ比・駆動系の負荷が大きすぎるサインです。<br>
+        また、充電や保管に金属容器を使う場合は、万一の異常時に内圧が上がらないよう<strong>完全密閉（パッキンで密閉された缶など）を避け</strong>、難燃性の LiPo セーフティバッグと併用して可燃物の近くに置かないようにします。</p>
+
+      <div class="related-tips">
+        <h3>あわせて見直したい基本</h3>
+        <ul>
+          <li><a href="gear-ratio-pinion.html">RCカーのギヤ比・ピニオンギヤ・モーター進角の基本と熱対策 &rarr;</a></li>
+          <li><a href="esc-tuning.html">ESCセッティングの基本（パンチ・ブースト・ターボ・ドラッグブレーキ） &rarr;</a></li>
+          <li><a href="weight-balance-ballast.html">RCカーの重量バランス・バッテリー搭載位置・バラスト配置の基本 &rarr;</a></li>
+          <li><a href="index.html">セッティングのヒント一覧を見る &rarr;</a></li>
+        </ul>
+      </div>
+
+      <div class="cta">
+        <h2>変えたこと、走りの変化を記録しておこう</h2>
+        <p>
+          RC Pit Spec は、RCカーのセッティングの記録・比較ができるアプリです。<br>
+          変えた調整と走りの変化を残しておけば、次に同じ悩みが出たときに見返せます。<br>
+          どこを見直せばいいか、AI に相談することもできます。
+        </p>
+        <div class="store-badges">
+          <a href="https://apps.apple.com/app/apple-store/id6761605402?pt=113277870&amp;ct=tips-lipo-battery-safety&amp;mt=8" class="store-badge" aria-label="App Store でダウンロード">
+            <img src="../app_store.svg" alt="Download on the App Store">
+          </a>
+          <a href="https://play.google.com/store/apps/details?id=com.rcpitspec.app&amp;utm_source=tips&amp;utm_campaign=lipo-battery-safety" class="store-badge" aria-label="Google Play で手に入れよう">
+            <img src="../google_play.svg" alt="Get it on Google Play">
+          </a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>
+      <a href="../privacy.html">プライバシーポリシー</a> &nbsp;|&nbsp;
+      <a href="../terms.html">利用規約</a> &nbsp;|&nbsp;
+      <a href="../tokushoho.html">特定商取引法に基づく表記</a> &nbsp;|&nbsp;
+      &copy; 2026 RC Pit Spec
+    </p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>RC LiPo Battery Charging, Storage &amp; Safety Guide | RC Pit Spec</title>
+  <meta name="description" content="Essential LiPo battery care for RC cars: per-cell voltages (4.20V full, 3.80-3.85V storage, 3.0V floor), 1C balance charging, ESC LVC settings, LiPo bags, and safe disposal.">
+  <link rel="canonical" href="https://rcpitspec.github.io/tips/en/lipo-battery-safety.html">
+  <link rel="alternate" hreflang="ja" href="https://rcpitspec.github.io/tips/lipo-battery-safety.html">
+  <link rel="alternate" hreflang="en" href="https://rcpitspec.github.io/tips/en/lipo-battery-safety.html">
+  <link rel="alternate" hreflang="x-default" href="https://rcpitspec.github.io/tips/lipo-battery-safety.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="RC LiPo Battery Charging, Storage &amp; Safety Guide">
+  <meta property="og:description" content="Extend LiPo pack lifespan and prevent fire risks with proper balance charging, storage voltages, and safe handling.">
+  <meta property="og:url" content="https://rcpitspec.github.io/tips/en/lipo-battery-safety.html">
+  <link rel="stylesheet" href="../tips.css?v=1">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "RC Pit Spec",
+        "item": "https://rcpitspec.github.io/index.en.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Setup Tips",
+        "item": "https://rcpitspec.github.io/tips/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "RC LiPo Battery Charging & Safety Guide",
+        "item": "https://rcpitspec.github.io/tips/en/lipo-battery-safety.html"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "RC LiPo Battery Charging, Storage & Safety Guide",
+    "description": "Essential LiPo battery care for RC cars: per-cell voltages (4.20V full, 3.80-3.85V storage, 3.0V floor), 1C balance charging, ESC LVC settings, LiPo bags, and safe disposal.",
+    "mainEntityOfPage": "https://rcpitspec.github.io/tips/en/lipo-battery-safety.html",
+    "inLanguage": "en",
+    "publisher": {
+      "@type": "Organization",
+      "name": "RC Pit Spec",
+      "url": "https://rcpitspec.github.io/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <header class="site">
+    <div class="wrap nav">
+      <div class="left">
+        <a href="../../index.en.html">RC <span>Pit</span> Spec</a>
+        <span class="crumb-sep">/</span>
+        <a href="index.html" class="crumb-parent">Setup Tips</a>
+      </div>
+      <div class="lang-switch">
+        <a href="../lipo-battery-safety.html">日本語</a> | <strong>English</strong>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <span class="kicker">Setup Tips</span>
+      <h1>RC LiPo Battery Charging, Storage &amp; Safety Guide</h1>
+
+      <h2>Common Questions</h2>
+      <ul>
+        <li>New to RC LiPo packs and want clear charge rate, storage voltage, and safety rules</li>
+        <li>Battery feels hot after runs or is starting to puff</li>
+        <li>Wondering how soon to discharge packs to storage voltage after practice</li>
+      </ul>
+
+      <h2>5 Core Safety &amp; Care Rules</h2>
+      <ol class="points">
+        <li><strong>Use Balance Charge at 1C for 2S+ packs</strong> &hellip; Plug in both main and balance leads to keep cells equalized; charging at 1C (e.g., 5.0A for 5000mAh) maximizes pack lifespan.</li>
+        <li><strong>Store at 3.80&ndash;3.85V per cell when idle</strong> &hellip; Leaving packs full (4.20V) or empty for days speeds up puffing and capacity loss; use Storage mode if not driving within 24&ndash;48 hours.</li>
+        <li><strong>Set ESC Low-Voltage Cutoff (LVC) around 3.4&ndash;3.5V per cell</strong> &hellip; Prevents voltage sag under load from dropping cells below the 3.0V damage floor.</li>
+        <li><strong>Charge at room temperature (10&ndash;45&deg;C) and stay nearby</strong> &hellip; Let hot packs cool after a run and warm freezing packs before charging; do not leave charging packs unattended.</li>
+        <li><strong>Use a fire-resistant LiPo bag and retire damaged packs</strong> &hellip; Do not recharge swollen, dented, or sweet-smelling packs; monitor outdoors and safely discharge completely before disposal.</li>
+      </ol>
+
+      <h2>Voltages, C-Ratings &amp; Containers</h2>
+
+      <h3>1. Per-Cell Voltage Reference</h3>
+      <table>
+        <tr><th>State</th><th>Per Cell</th><th>2S Pack Equivalent</th></tr>
+        <tr><td>Full charge (4.35V for LiHV)</td><td>4.20V</td><td>8.40V</td></tr>
+        <tr><td>Storage voltage</td><td>3.80&ndash;3.85V</td><td>7.60&ndash;7.70V</td></tr>
+        <tr><td>Nominal voltage</td><td>3.70V</td><td>7.40V</td></tr>
+        <tr><td>ESC LVC cutoff target</td><td>3.40&ndash;3.50V</td><td>6.80&ndash;7.00V</td></tr>
+        <tr><td>Absolute minimum floor</td><td>3.00V</td><td>6.00V</td></tr>
+      </table>
+
+      <h3>2. C-Ratings &amp; Safe Storage Containers</h3>
+      <p>Continuous discharge capability equals <strong>Capacity (Ah) &times; C-rating</strong> (e.g., 5.0Ah &times; 50C = 250A). If a battery comes off the track too hot to hold comfortably, it signals excessive gearing load, drivetrain drag, or too low a C-rating.<br>
+        When using metal ammo cans or fireproof containers alongside a LiPo safety bag, avoid airtight seals that trap pressure if a cell vents, and keep packs away from flammable materials.</p>
+
+      <div class="related-tips">
+        <h3>Related Guides</h3>
+        <ul>
+          <li><a href="gear-ratio-pinion.html">RC Gear Ratio, Pinion Selection &amp; Motor Timing Guide &rarr;</a></li>
+          <li><a href="esc-tuning.html">RC ESC Tuning Guide: Punch, Boost, Turbo, PWM &amp; Drag Brake &rarr;</a></li>
+          <li><a href="weight-balance-ballast.html">RC Weight Balance, Battery Placement &amp; Ballast Guide &rarr;</a></li>
+          <li><a href="index.html">View All Setup Tips &rarr;</a></li>
+        </ul>
+      </div>
+
+      <div class="cta">
+        <h2>Keep Track of Every Setup Change</h2>
+        <p>
+          RC Pit Spec helps you log and compare chassis settings across practice sessions.<br>
+          Record your tire compounds, T-bar stiffness, and spring setups to build a reference you can revisit anytime.<br>
+          You can also consult the built-in AI assistant when fine-tuning your handling.
+        </p>
+        <div class="store-badges">
+          <a href="https://apps.apple.com/app/apple-store/id6761605402?pt=113277870&amp;ct=tips-en-lipo-battery-safety&amp;mt=8" class="store-badge" aria-label="Download on the App Store">
+            <img src="../../app_store.svg" alt="Download on the App Store">
+          </a>
+          <a href="https://play.google.com/store/apps/details?id=com.rcpitspec.app&amp;utm_source=tips_en&amp;utm_campaign=lipo-battery-safety" class="store-badge" aria-label="Get it on Google Play">
+            <img src="../../google_play.svg" alt="Get it on Google Play">
+          </a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>
+      <a href="../../privacy.en.html">Privacy Policy</a> &nbsp;|&nbsp;
+      <a href="../../terms.en.html">Terms of Service</a> &nbsp;|&nbsp;
+      <a href="../../tokushoho.html">Legal Notice</a> &nbsp;|&nbsp;
+      &copy; 2026 RC Pit Spec
+    </p>
+  </footer>
+
+</body>
+</html>
