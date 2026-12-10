@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>ベルトドライブ vs シャフトドライブの違いと初心者向けメンテナンス | RC Pit Spec</title>
+  <meta name="description" content="4WD RCカーのベルトドライブとシャフトドライブの特徴の違い、屋外での小石・砂利対策、ベルト車のテンション適正値（ピニオン外し1〜2秒惰性回転）と前後バランスの見方をまとめました。">
+  <link rel="canonical" href="https://rcpitspec.github.io/tips/belt-vs-shaft-drive.html">
+  <link rel="alternate" hreflang="ja" href="https://rcpitspec.github.io/tips/belt-vs-shaft-drive.html">
+  <link rel="alternate" hreflang="en" href="https://rcpitspec.github.io/tips/en/belt-vs-shaft-drive.html">
+  <link rel="alternate" hreflang="x-default" href="https://rcpitspec.github.io/tips/belt-vs-shaft-drive.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ベルトドライブ vs シャフトドライブの違いと初心者向けメンテナンス">
+  <meta property="og:description" content="ベルト車とシャフト車の特性差、ベルトの張りすぎ・緩すぎのチェック方法、砂利噛み対策を整理。">
+  <meta property="og:url" content="https://rcpitspec.github.io/tips/belt-vs-shaft-drive.html">
+  <link rel="stylesheet" href="tips.css?v=1">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "RC Pit Spec",
+        "item": "https://rcpitspec.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "セッティングのヒント",
+        "item": "https://rcpitspec.github.io/tips/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "ベルトドライブ vs シャフトドライブの違いとメンテナンス",
+        "item": "https://rcpitspec.github.io/tips/belt-vs-shaft-drive.html"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "ベルトドライブ vs シャフトドライブの違いと初心者向けメンテナンス",
+    "description": "4WD RCカーのベルトドライブとシャフトドライブの特徴の違い、屋外での小石・砂利対策、ベルト車のテンション適正値（ピニオン外し1〜2秒惰性回転）と前後バランスの見方をまとめました。",
+    "mainEntityOfPage": "https://rcpitspec.github.io/tips/belt-vs-shaft-drive.html",
+    "inLanguage": "ja",
+    "publisher": {
+      "@type": "Organization",
+      "name": "RC Pit Spec",
+      "url": "https://rcpitspec.github.io/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <header class="site">
+    <div class="wrap nav">
+      <div class="left">
+        <a href="../index.html">RC <span>Pit</span> Spec</a>
+        <span class="crumb-sep">/</span>
+        <a href="index.html" class="crumb-parent">セッティングのヒント</a>
+      </div>
+      <div class="lang-switch">
+        <strong>日本語</strong> | <a href="en/belt-vs-shaft-drive.html">English</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <span class="kicker">セッティングのヒント</span>
+      <h1>ベルトドライブ vs シャフトドライブの違いと初心者向けメンテナンス</h1>
+
+      <h2>こんなとき</h2>
+      <ul>
+        <li>ベルト車とシャフト車のどちらが自分に合うか、違いを知りたい</li>
+        <li>ベルト車を買ったが、ベルトの張り具合（テンション）をどのくらいにすればいいか分からない</li>
+        <li>屋外サーキットや駐車場で走らせたら、小石を噛んで駆動が重くなった</li>
+      </ul>
+
+      <h2>まず押さえたい5つのポイント</h2>
+      <ol class="points">
+        <li><strong>シャフト車は「小石に強く、加速がダイレクト」</strong> … ギヤが密閉されていることが多く、屋外・駐車場・ダートでも扱いやすい</li>
+        <li><strong>ベルト車は「静かで滑らか、反トルクのクセが出にくい」</strong> … サーキットでの加減速がマイルドで、コーナリングの左右差を抑えやすい</li>
+        <li><strong>ベルトの張りすぎは最高速低下とモーター発熱の原因になる</strong> … ピニオンを外してタイヤを勢いよく回し、手を離した瞬間にピタッと止まるなら張りすぎ</li>
+        <li><strong>適正テンションの目安は「手を離して 1〜2 秒スッと惰性回転する軽さ」</strong> … 歯飛び（コマ飛び）しない範囲でなるべく軽く張るのが基本</li>
+        <li><strong>ベルトの張りは「前後で極端な差を付けない」</strong> … 前後のテンション差が大きいと、加減速時の駆動の伝わり方がズレて挙動が乱れやすくなる</li>
+      </ol>
+
+      <h2>比較とメンテナンスのポイント</h2>
+
+      <h3>1. ベルト vs シャフトの特徴比較</h3>
+      <table>
+        <tr><th>項目</th><th>ベルトドライブ</th><th>シャフトドライブ</th></tr>
+        <tr><td>走りの感覚</td><td>滑らかでマイルド、左右の反トルク差が少ない</td><td>ピックアップがダイレクトで立ち上がりが鋭い</td></tr>
+        <tr><td>砂利・小石への強さ</td><td>オープン構造だと小石噛みでベルト・プーリーを傷めやすい</td><td>カバー付きが多く、屋外や砂の浮いた場所でも強い</td></tr>
+        <tr><td>メンテのポイント</td><td>テンション調整とプーリーのゴミ取り</td><td>ベベルギヤの噛み合わせ・グリス・ビス干渉確認</td></tr>
+      </table>
+
+      <h3>2. ベルトテンションの見分け方</h3>
+      <p>ベルトが<strong>張りすぎ</strong>だと駆動ロスが増えて加速が鈍くなり、モーター温度も上がります。逆に<strong>緩すぎ</strong>だとフルスロットルやフルブレーキ時にベルトが波打って歯飛びを起こし、プーリーの山を削ってしまいます。<br>
+        モーターのピニオンを外した状態でタイヤを手で回し、1〜2 秒ほど滑らかに空転し、かつ指でベルトを強く弾いても歯飛びしなさそうな張り具合に前後とも揃えるのが目安です。屋外でベルト車を走らせる場合は、走行後にプーリーの溝へ小石が挟まっていないかもあわせて点検します。</p>
+
+      <div class="related-tips">
+        <h3>あわせて見直したい基本</h3>
+        <ul>
+          <li><a href="drivetrain-maintenance.html">駆動系メンテナンス・バックラッシュ・ベアリング点検で走りを軽くする方法 &rarr;</a></li>
+          <li><a href="gear-ratio-pinion.html">RCカーのギヤ比・ピニオンギヤ・モーター進角の基本と熱対策 &rarr;</a></li>
+          <li><a href="rc-power-order-care.html">ラジコンの電源ON/OFFの順番と走行後の簡単お手入れルーティン &rarr;</a></li>
+          <li><a href="index.html">セッティングのヒント一覧を見る &rarr;</a></li>
+        </ul>
+      </div>
+
+      <div class="cta">
+        <h2>変えたこと、走りの変化を記録しておこう</h2>
+        <p>
+          RC Pit Spec は、RCカーのセッティングの記録・比較ができるアプリです。<br>
+          変えた調整と走りの変化を残しておけば、次に同じ悩みが出たときに見返せます。<br>
+          どこを見直せばいいか、AI に相談することもできます。
+        </p>
+        <div class="store-badges">
+          <a href="https://apps.apple.com/app/apple-store/id6761605402?pt=113277870&amp;ct=tips-belt-vs-shaft-drive&amp;mt=8" class="store-badge" aria-label="App Store でダウンロード">
+            <img src="../app_store.svg" alt="Download on the App Store">
+          </a>
+          <a href="https://play.google.com/store/apps/details?id=com.rcpitspec.app&amp;utm_source=tips&amp;utm_campaign=belt-vs-shaft-drive" class="store-badge" aria-label="Google Play で手に入れよう">
+            <img src="../google_play.svg" alt="Get it on Google Play">
+          </a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>
+      <a href="../privacy.html">プライバシーポリシー</a> &nbsp;|&nbsp;
+      <a href="../terms.html">利用規約</a> &nbsp;|&nbsp;
+      <a href="../tokushoho.html">特定商取引法に基づく表記</a> &nbsp;|&nbsp;
+      &copy; 2026 RC Pit Spec
+    </p>
+  </footer>
+
+</body>
+</html>
