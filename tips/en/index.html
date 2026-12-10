@@ -15,7 +15,7 @@
   <meta property="og:title" content="RC Car Setup Guide &amp; Troubleshooting Tips | RC Pit Spec">
   <meta property="og:description" content="Quick pit-lane troubleshooting tips and foundational setup guides for RC cars.">
   <meta property="og:url" content="https://rcpitspec.github.io/tips/en/">
-  <link rel="stylesheet" href="../tips.css?v=3">
+  <link rel="stylesheet" href="../tips.css?v=6">
 </head>
 <body class="hub">
 
@@ -97,6 +97,11 @@
         </table>
       </div>
     </section>
+
+    <div class="hub-search">
+      <input id="tipsSearch" type="search" placeholder="Search articles (e.g. Mini-Z, diff, traction roll, LiPo, beginner)" aria-label="Search articles">
+      <span class="hub-search-count" id="tipsSearchCount">45 total</span>
+    </div>
 
     <div class="filter-tabs" role="tablist" aria-label="Filter by category">
       <button type="button" class="filter-tab is-active" data-filter="all" role="tab" aria-selected="true">All (45)</button>
@@ -531,6 +536,8 @@
       </div>
     </section>
 
+    <div id="tipsSearchEmpty" class="hub-search-empty is-hidden">No matching articles found. Try another keyword.</div>
+
     <div class="cta">
       <h2>Log Your Setups &amp; Track Changes with AI</h2>
       <p>
@@ -561,20 +568,63 @@
     (function () {
       var tabs = document.querySelectorAll('.filter-tab');
       var sections = document.querySelectorAll('.category-section');
+      var searchInput = document.getElementById('tipsSearch');
+      var countEl = document.getElementById('tipsSearchCount');
+      var emptyEl = document.getElementById('tipsSearchEmpty');
+      var activeFilter = 'all';
+
+      function applyFilters() {
+        var q = searchInput ? searchInput.value.trim().toLowerCase() : '';
+        var visibleCount = 0;
+        var totalCount = 0;
+
+        sections.forEach(function (sec) {
+          var cat = sec.getAttribute('data-category');
+          var catMatch = activeFilter === 'all' || cat === activeFilter;
+          var rows = sec.querySelectorAll('.tip-row');
+          var secVisible = 0;
+
+          rows.forEach(function (row) {
+            totalCount++;
+            var text = (row.textContent + ' ' + (row.getAttribute('href') || '')).toLowerCase();
+            var qMatch = !q || text.indexOf(q) !== -1;
+            var show = catMatch && qMatch;
+            row.classList.toggle('is-hidden', !show);
+            if (show) {
+              secVisible++;
+              visibleCount++;
+            }
+          });
+
+          sec.classList.toggle('is-hidden', !catMatch || secVisible === 0);
+        });
+
+        if (countEl) {
+          countEl.textContent = (q || activeFilter !== 'all')
+            ? ('Showing ' + visibleCount + ' of ' + totalCount)
+            : (totalCount + ' total');
+        }
+        if (emptyEl) {
+          emptyEl.classList.toggle('is-hidden', visibleCount > 0);
+        }
+      }
+
       tabs.forEach(function (tab) {
         tab.addEventListener('click', function () {
-          var filter = tab.getAttribute('data-filter');
+          activeFilter = tab.getAttribute('data-filter');
           tabs.forEach(function (t) {
             var active = t === tab;
             t.classList.toggle('is-active', active);
             t.setAttribute('aria-selected', active ? 'true' : 'false');
           });
-          sections.forEach(function (sec) {
-            var cat = sec.getAttribute('data-category');
-            sec.classList.toggle('is-hidden', filter !== 'all' && cat !== filter);
-          });
+          applyFilters();
         });
       });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilters);
+      }
+      applyFilters();
     })();
   </script>
 

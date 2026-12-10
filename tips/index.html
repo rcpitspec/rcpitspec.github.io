@@ -15,7 +15,7 @@
   <meta property="og:title" content="RCカー・ラジコンのセッティングヒントとお悩み解決 | RC Pit Spec">
   <meta property="og:description" content="曲がらない、リヤが滑るなど、サーキットのピット現場で役立つRCカーのセッティング対策まとめ。">
   <meta property="og:url" content="https://rcpitspec.github.io/tips/">
-  <link rel="stylesheet" href="tips.css?v=3">
+  <link rel="stylesheet" href="tips.css?v=6">
 </head>
 <body class="hub">
 
@@ -97,6 +97,11 @@
         </table>
       </div>
     </section>
+
+    <div class="hub-search">
+      <input id="tipsSearch" type="search" placeholder="キーワードで記事を探す（例: ミニッツ, デフ, ハイサイド, LiPo, 初心者）" aria-label="キーワードで記事を探す">
+      <span class="hub-search-count" id="tipsSearchCount">全 45 件</span>
+    </div>
 
     <div class="filter-tabs" role="tablist" aria-label="カテゴリ絞り込み">
       <button type="button" class="filter-tab is-active" data-filter="all" role="tab" aria-selected="true">すべて (45)</button>
@@ -531,6 +536,8 @@
       </div>
     </section>
 
+    <div id="tipsSearchEmpty" class="hub-search-empty is-hidden">該当する記事が見つかりませんでした。キーワードを変えてお試しください。</div>
+
     <div class="cta">
       <h2>セッティングと走りの変化をスマホで記録</h2>
       <p>
@@ -563,20 +570,63 @@
     (function () {
       var tabs = document.querySelectorAll('.filter-tab');
       var sections = document.querySelectorAll('.category-section');
+      var searchInput = document.getElementById('tipsSearch');
+      var countEl = document.getElementById('tipsSearchCount');
+      var emptyEl = document.getElementById('tipsSearchEmpty');
+      var activeFilter = 'all';
+
+      function applyFilters() {
+        var q = searchInput ? searchInput.value.trim().toLowerCase() : '';
+        var visibleCount = 0;
+        var totalCount = 0;
+
+        sections.forEach(function (sec) {
+          var cat = sec.getAttribute('data-category');
+          var catMatch = activeFilter === 'all' || cat === activeFilter;
+          var rows = sec.querySelectorAll('.tip-row');
+          var secVisible = 0;
+
+          rows.forEach(function (row) {
+            totalCount++;
+            var text = (row.textContent + ' ' + (row.getAttribute('href') || '')).toLowerCase();
+            var qMatch = !q || text.indexOf(q) !== -1;
+            var show = catMatch && qMatch;
+            row.classList.toggle('is-hidden', !show);
+            if (show) {
+              secVisible++;
+              visibleCount++;
+            }
+          });
+
+          sec.classList.toggle('is-hidden', !catMatch || secVisible === 0);
+        });
+
+        if (countEl) {
+          countEl.textContent = (q || activeFilter !== 'all')
+            ? (visibleCount + ' 件表示 / 全 ' + totalCount + ' 件')
+            : ('全 ' + totalCount + ' 件');
+        }
+        if (emptyEl) {
+          emptyEl.classList.toggle('is-hidden', visibleCount > 0);
+        }
+      }
+
       tabs.forEach(function (tab) {
         tab.addEventListener('click', function () {
-          var filter = tab.getAttribute('data-filter');
+          activeFilter = tab.getAttribute('data-filter');
           tabs.forEach(function (t) {
             var active = t === tab;
             t.classList.toggle('is-active', active);
             t.setAttribute('aria-selected', active ? 'true' : 'false');
           });
-          sections.forEach(function (sec) {
-            var cat = sec.getAttribute('data-category');
-            sec.classList.toggle('is-hidden', filter !== 'all' && cat !== filter);
-          });
+          applyFilters();
         });
       });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilters);
+      }
+      applyFilters();
     })();
   </script>
 
