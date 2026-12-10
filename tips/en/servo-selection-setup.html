@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>RC Steering Servo Guide: Torque, Speed, Savers &amp; Horns | RC Pit Spec</title>
+  <meta name="description" content="How to choose an RC steering servo by torque and transit speed, verify HV BEC voltage and spline count (25T/23T/24T), and decide between servo savers, plastic horns, and aluminum horns.">
+  <link rel="canonical" href="https://rcpitspec.github.io/tips/en/servo-selection-setup.html">
+  <link rel="alternate" hreflang="ja" href="https://rcpitspec.github.io/tips/servo-selection-setup.html">
+  <link rel="alternate" hreflang="en" href="https://rcpitspec.github.io/tips/en/servo-selection-setup.html">
+  <link rel="alternate" hreflang="x-default" href="https://rcpitspec.github.io/tips/servo-selection-setup.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="RC Steering Servo Guide: Torque, Speed, Savers &amp; Horns">
+  <meta property="og:description" content="Match servo speed and torque to your class, check spline compatibility, and protect servo gears from crash damage.">
+  <meta property="og:url" content="https://rcpitspec.github.io/tips/en/servo-selection-setup.html">
+  <link rel="stylesheet" href="../tips.css?v=1">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "RC Pit Spec",
+        "item": "https://rcpitspec.github.io/index.en.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Setup Tips",
+        "item": "https://rcpitspec.github.io/tips/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "RC Steering Servo Guide",
+        "item": "https://rcpitspec.github.io/tips/en/servo-selection-setup.html"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "RC Steering Servo Guide: Torque, Speed, Savers & Horns",
+    "description": "How to choose an RC steering servo by torque and transit speed, verify HV BEC voltage and spline count (25T/23T/24T), and decide between servo savers, plastic horns, and aluminum horns.",
+    "mainEntityOfPage": "https://rcpitspec.github.io/tips/en/servo-selection-setup.html",
+    "inLanguage": "en",
+    "publisher": {
+      "@type": "Organization",
+      "name": "RC Pit Spec",
+      "url": "https://rcpitspec.github.io/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <header class="site">
+    <div class="wrap nav">
+      <div class="left">
+        <a href="../../index.en.html">RC <span>Pit</span> Spec</a>
+        <span class="crumb-sep">/</span>
+        <a href="index.html" class="crumb-parent">Setup Tips</a>
+      </div>
+      <div class="lang-switch">
+        <a href="../servo-selection-setup.html">日本語</a> | <strong>English</strong>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <span class="kicker">Setup Tips</span>
+      <h1>RC Steering Servo Guide: Torque, Speed, Savers &amp; Horns</h1>
+
+      <h2>Common Questions</h2>
+      <ul>
+        <li>Upgrading from a kit servo and unsure how much torque or speed is needed</li>
+        <li>Worried about stripping servo gears when switching to a rigid aluminum horn</li>
+        <li>Unsure which spline count (25T / 23T / 24T) or BEC voltage matches your electronics</li>
+      </ul>
+
+      <h2>5 Points to Check First</h2>
+      <ol class="points">
+        <li><strong>Match transit speed (sec/60&deg;) and torque (kg&middot;cm) to your class</strong> &hellip; 1/10 on-road and 2WD/4WD buggies favor quick response (0.06&ndash;0.09 sec/60&deg; and 10&ndash;15+ kg&middot;cm), whereas crawlers and 1/8 trucks prioritize high torque (25&ndash;40+ kg&middot;cm).</li>
+        <li><strong>Pick metal or titanium gears for durability</strong> &hellip; Plastic gear trains are light and inexpensive, yet strip easily in minor impacts.</li>
+        <li><strong>Avoid rigid aluminum horns on cars without a built-in saver</strong> &hellip; Without a spring-loaded servo saver in the steering rack, direct aluminum horns send crash shocks straight into the servo gears.</li>
+        <li><strong>Use a plastic horn as a mechanical fuse while practicing</strong> &hellip; On race touring cars designed for direct horns, a sacrificial plastic horn strips its splines in a hard hit and protects the expensive servo inside.</li>
+        <li><strong>Verify HV voltage (7.4V&ndash;8.4V) and spline teeth (25T / 23T / 24T)</strong> &hellip; Check receiver/servo voltage ratings and match the horn spline count cleanly without forcing it onto the shaft.</li>
+      </ol>
+
+      <h2>Specs &amp; Horn Choices</h2>
+
+      <h3>1. Typical Servo Targets by Class</h3>
+      <table>
+        <tr><th>Class</th><th>Primary Priority</th><th>Baseline Specs</th></tr>
+        <tr><td>1/10 On-Road &amp; Buggy</td><td>Fast chicanes and holding line</td><td>0.06&ndash;0.09 sec/60&deg; speed, 10&ndash;15+ kg&middot;cm torque</td></tr>
+        <tr><td>Rock Crawler &amp; 1/8 Off-Road</td><td>Turning heavy tires under load</td><td>25&ndash;40+ kg&middot;cm torque first</td></tr>
+      </table>
+
+      <h3>2. Aluminum Horn vs. Servo Saver vs. Plastic Horn</h3>
+      <p>Aluminum clamping horns eliminate flex for crisp steering precision, yet they also transmit every curb or wall hit straight back into the servo gearbox.<br>
+        Cars with a spring servo saver built into the steering bellcrank work well with aluminum horns; cars without one benefit from a spring-loaded servo saver. Even on direct-horn race kits, keeping spare plastic horns in your pit box as an inexpensive crash fuse can save a high-end servo during practice.</p>
+
+      <h3>3. Installation Checklist</h3>
+      <p>Before mounting the horn, zero out transmitter trim and sub-trim, power on the electronics so the servo centers, install the horn perpendicular (90&deg;) to the servo case using the matching spline count, and set EPA endpoints just short of physical steering stops.</p>
+
+      <div class="related-tips">
+        <h3>Related Guides</h3>
+        <ul>
+          <li><a href="radio-transmitter-setup.html">RC Radio Setup Guide: EPA, Dual Rate, Expo &amp; Servo Speed &rarr;</a></li>
+          <li><a href="twitchy-steering.html">How to Calm Twitchy or Overly Sensitive RC Steering &rarr;</a></li>
+          <li><a href="straight-line.html">Why Your RC Car Won't Drive Straight &rarr;</a></li>
+          <li><a href="index.html">View All Setup Tips &rarr;</a></li>
+        </ul>
+      </div>
+
+      <div class="cta">
+        <h2>Keep Track of Every Setup Change</h2>
+        <p>
+          RC Pit Spec helps you log and compare chassis settings across practice sessions.<br>
+          Record your tire compounds, T-bar stiffness, and spring setups to build a reference you can revisit anytime.<br>
+          You can also consult the built-in AI assistant when fine-tuning your handling.
+        </p>
+        <div class="store-badges">
+          <a href="https://apps.apple.com/app/apple-store/id6761605402?pt=113277870&amp;ct=tips-en-servo-selection-setup&amp;mt=8" class="store-badge" aria-label="Download on the App Store">
+            <img src="../../app_store.svg" alt="Download on the App Store">
+          </a>
+          <a href="https://play.google.com/store/apps/details?id=com.rcpitspec.app&amp;utm_source=tips_en&amp;utm_campaign=servo-selection-setup" class="store-badge" aria-label="Get it on Google Play">
+            <img src="../../google_play.svg" alt="Get it on Google Play">
+          </a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>
+      <a href="../../privacy.en.html">Privacy Policy</a> &nbsp;|&nbsp;
+      <a href="../../terms.en.html">Terms of Service</a> &nbsp;|&nbsp;
+      <a href="../../tokushoho.html">Legal Notice</a> &nbsp;|&nbsp;
+      &copy; 2026 RC Pit Spec
+    </p>
+  </footer>
+
+</body>
+</html>
