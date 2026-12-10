@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>How to Use Camera &amp; Marker Lap Timing | RC Pit Spec</title>
+  <meta name="description" content="Complete guide to RC Pit Spec lap timing: how camera and ArUco marker detection work, phone placement, troubleshooting missed laps, printing and sticking markers, and every setting explained.">
+  <link rel="canonical" href="https://rcpitspec.github.io/guide/en/measure.html">
+  <link rel="alternate" hreflang="ja" href="https://rcpitspec.github.io/guide/measure.html">
+  <link rel="alternate" hreflang="en" href="https://rcpitspec.github.io/guide/en/measure.html">
+  <link rel="alternate" hreflang="x-default" href="https://rcpitspec.github.io/guide/measure.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to Use Camera &amp; Marker Lap Timing | RC Pit Spec">
+  <meta property="og:description" content="How camera and marker lap timing work, where to place your phone, how to fix missed detections, and what each setting does.">
+  <meta property="og:url" content="https://rcpitspec.github.io/guide/en/measure.html">
+  <link rel="stylesheet" href="../../tips/tips.css?v=3">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "RC Pit Spec",
+        "item": "https://rcpitspec.github.io/index.en.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "How to Use Camera & Marker Lap Timing",
+        "item": "https://rcpitspec.github.io/guide/en/measure.html"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Use Camera & Marker Lap Timing",
+    "description": "Guide to RC Pit Spec camera and marker lap timing: detection logic, phone placement, troubleshooting, marker printing, and settings.",
+    "mainEntityOfPage": "https://rcpitspec.github.io/guide/en/measure.html",
+    "inLanguage": "en",
+    "publisher": {
+      "@type": "Organization",
+      "name": "RC Pit Spec",
+      "url": "https://rcpitspec.github.io/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <header class="site">
+    <div class="wrap nav">
+      <div class="left">
+        <a href="../../index.en.html">RC <span>Pit</span> Spec</a>
+        <span class="crumb-sep">/</span>
+        <span class="current">Timing Guide</span>
+      </div>
+      <div class="lang-switch">
+        <strong>English</strong> | <a href="../measure.html">日本語</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <span class="kicker">Feature Guide</span>
+      <h1>How to Use Camera &amp; Marker Lap Timing</h1>
+      <p>
+        RC Pit Spec offers two ways to time your laps: <strong>Camera timing</strong>, which works with just your phone, and <strong>Marker timing</strong>, which reads printed ID markers on your car.<br>
+        Understanding how each mode detects passes helps you place your phone properly and avoid missed or false laps.
+      </p>
+
+      <h2>1. How Both Modes Work &amp; When to Use Each</h2>
+
+      <table>
+        <tr><th></th><th>Camera Timing</th><th>Marker Timing</th></tr>
+        <tr><td><strong>What you need</strong></td><td>Phone (+ tripod / stand) only</td><td>Phone + printed markers</td></tr>
+        <tr><td><strong>Cars at once</strong></td><td>1 car</td><td>Multiple cars (ID 0–11)</td></tr>
+        <tr><td><strong>Best for</strong></td><td>Quick solo practice sessions</td><td>Running with friends or busy backgrounds</td></tr>
+      </table>
+
+      <h3>How Camera Timing Works</h3>
+      <p>
+        The goal-line band you draw on screen is split into two zones along your driving direction: <strong>IN (entry)</strong> and <strong>OUT (exit)</strong>.<br>
+        On every frame, the app measures the percentage of pixels whose brightness changed compared to the previous frame. When the <strong>IN zone triggers first and then the OUT zone</strong> above the sensitivity threshold, a forward pass is counted (reverse passes are ignored).
+      </p>
+
+      <h3>How Marker Timing Works</h3>
+      <p>
+        The camera reads square ID markers attached to each car. When a marker is detected both <strong>before and after crossing the goal line</strong>, the app interpolates the exact crossing time between those frames.<br>
+        Because each ID is tracked independently, multiple cars can be timed at once. And because only markers are tracked rather than general motion, false triggers from people or shadows are much less likely.
+      </p>
+
+      <h2>2. Phone Placement (Low Side View vs. Angled Overhead)</h2>
+      <p>
+        Mount your phone steady on a tripod or stand. Choose the angle that fits your track width and where you stick the marker.
+      </p>
+
+      <table>
+        <tr><th>Angle</th><th>Pros</th><th>Watch out for</th></tr>
+        <tr>
+          <td><strong>Low, straight from the side</strong></td>
+          <td>Makes the car appear larger in the frame, making it <strong>easier to detect on wide tracks</strong>. Also easier to aim away from people or neighboring lanes</td>
+          <td>For marker timing, the marker must be mounted on a side surface visible to the camera. Also, <strong>when multiple cars pass side by side, the closer car can block the marker on the car behind it</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Angled from above</strong></td>
+          <td>Great view of the track and ideal for reading markers stuck flat on the roof or hood. <strong>Cars rarely overlap, making it better for multi-car timing</strong></td>
+          <td>On wide tracks, the car may look too small in the frame for camera motion detection to trigger reliably</td>
+        </tr>
+      </table>
+
+      <h2>3. Troubleshooting Missed or False Laps</h2>
+
+      <h3>Camera Timing Issues</h3>
+      <ol class="points">
+        <li><strong>Car is too small in the band (far away or wide track)</strong> &hellip; If the band spans a wide track, the car only covers a small fraction of pixels, so the change percentage may stay below the threshold. <strong>Narrow the band to cover only the racing line</strong>, zoom in, or move the phone to a lower side angle.</li>
+        <li><strong>Very slow passes aren't counted</strong> &hellip; Because detection compares each frame to the previous frame, crawling past the line produces very little frame-to-frame change. Place the line on a straight or section where cars pass at normal speed.</li>
+        <li><strong>Fast passes are missed</strong> &hellip; Raise <em>Motion sensitivity</em> slightly or increase the <em>Pass window</em>.</li>
+        <li><strong>False triggers from people or other lanes</strong> &hellip; Moving people or cars in the background inside the band will trigger motion. Narrow the band, angle the camera away from foot traffic, or lower <em>Motion sensitivity</em>.</li>
+      </ol>
+
+      <h3>Marker Timing Issues</h3>
+      <ol class="points">
+        <li><strong>Band is too narrow or camera is too close</strong> &hellip; To count a lap, the full marker must be readable in <strong>at least one frame before the line and one frame after</strong>. At full speed a car travels a considerable distance per frame, so a narrow band or overly close camera may only catch one side.</li>
+        <li><strong>Marker fills the entire width of the band</strong> &hellip; If the camera is so close that the marker edges or white border get clipped by the band, it cannot be decoded. Pull the camera back slightly or widen the band.</li>
+        <li><strong>Motion blur in dim lighting</strong> &hellip; Indoors or at high speed, slower shutter speeds smear the marker. Turn on <em>Blur reduction (fast shutter)</em>, lower <em>Exposure (EV)</em> into the negative, or raise the resolution (720p / 1080p).</li>
+      </ol>
+
+      <h2>4. Printing &amp; Sticking Markers</h2>
+      <p>
+        Open <em>Print markers</em> inside the app to print directly or save/share an A4 PDF (no external website needed).
+      </p>
+      <ul>
+        <li><strong>Choosing a size:</strong> Pick from <code>30mm / 40mm / 50mm / 60mm</code>. Aim for <strong>30–50mm</strong> — large enough to read at camera distance, small enough to sit flat on the body.</li>
+        <li><strong>Assigning IDs:</strong> You can generate up to 12 markers numbered sequentially from ID <code>0</code> to <code>11</code>. Use a different ID for each car when timing multiple cars.</li>
+        <li><strong>Cutting (important):</strong> <strong>Never trim off the white border</strong> around the black pattern. Without the quiet white margin, the camera cannot detect the marker.</li>
+        <li><strong>Sticking (backing with a rigid board works best):</strong> Apply flat without wrinkles or bends on a surface facing the camera (roof/hood for overhead views, side body/window for side views). Curved body panels can warp the square and hurt detection, so it helps to <strong>mount the marker on a rigid backing like cardboard, corrugated plastic, or a plastic sheet first, then attach that board to the car</strong> — it stays flat and is easy to swap or reuse.</li>
+        <li><strong>Protection:</strong> Cover with clear tape or laminate so it survives crashes. If glare or dirt makes it hard to read, reprint and replace it.</li>
+      </ul>
+
+      <h2>5. Every Timing Setting Explained</h2>
+      <p>
+        Tap the gear icon on the timing screen to adjust these parameters. Start with the defaults and tweak only what you need for your track.
+      </p>
+
+      <h3>Line &amp; Detection</h3>
+      <table>
+        <tr><th>Setting</th><th>Mode</th><th>What it does &amp; when to adjust</th></tr>
+        <tr>
+          <td><strong>Motion sensitivity</strong></td>
+          <td>Camera</td>
+          <td>How strongly motion in the band counts as movement (Low / Mid / High). Lower if you get false detections; raise if passes are missed.</td>
+        </tr>
+        <tr>
+          <td><strong>Sample interval</strong></td>
+          <td>Camera</td>
+          <td>How many pixels apart the screen is sampled. Larger values reduce processing load and heat, but make detection coarser.</td>
+        </tr>
+        <tr>
+          <td><strong>Pass window</strong></td>
+          <td>Camera</td>
+          <td>The time span that treats a car's entry to exit as a single pass. Helps avoid missing fast pass-throughs.</td>
+        </tr>
+        <tr>
+          <td><strong>Min lap</strong></td>
+          <td>Both</td>
+          <td>Passes closer together than this are ignored as double counts. Set slightly below your best lap time on that track.</td>
+        </tr>
+      </table>
+
+      <h3>Camera</h3>
+      <table>
+        <tr><th>Setting</th><th>Mode</th><th>What it does &amp; when to adjust</th></tr>
+        <tr>
+          <td><strong>Zoom</strong></td>
+          <td>Supported devices</td>
+          <td>Zooms the camera in. Filling the frame with the finish line makes markers and cars larger and easier to read.</td>
+        </tr>
+        <tr>
+          <td><strong>Resolution</strong></td>
+          <td>Both</td>
+          <td>Choose <code>480p / 720p / 1080p</code>. Default is <code>480p</code> to keep heat down. Only raise to <code>720p</code> or <code>1080p</code> for fast cars or small markers that fail to read.</td>
+        </tr>
+        <tr>
+          <td><strong>Exposure (EV)</strong></td>
+          <td>Supported devices</td>
+          <td>Lower EV for a darker preview but faster shutter speed, reducing motion blur (detection works fine as long as the marker is visible). Disabled while focus/exposure is locked or <em>Blur reduction</em> is on.</td>
+        </tr>
+        <tr>
+          <td><strong>Blur reduction (fast shutter)</strong></td>
+          <td>Marker (supported devices)</td>
+          <td>Locks a fast shutter speed to stop motion blur while raising ISO automatically so the screen stays bright. Raise the shutter speed slider if markers still smear.</td>
+        </tr>
+      </table>
+
+      <div class="related-tips">
+        <h3>Related Guides</h3>
+        <ul>
+          <li><a href="../../tips/en/index.html">RC Car Setup Tips &amp; Troubleshooting &rarr;</a></li>
+          <li><a href="../../index.en.html">Back to RC Pit Spec Home &rarr;</a></li>
+        </ul>
+      </div>
+
+      <div class="cta">
+        <h2>Keep Your Lap Times &amp; Setup Together</h2>
+        <p>
+          RC Pit Spec lets you save your lap timing sessions into your running log alongside the exact setup and changes you made.<br>
+          Always know what actually made your car faster.
+        </p>
+        <div class="store-badges">
+          <a href="https://apps.apple.com/app/apple-store/id6761605402?pt=113277870&amp;ct=guide-measure&amp;mt=8" class="store-badge" aria-label="Download on the App Store">
+            <img src="../../app_store_en.svg" alt="Download on the App Store">
+          </a>
+          <a href="https://play.google.com/store/apps/details?id=com.rcpitspec.app&amp;utm_source=guide_en&amp;utm_campaign=measure" class="store-badge" aria-label="Get it on Google Play">
+            <img src="../../google_play_en.svg" alt="Get it on Google Play">
+          </a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>
+      <a href="../../privacy.en.html">Privacy Policy</a> &nbsp;|&nbsp;
+      <a href="../../terms.en.html">Terms of Use</a> &nbsp;|&nbsp;
+      &copy; 2026 RC Pit Spec
+    </p>
+  </footer>
+
+</body>
+</html>

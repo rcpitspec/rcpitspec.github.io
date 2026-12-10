@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>カメラ・マーカー計測の使い方とコツ | RC Pit Spec</title>
+  <meta name="description" content="RC Pit Spec のラップタイム計測（カメラ計測・マーカー計測）の仕組み、スマホの置き方、拾えないときの対処法、マーカーの印刷・貼り方、設定項目ごとの説明をまとめました。">
+  <link rel="canonical" href="https://rcpitspec.github.io/guide/measure.html">
+  <link rel="alternate" hreflang="ja" href="https://rcpitspec.github.io/guide/measure.html">
+  <link rel="alternate" hreflang="en" href="https://rcpitspec.github.io/guide/en/measure.html">
+  <link rel="alternate" hreflang="x-default" href="https://rcpitspec.github.io/guide/measure.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="カメラ・マーカー計測の使い方とコツ | RC Pit Spec">
+  <meta property="og:description" content="カメラ計測とマーカー計測の仕組み・使い分け・拾えないときの原因と直し方・設定項目のガイド。">
+  <meta property="og:url" content="https://rcpitspec.github.io/guide/measure.html">
+  <link rel="stylesheet" href="../tips/tips.css?v=3">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "RC Pit Spec",
+        "item": "https://rcpitspec.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "カメラ・マーカー計測の使い方とコツ",
+        "item": "https://rcpitspec.github.io/guide/measure.html"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "カメラ・マーカー計測の使い方とコツ",
+    "description": "RC Pit Spec のラップタイム計測（カメラ計測・マーカー計測）の仕組み、置き方、トラブル対処法、マーカーの用意、設定項目の説明。",
+    "mainEntityOfPage": "https://rcpitspec.github.io/guide/measure.html",
+    "inLanguage": "ja",
+    "publisher": {
+      "@type": "Organization",
+      "name": "RC Pit Spec",
+      "url": "https://rcpitspec.github.io/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <header class="site">
+    <div class="wrap nav">
+      <div class="left">
+        <a href="../index.html">RC <span>Pit</span> Spec</a>
+        <span class="crumb-sep">/</span>
+        <span class="current">計測ガイド</span>
+      </div>
+      <div class="lang-switch">
+        <strong>日本語</strong> | <a href="en/measure.html">English</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <span class="kicker">機能ガイド</span>
+      <h1>カメラ・マーカー計測の使い方とコツ</h1>
+      <p>
+        RC Pit Spec のラップ計測には、スマホだけで手軽に測れる<strong>「カメラ計測」</strong>と、車に貼った ID マーカーを読み取る<strong>「マーカー計測」</strong>の 2 種類があります。<br>
+        仕組みと置き方のコツを知っておくと、取りこぼしや誤検出をぐっと減らせます。
+      </p>
+
+      <h2>1. 2つの計測の仕組みと使い分け</h2>
+
+      <table>
+        <tr><th></th><th>カメラ計測</th><th>マーカー計測</th></tr>
+        <tr><td><strong>用意するもの</strong></td><td>スマホ（＋三脚・スタンド）のみ</td><td>スマホ＋印刷したマーカー</td></tr>
+        <tr><td><strong>測れる台数</strong></td><td>1台</td><td>複数台同時（ID 0〜11 で識別）</td></tr>
+        <tr><td><strong>向いている場面</strong></td><td>練習でサッと1人分を測りたいとき</td><td>仲間と並走して測りたい・背景が動く場所</td></tr>
+      </table>
+
+      <h3>カメラ計測の仕組み</h3>
+      <p>
+        画面に引いたゴールラインの帯を、進行方向に沿って<strong>「IN 側（手前）」と「OUT 側（通過後）」の 2 つ</strong>に分けて見ています。<br>
+        1 コマ前の映像と比べて明るさが変わった画素の割合をそれぞれ計算し、<strong>IN 側 → OUT 側の順</strong>で感度を超えたときに「順方向に通過した」と判定します（逆向きに通過した場合はカウントしません）。
+      </p>
+
+      <h3>マーカー計測の仕組み</h3>
+      <p>
+        車に貼った四角い ID マーカーをカメラで読み取り、<strong>ゴールラインの手前と通過後でそれぞれ認識できた位置</strong>から、ラインを跨いだ時刻を計算します。<br>
+        ID ごとに独立してラップを数えるため、複数台が同時に走ってもマシンを区別できます。また、車そのものの模様や背景の動きではなくマーカーだけを見るため、人や影による誤検出に強いのが特徴です。
+      </p>
+
+      <h2>2. スマホの置き方（真横 vs 斜め上）</h2>
+      <p>
+        三脚やスタンドでスマホを固定して使います。コースの広さやマーカーを貼る位置に合わせて、置き方を選んでください。
+      </p>
+
+      <table>
+        <tr><th>置き方</th><th>メリット</th><th>気をつけたい点</th></tr>
+        <tr>
+          <td><strong>真横・低い位置</strong></td>
+          <td>車が画面に大きく写りやすく、<strong>広いコースでも拾いやすい</strong>。背景に他のコースや人が入りにくい向きを選びやすい</td>
+          <td>マーカー計測の場合、ボディ側面など横から見える面に貼る必要がある。また、<strong>複数台が並んで走ると手前の車に隠れて奥の車が計測されない</strong>ことがある</td>
+        </tr>
+        <tr>
+          <td><strong>斜め上・見下ろし</strong></td>
+          <td>コース全体が見渡しやすく、ルーフやボンネットに貼ったマーカーを読みやすい。<strong>複数台でも車が重なりにくく、同時計測に向く</strong></td>
+          <td>コース幅が広い場所では画面に対して車が小さくなり、カメラ計測で反応が弱くなることがある</td>
+        </tr>
+      </table>
+
+      <h2>3. 拾えない・誤検出するときの原因と直し方</h2>
+
+      <h3>カメラ計測で拾えない・誤って数えるとき</h3>
+      <ol class="points">
+        <li><strong>車が枠に対して小さい（遠い・コース幅が広い）</strong> … ラインの帯をコース幅いっぱいに広げると、車が通過しても「変化した画素の割合」が小さくなり反応しません。<strong>車が実際に通る走行ライン周辺だけに帯を狭める</strong>か、ズーム・カメラを真横の低い位置に近づけてください。</li>
+        <li><strong>ゆっくり通すと拾わない</strong> … 1 コマ前との比較で動きを見ているため、極端に低速で通過すると変化量が足りず拾わないことがあります。通常走行のスピードが通るストレートなどにラインを置くのがおすすめです。</li>
+        <li><strong>速すぎて取りこぼす</strong> … 「モーション感度」を少し上げるか、「通過の許容時間」を少し広げてみてください。</li>
+        <li><strong>人や反対側のコースで誤検出する</strong> … 帯の奥に歩く人や別のレーンが写り込むと反応します。帯の位置・幅を絞るか、カメラの向きを変えて背景に動きが入らないようにし、必要に応じて「モーション感度」を下げてください。</li>
+      </ol>
+
+      <h3>マーカー計測で拾えないとき</h3>
+      <ol class="points">
+        <li><strong>帯が狭すぎる・カメラが近すぎる</strong> … 周を数えるには、<strong>ラインの手前と通過後でそれぞれ 1 枚以上</strong>マーカー全体が写る必要があります。全開で走るマシンは 1 コマで大きく進むため、帯が狭すぎたりカメラが近すぎたりすると片側しか写らずカウントできません。</li>
+        <li><strong>マーカーが帯の幅いっぱいに写っている</strong> … 近すぎてマーカーの端や外側の白い余白が枠からはみ出すと、マーカーとして認識できません。少しカメラを引くか、帯の幅に余裕を持たせてください。</li>
+        <li><strong>高速通過でマーカーがブレている</strong> … 暗い屋内や高速ストレートではシャッター速度が遅くなり、マーカーが流れて読めなくなります。設定の「ブレ低減（高速シャッター）」や「明るさ補正（EV）をマイナスにする」、または解像度を上げる（720p / 1080p）と改善します。</li>
+      </ol>
+
+      <h2>4. マーカーの用意の仕方と貼り方</h2>
+      <p>
+        アプリ内の「マーカーを印刷」画面から A4 用紙に印刷・PDF 保存ができます（外部サイトは不要です）。
+      </p>
+      <ul>
+        <li><strong>大きさの選び方：</strong> <code>30mm / 40mm / 50mm / 60mm</code> から選べます。車体に平らに収まりつつカメラから潰れない <strong>30〜50mm</strong> が目安です。</li>
+        <li><strong>番号の分け方：</strong> ID <code>0</code> から最大 <code>11</code> までの連番（最大 12 枚）を発行できます。複数台で同時に走るときは、マシンごとに異なる ID を貼ってください。</li>
+        <li><strong>切り方（重要）：</strong> 四角い模様のまわりにある<strong>白い余白（フチ）は絶対に切らない</strong>でください。余白が欠けると認識できなくなります。</li>
+        <li><strong>貼り方（硬い板に貼るのがおすすめ）：</strong> カメラから四角全体が正面〜斜めに見える面（上から撮るならルーフやボンネット、真横ならサイド面）に<strong>しわやたわみがないよう平らに</strong>貼ります。ボディの曲面に直接貼ると歪んで読めなくなることがあるため、<strong>ダンボールやプラダン、プラ板などの硬い板にマーカーを貼ってから、その板を車体に貼る</strong>方法がおすすめです（平らを保てて、貼り替えや使い回しも楽になります）。</li>
+        <li><strong>保護と交換：</strong> 透明テープやラミネートで保護するとクラッシュで剥がれにくくなります。ただしライトが強く反射すると読みにくくなるため、汚れや反射が出たら刷り直して貼り替えてください。</li>
+      </ul>
+
+      <h2>5. 計測設定の項目ごとの説明</h2>
+      <p>
+        計測画面の設定パネル（歯車アイコン）から調整できる項目です。まずは初期値のままで試し、環境に合わせて微調整してください。
+      </p>
+
+      <h3>ライン・検出の設定</h3>
+      <table>
+        <tr><th>項目名</th><th>対象</th><th>説明と調整の目安</th></tr>
+        <tr>
+          <td><strong>モーション感度</strong></td>
+          <td>カメラ</td>
+          <td>ラインの帯で「動いた」と判定する強さ（低 / 標準 / 高）。誤検出が多いときは下げ、取りこぼすときは上げます。</td>
+        </tr>
+        <tr>
+          <td><strong>サンプル間隔</strong></td>
+          <td>カメラ</td>
+          <td>画面を何ピクセルおきに見るかの設定。大きくするほど処理が軽くなって発熱を抑えられますが、判定は粗くなります。</td>
+        </tr>
+        <tr>
+          <td><strong>通過の許容時間</strong></td>
+          <td>カメラ</td>
+          <td>マシンの入口（IN）から出口（OUT）までを「1回の通過」とまとめて扱う時間の幅。高速通過での取りこぼしを防ぎます。</td>
+        </tr>
+        <tr>
+          <td><strong>最小ラップ</strong></td>
+          <td>共通</td>
+          <td>これより短い間隔の通過は二重カウントとして無視します。そのコースのベストラップより少し短い秒数が目安です。</td>
+        </tr>
+      </table>
+
+      <h3>カメラの設定</h3>
+      <table>
+        <tr><th>項目名</th><th>対象</th><th>説明と調整の目安</th></tr>
+        <tr>
+          <td><strong>ズーム</strong></td>
+          <td>対応端末</td>
+          <td>カメラを拡大します。ゴールライン周辺を大きく映すと、マーカーやマシンの動きを拾いやすくなります。</td>
+        </tr>
+        <tr>
+          <td><strong>解像度</strong></td>
+          <td>共通</td>
+          <td><code>480p / 720p / 1080p</code> から選択します。初期値は発熱を抑える <code>480p</code> です。速いマシンや小さいマーカーが読めないときだけ <code>720p</code> や <code>1080p</code> に上げてください。</td>
+        </tr>
+        <tr>
+          <td><strong>明るさ補正（EV）</strong></td>
+          <td>対応端末</td>
+          <td>マイナスにすると画面は暗くなる代わりにシャッターが速くなり、ブレが減って読み取りやすくなります（マーカーが写っていれば暗くても検出できます）。※ピント・露出固定中やブレ低減オンのときは変更できません。</td>
+        </tr>
+        <tr>
+          <td><strong>ブレ低減（高速シャッター）</strong></td>
+          <td>マーカー・一部端末</td>
+          <td>シャッター速度を固定して露光時間を短くし、高速走行による残像ブレを防ぎます。暗くなる分はカメラが自動で感度を上げて補うため画面が暗くなりません。読めないときは下のシャッター速度を上げてみてください。</td>
+        </tr>
+      </table>
+
+      <div class="related-tips">
+        <h3>あわせて読みたい</h3>
+        <ul>
+          <li><a href="../tips/index.html">RCカーのセッティングヒントとお悩み解決一覧 &rarr;</a></li>
+          <li><a href="../index.html">RC Pit Spec トップページへ戻る &rarr;</a></li>
+        </ul>
+      </div>
+
+      <div class="cta">
+        <h2>計測したタイムとセッティングをセットで残そう</h2>
+        <p>
+          RC Pit Spec は、ラップ計測の結果を走行ログとして保存し、そのときのセッティングや変更点とあわせて振り返れるアプリです。<br>
+          タイムが縮んだ理由を、あとからいつでも見返せます。
+        </p>
+        <div class="store-badges">
+          <a href="https://apps.apple.com/app/apple-store/id6761605402?pt=113277870&amp;ct=guide-measure&amp;mt=8" class="store-badge" aria-label="App Store でダウンロード">
+            <img src="../app_store.svg" alt="Download on the App Store">
+          </a>
+          <a href="https://play.google.com/store/apps/details?id=com.rcpitspec.app&amp;utm_source=guide&amp;utm_campaign=measure" class="store-badge" aria-label="Google Play で手に入れよう">
+            <img src="../google_play.svg" alt="Get it on Google Play">
+          </a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>
+      <a href="../privacy.html">プライバシーポリシー</a> &nbsp;|&nbsp;
+      <a href="../terms.html">利用規約</a> &nbsp;|&nbsp;
+      <a href="../tokushoho.html">特定商取引法に基づく表記</a> &nbsp;|&nbsp;
+      &copy; 2026 RC Pit Spec
+    </p>
+  </footer>
+
+</body>
+</html>
