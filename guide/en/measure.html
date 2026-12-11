@@ -121,7 +121,7 @@
       <h3>Camera Timing Issues</h3>
       <ol class="points">
         <li><strong>Car is too small in the band (far away or wide track)</strong> &hellip; If the band spans a wide track, the car only covers a small fraction of pixels, so the change percentage may stay below the threshold. <strong>Narrow the band to cover only the racing line</strong>, zoom in, or move the phone to a lower side angle.</li>
-        <li><strong>Very slow passes aren't counted</strong> &hellip; Because detection compares each frame to the previous frame, crawling past the line produces very little frame-to-frame change. Place the line on a straight or section where cars pass at normal speed. If the line must sit in a slow section such as a corner exit, increase the <em>Pass window</em> slightly.</li>
+        <li><strong>Very slow passes aren't counted</strong> &hellip; Because detection compares each frame to the previous frame, crawling past the line produces very little frame-to-frame change. Place the line on a straight or section where cars pass at normal speed. If the line must sit in a slow section such as a corner exit, make the <em>Pass window</em> slightly longer.</li>
         <li><strong>Fast passes are missed</strong> &hellip; The car spends so little time in the band that the change may not reach the threshold. Raise <em>Motion sensitivity</em> slightly or widen the band a little in the direction of travel.</li>
         <li><strong>False triggers from people or other lanes</strong> &hellip; Moving people or cars in the background inside the band will trigger motion. Narrow the band, angle the camera away from foot traffic, or lower <em>Motion sensitivity</em>.</li>
       </ol>
@@ -166,7 +166,7 @@
         <tr>
           <td><strong>Pass window</strong></td>
           <td>Camera</td>
-          <td>How long to wait for the OUT side to move after the IN side moves. Passes that take longer are not counted. Increase it if you miss laps with the line in a slow section (fast passes are counted without waiting, so increasing it does not help them).</td>
+          <td>How long to wait for the OUT side to move after the IN side moves. Passes that take longer are not counted. Make it longer if you miss laps with the line in a slow section (fast passes are counted without waiting, so making it longer does not help them).</td>
         </tr>
         <tr>
           <td><strong>Min lap</strong></td>
