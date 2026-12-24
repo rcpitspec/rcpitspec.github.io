@@ -587,5 +587,22 @@
     </p>
   </footer>
 
+  <script>
+    // LP に付いた流入元 (utm_*) を Play のリンクと言語切替に引き継ぐ。
+    // Play の獲得レポートはストアの URL の utm_* で流入元を分ける。
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var links = document.querySelectorAll('a[href^="https://play.google.com/"], .lang-switch a[href^="index"]');
+      ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (key) {
+        var value = params.get(key);
+        if (!value) return;
+        links.forEach(function (link) {
+          var url = new URL(link.href);
+          url.searchParams.set(key, value);
+          link.href = url.href;
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
